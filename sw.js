@@ -1,5 +1,5 @@
 /* 跑操计分 — 离线缓存 */
-const CACHE_NAME = "paocao-v1.7.0";
+const CACHE_NAME = "paocao-v1.8.0";
 const APP_SHELL = [
   "./",
   "./index.html",
