@@ -1,6 +1,6 @@
 {
   "name": "我的工作小程序",
-  "short_name": "工作台",
+  "short_name": "工作小程序",
   "description": "我的工作小程序：跑操计分与体测成绩。数据只保存在本机。",
   "lang": "zh-CN",
   "dir": "ltr",
