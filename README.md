@@ -1,13 +1,13 @@
 # 工作小程序
 
-**地址：https://zqzhe08.github.io/workapp/**
+**地址：https://zqzhe08.github.io/workapp-31nq8l/**
 
 一个装到 iPhone 主屏幕的小程序，里面两个工具：
 
 | 入口 | 地址 | 说明 |
 |---|---|---|
-| 跑操计分 | `/workapp/paocao/` | 每日跑操记分、日报/周报/排名（v1.9.0） |
-| 体测成绩 | `/workapp/ticheng/` | 初一男生体测录入与国标评分 |
+| 跑操计分 | `/workapp-31nq8l/paocao/` | 每日跑操记分、日报/周报/排名（v1.9.0） |
+| 体测成绩 | `/workapp-31nq8l/ticheng/` | 初一男生体测录入与国标评分 |
 
 ## 数据与隐私
 
