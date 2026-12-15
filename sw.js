@@ -1,5 +1,5 @@
 /* 工作小程序 — 统一离线缓存（网络优先，联网时总是拿最新版） */
-const CACHE = "hub-" + "20261216-6";
+const CACHE = "hub-" + "20261216-7";
 const ASSETS = [
   "./", "./index.html", "./manifest.webmanifest",
   "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
