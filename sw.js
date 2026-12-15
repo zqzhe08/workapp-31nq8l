@@ -1,5 +1,5 @@
 /* 体育部工具箱 — 统一离线缓存（管跑操 + 体测两个子应用） */
-const CACHE = "hub-" + "20261215-1";
+const CACHE = "hub-" + "20261215-2";
 const ASSETS = [
   "./", "./index.html", "./manifest.webmanifest",
   "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
@@ -38,8 +38,8 @@ self.addEventListener("fetch", (event) => {
       const scopePath = new URL(self.registration.scope).pathname;
       const rel = url.pathname.slice(scopePath.length);
       let target = "./index.html";
-      if (rel.startsWith("paocao/")) target = "./paocao/index.html";
-      else if (rel.startsWith("ticheng/")) target = "./ticheng/index.html";
+      if (rel === "paocao" || rel.startsWith("paocao/")) target = "./paocao/index.html";
+      else if (rel === "ticheng" || rel.startsWith("ticheng/")) target = "./ticheng/index.html";
       const cached = await cache.match(target, { ignoreSearch: true });
       if (cached) return cached;
       try {
