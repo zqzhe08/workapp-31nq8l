@@ -213,7 +213,7 @@ nav button.on{color:var(--green)}
 <div class="toast" id="toast"></div>
 
 <script>window.STUDENTS = [];</script>
-<script>window.BUILD = "2026-12-16 00:09";</script>
+<script>window.BUILD = "2026-12-16 00:15";</script>
 <script src="scoring.js"></script>
 <script>
 (function(){
@@ -537,7 +537,7 @@ function renderStats(){
 /* ---------- 数据页 ---------- */
 function renderData(){
   var box=$('#list'); box.innerHTML='';
-  var back=el('a','btn','← 返回工具箱'); back.href='../'; back.style.cssText='text-decoration:none;text-align:center;margin-bottom:10px'; box.appendChild(back);
+  var back=el('a','btn','← 返回首页'); back.href='../'; back.style.cssText='text-decoration:none;text-align:center;margin-bottom:10px'; box.appendChild(back);
   var ex=el('div','card','<h3>导出与备份</h3>');
   var bj=el('button','btn','导出 JSON 备份');
   bj.onclick=exportJSON;

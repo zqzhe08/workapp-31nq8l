@@ -1,4 +1,4 @@
-/* 体育部工具箱 · 访问密码页（纯前端门禁，只能挡路人，不是真正的安全措施） */
+/* 工作小程序 · 访问密码页（纯前端门禁，只能挡路人，不是真正的安全措施） */
 (function () {
   "use strict";
   var HASH = "8dc4085e3b2c31ee73afd8e528288556ea43da4a8b80e16e903a456a7cf22e5c";
@@ -35,8 +35,8 @@
 
     var g = document.createElement("div");
     g.id = "hub-gate";
-    g.innerHTML = '<div class="box"><div class="badge">体</div>' +
-      '<h2>体育部工具箱</h2><p>请输入访问密码</p>' +
+    g.innerHTML = '<div class="box"><div class="badge">工</div>' +
+      '<h2>工作小程序</h2><p>请输入访问密码</p>' +
       '<input id="hub-gate-input" type="password" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="访问密码">' +
       '<button id="hub-gate-ok" type="button">进入</button>' +
       '<div class="err" id="hub-gate-err"></div></div>';

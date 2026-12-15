@@ -1,5 +1,5 @@
 /* 体育部工具箱 — 统一离线缓存（管跑操 + 体测两个子应用） */
-const CACHE = "hub-" + "20261216-1";
+const CACHE = "hub-" + "20261216-3";
 const ASSETS = [
   "./", "./index.html", "./manifest.webmanifest", "./gate.js",
   "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
@@ -22,6 +22,10 @@ self.addEventListener("activate", (event) => {
     caches.keys()
       .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
+      .then(() => self.clients.matchAll({ type: "window" }))
+      .then((clients) => Promise.all(clients.map((client) => {
+        try { return client.navigate(client.url); } catch (e) { return null; }
+      })))
   );
 });
 
