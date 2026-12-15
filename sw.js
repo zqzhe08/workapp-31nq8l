@@ -1,7 +1,7 @@
 /* 体育部工具箱 — 统一离线缓存（管跑操 + 体测两个子应用） */
-const CACHE = "hub-" + "20261215-2";
+const CACHE = "hub-" + "20261216-1";
 const ASSETS = [
-  "./", "./index.html", "./manifest.webmanifest",
+  "./", "./index.html", "./manifest.webmanifest", "./gate.js",
   "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
   "./paocao/index.html", "./paocao/manifest.webmanifest",
   "./paocao/icon-180.png", "./paocao/icon-192.png", "./paocao/icon-512.png", "./paocao/icon-maskable-512.png",
