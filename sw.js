@@ -1,8 +1,9 @@
 /* 工作小程序 — 统一离线缓存（网络优先，联网时总是拿最新版） */
-const CACHE = "hub-" + "20261216-7";
+const CACHE = "hub-" + "20261216-8";
 const ASSETS = [
   "./", "./index.html", "./manifest.webmanifest",
   "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
+  "./icon-hub-180.png", "./icon-hub-192.png", "./icon-hub-512.png", "./icon-hub-maskable-512.png",
   "./paocao/index.html", "./paocao/manifest.webmanifest",
   "./paocao/icon-180.png", "./paocao/icon-192.png", "./paocao/icon-512.png", "./paocao/icon-maskable-512.png",
   "./ticheng/index.html", "./ticheng/scoring.js", "./ticheng/manifest.webmanifest",
