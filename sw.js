@@ -1,19 +1,18 @@
-/* 跑操计分 — 离线缓存 */
-const CACHE_NAME = "paocao-v1.8.0";
-const APP_SHELL = [
-  "./",
-  "./index.html",
-  "./manifest.webmanifest",
-  "./icon-180.png",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./icon-maskable-512.png"
+/* 体育部工具箱 — 统一离线缓存（管跑操 + 体测两个子应用） */
+const CACHE = "hub-" + "20261215-1";
+const ASSETS = [
+  "./", "./index.html", "./manifest.webmanifest",
+  "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
+  "./paocao/index.html", "./paocao/manifest.webmanifest",
+  "./paocao/icon-180.png", "./paocao/icon-192.png", "./paocao/icon-512.png", "./paocao/icon-maskable-512.png",
+  "./ticheng/index.html", "./ticheng/scoring.js", "./ticheng/manifest.webmanifest",
+  "./ticheng/icon-180.png", "./ticheng/icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
+    caches.open(CACHE)
+      .then((cache) => cache.addAll(ASSETS))
       .then(() => self.skipWaiting())
   );
 });
@@ -21,7 +20,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
@@ -32,28 +31,38 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (request.mode === "navigate") {
-    event.respondWith(
-      caches.match("./index.html")
-        .then((cached) => cached || fetch(request).then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));
-          return response;
-        }))
-        .catch(() => caches.match("./"))
-    );
-    return;
-  }
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
 
-  event.respondWith(
-    caches.match(request).then((cached) => {
+    if (request.mode === "navigate") {
+      const scopePath = new URL(self.registration.scope).pathname;
+      const rel = url.pathname.slice(scopePath.length);
+      let target = "./index.html";
+      if (rel.startsWith("paocao/")) target = "./paocao/index.html";
+      else if (rel.startsWith("ticheng/")) target = "./ticheng/index.html";
+      const cached = await cache.match(target, { ignoreSearch: true });
       if (cached) return cached;
-      return fetch(request).then((response) => {
-        if (!response || response.status !== 200 || response.type === "opaque") return response;
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-        return response;
-      });
-    })
-  );
+      try {
+        const res = await fetch(request);
+        if (res && res.ok) cache.put(target, res.clone()).catch(() => {});
+        return res;
+      } catch (err) {
+        const shell = await cache.match("./index.html");
+        if (shell) return shell;
+        throw err;
+      }
+    }
+
+    const hit = await cache.match(request, { ignoreSearch: true });
+    if (hit) return hit;
+    try {
+      const res = await fetch(request);
+      if (res && res.ok) cache.put(request, res.clone()).catch(() => {});
+      return res;
+    } catch (err) {
+      const shell = await cache.match("./index.html");
+      if (shell) return shell;
+      throw err;
+    }
+  })());
 });
