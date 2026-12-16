@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="体测成绩">
 <meta name="theme-color" content="#f4f1e9">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png?202612160045">
+<link rel="apple-touch-icon" href="icon-180.png?202612160842">
 <title>体测成绩 · 初一男生</title>
 <style>
 :root{
@@ -173,12 +173,39 @@ nav button.on{color:var(--green)}
   background:rgba(27,42,36,.94);color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;
   z-index:99;transition:.22s;pointer-events:none;max-width:86vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---- 应用切换 ---- */
+.app-switch{display:flex;align-items:center;gap:6px;min-width:0;background:none;border:0;padding:0;margin:0;
+  font:inherit;color:inherit;text-align:left;cursor:pointer}
+.app-switch:active{opacity:.65}
+.app-switch .caret{font-size:10px;color:var(--muted);margin-top:2px;flex:none}
+.sw-modal{position:fixed;inset:0;z-index:300;display:none}
+.sw-modal.on{display:flex;align-items:flex-end;justify-content:center}
+.sw-mask{position:absolute;inset:0;background:rgba(15,25,20,.45);backdrop-filter:blur(2px)}
+.sw-card{position:relative;width:min(100%,430px);background:var(--card);border-radius:22px 22px 0 0;
+  padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+.sw-title{font-size:12.5px;color:var(--muted);font-weight:600;margin:2px 4px 10px}
+.sw-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;border:1px solid var(--line);
+  margin-bottom:8px;text-decoration:none;color:inherit;background:#fff}
+.sw-item:active{background:var(--paper-deep)}
+.sw-item.current{border-color:var(--green);background:var(--green-pale)}
+.sw-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:17px;color:#fff;flex:none}
+.sw-ic-t{background:linear-gradient(150deg,#c08a3e,#8a5a1c)}
+.sw-ic-p{background:linear-gradient(150deg,#2c7a5b,#17513b)}
+.sw-ic-h{background:linear-gradient(150deg,#5a6b80,#3d4a5a)}
+.sw-tx{flex:1;min-width:0}
+.sw-tx b{display:block;font-size:15.5px}
+.sw-tx em{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:2px}
+.sw-cancel{width:100%;padding:12px;border-radius:13px;border:1px solid var(--line-strong);background:var(--card);
+  color:var(--ink-soft);font-size:15px}
 </style>
 </head>
 <body>
 <header>
   <div class="brand">
-    <b>体测成绩</b><span class="sub2">初一男生</span>
+    <button class="app-switch" id="appSwitch" aria-label="切换小程序" title="点这里切换小程序">
+      <b>体测成绩</b><span class="sub2">初一男生</span><span class="caret">▾</span>
+    </button>
     <span class="pills">
       <span class="pill" id="cacheTag" title="页面已存到手机，可离线打开">检测缓存…</span>
     </span>
@@ -209,10 +236,22 @@ nav button.on{color:var(--green)}
   <div class="bd" id="dBody"></div>
 </section>
 
+
+<div class="sw-modal" id="swModal" aria-hidden="true">
+  <div class="sw-mask" data-close="1"></div>
+  <div class="sw-card" role="dialog" aria-modal="true" aria-label="切换小程序">
+    <div class="sw-title">切换小程序</div>
+    <a class="sw-item current" href="./"><span class="sw-ic sw-ic-t">体</span><span class="sw-tx"><b>体测成绩</b><em>当前</em></span></a>
+    <a class="sw-item" id="swPao" href="../paocao/"><span class="sw-ic sw-ic-p">跑</span><span class="sw-tx"><b>跑操计分</b><em>每日跑操记分</em></span></a>
+    <a class="sw-item" id="swHome" href="../"><span class="sw-ic sw-ic-h">⌂</span><span class="sw-tx"><b>工作小程序首页</b><em>两个入口 · 数据状态</em></span></a>
+    <button class="sw-cancel" id="swCancel">取消</button>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>window.STUDENTS = [];</script>
-<script>window.BUILD = "2026-12-16 00:45";</script>
+<script>window.BUILD = "2026-12-16 08:42";</script>
 <script src="scoring.js"></script>
 <script>
 (function(){
@@ -817,6 +856,22 @@ function checkCache(){
     });
   }).catch(function(){ setCacheTag(false, '未缓存'); });
 }
+
+
+/* ---------- 应用切换 ---------- */
+(function initSwitch(){
+  var modal=$('#swModal'); if(!modal) return;
+  var inSite=/\/ticheng\//.test(location.pathname);
+  if(!inSite){
+    ['#swPao','#swHome'].forEach(function(sel){ var a=$(sel); if(a) a.style.display='none'; });
+  }
+  function close(){ modal.classList.remove('on'); modal.setAttribute('aria-hidden','true'); }
+  function open(){ modal.classList.add('on'); modal.setAttribute('aria-hidden','false'); }
+  var btn=$('#appSwitch'); if(btn) btn.onclick=open;
+  var c=$('#swCancel'); if(c) c.onclick=close;
+  modal.querySelector('.sw-mask').onclick=close;
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
+})();
 
 /* ---------- 启动 ---------- */
 (function boot(){

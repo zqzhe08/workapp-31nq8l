@@ -10,12 +10,12 @@
  "lang": "zh-CN",
  "icons": [
   {
-   "src": "icon-180.png?202612160045",
+   "src": "icon-180.png?202612160842",
    "sizes": "180x180",
    "type": "image/png"
   },
   {
-   "src": "icon-512.png?202612160045",
+   "src": "icon-512.png?202612160842",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
