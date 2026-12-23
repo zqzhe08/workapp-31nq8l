@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="体测成绩">
 <meta name="theme-color" content="#f4f1e9">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png?202612231743">
+<link rel="apple-touch-icon" href="icon-180.png?202612231815">
 <title>体测成绩 · 男生</title>
 <style>
 :root{
@@ -223,6 +223,7 @@ nav button.on{color:var(--green)}
 .sw-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:17px;color:#fff;flex:none}
 .sw-ic-t{background:linear-gradient(150deg,#c08a3e,#8a5a1c)}
 .sw-ic-p{background:linear-gradient(150deg,#2c7a5b,#17513b)}
+.sw-ic-q{background:linear-gradient(150deg,#3d7ca3,#2f5d7c)}
 .sw-ic-h{background:linear-gradient(150deg,#5a6b80,#3d4a5a)}
 .sw-tx{flex:1;min-width:0}
 .sw-tx b{display:block;font-size:15.5px}
@@ -275,7 +276,8 @@ nav button.on{color:var(--green)}
     <div class="sw-title">切换小程序</div>
     <a class="sw-item current" href="./"><span class="sw-ic sw-ic-t">体</span><span class="sw-tx"><b>体测成绩</b><em>当前</em></span></a>
     <a class="sw-item" id="swPao" href="../paocao/"><span class="sw-ic sw-ic-p">跑</span><span class="sw-tx"><b>跑操计分</b><em>每日跑操记分</em></span></a>
-    <a class="sw-item" id="swHome" href="../"><span class="sw-ic sw-ic-h">⌂</span><span class="sw-tx"><b>工作小程序首页</b><em>两个入口 · 数据状态</em></span></a>
+    <a class="sw-item" id="swQian" href="../qiandao/"><span class="sw-ic sw-ic-q">签</span><span class="sw-tx"><b>签到</b><em>体育课 / 课间操出勤</em></span></a>
+    <a class="sw-item" id="swHome" href="../"><span class="sw-ic sw-ic-h">⌂</span><span class="sw-tx"><b>工作小程序首页</b><em>三个入口 · 数据状态</em></span></a>
     <button class="sw-cancel" id="swCancel">取消</button>
   </div>
 </div>
@@ -283,7 +285,7 @@ nav button.on{color:var(--green)}
 <div class="toast" id="toast"></div>
 
 <script>window.STUDENTS = [];</script>
-<script>window.BUILD = "2026-12-23 17:43";</script>
+<script>window.BUILD = "2026-12-23 18:15";</script>
 <script src="scoring.js"></script>
 <script>
 (function(){
@@ -1502,7 +1504,7 @@ function checkCache(){
   var modal=$('#swModal'); if(!modal) return;
   var inSite=/\/ticheng\//.test(location.pathname);
   if(!inSite){
-    ['#swPao','#swHome'].forEach(function(sel){ var a=$(sel); if(a) a.style.display='none'; });
+    ['#swPao','#swQian','#swHome'].forEach(function(sel){ var a=$(sel); if(a) a.style.display='none'; });
   }
   function close(){ modal.classList.remove('on'); modal.setAttribute('aria-hidden','true'); }
   function open(){ modal.classList.add('on'); modal.setAttribute('aria-hidden','false'); }
