@@ -11,8 +11,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f4f1e9">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png?202612231824">
-<link rel="icon" type="image/png" href="icon-192.png?202612231824">
+<link rel="apple-touch-icon" href="icon-180.png?202612231829">
+<link rel="icon" type="image/png" href="icon-192.png?202612231829">
 <title>签到 · 体育课与课间操出勤</title>
 <style>
 :root{
@@ -420,7 +420,7 @@ nav button.on{color:var(--green)}
 
 <div class="toast" id="toast"></div>
 <script>
-window.BUILD = "2026-12-23 18:24";
+window.BUILD = "2026-12-23 18:29";
 </script>
 <script>
 /* 签到 · 核心逻辑（纯函数，可在 node / 浏览器里直接跑）
@@ -455,9 +455,24 @@ window.BUILD = "2026-12-23 18:24";
     { key: 'am', label: '上午大课间', time: '09:35–10:05' },
     { key: 'pm', label: '下午大课间', time: '15:35–16:05' }
   ];
-  /* 作息（《初一年级作息时间表（新）》+ Mac 日历课程事件核对）：上午 1–4 节，下午 5–7 节 */
+  /* 作息（《初一年级作息时间表（新）》+ Mac 日历课程事件核对）：上午 1–4 节，下午 5–7 节。
+   * 周一与周二至周五不同：周一上午大课间（升旗）9:30–10:10，第2节 8:50–9:30、第3节 10:10–10:50；
+   * 周二至周五 大课间 9:35–10:05，第2节 8:55–9:35、第3节 10:05–10:45。下午各天相同。 */
   var PERIOD_TIME = { 1: '08:00–08:40', 2: '08:55–09:35', 3: '10:05–10:45', 4: '11:00–11:40', 5: '14:00–14:40', 6: '14:55–15:35', 7: '16:05–16:45' };
-  function periodTime(p) { return PERIOD_TIME[Number(p)] || ''; }
+  var PERIOD_TIME_MON = { 1: '08:00–08:40', 2: '08:50–09:30', 3: '10:10–10:50', 4: '11:00–11:40', 5: '14:00–14:40', 6: '14:55–15:35', 7: '16:05–16:45' };
+  function dayOf(dateStr) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ''));
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]).getDay() : -1;
+  }
+  function isMonday(dateStr) { return dayOf(dateStr) === 1; }
+  function periodTime(p, dateStr) {
+    if (isMonday(dateStr) && PERIOD_TIME_MON[Number(p)]) return PERIOD_TIME_MON[Number(p)];
+    return PERIOD_TIME[Number(p)] || '';
+  }
+  function recessTime(key, dateStr) {
+    if (key === 'am') return isMonday(dateStr) ? '09:30–10:10' : '09:35–10:05';
+    return key === 'pm' ? '15:35–16:05' : '';
+  }
   function periodHalf(p) { return Number(p) <= 4 ? '上午' : '下午'; }
 
   function pad2(n) { return n < 10 ? '0' + n : '' + n; }
@@ -741,7 +756,7 @@ window.BUILD = "2026-12-23 18:24";
 
   return {
     TERMS: TERMS, STATE_LABEL: STATE_LABEL, STATE_SHORT: STATE_SHORT,
-    EXEMPT_LABEL: EXEMPT_LABEL, RECESS_SLOTS: RECESS_SLOTS, PERIOD_TIME: PERIOD_TIME, periodTime: periodTime, periodHalf: periodHalf,
+    EXEMPT_LABEL: EXEMPT_LABEL, RECESS_SLOTS: RECESS_SLOTS, PERIOD_TIME: PERIOD_TIME, periodTime: periodTime, recessTime: recessTime, isMonday: isMonday, periodHalf: periodHalf,
     pad2: pad2,
     defaultSettings: defaultSettings, normalizeSettings: normalizeSettings, parsePeriods: parsePeriods,
     termOfDate: termOfDate, termOfDateSafe: termOfDateSafe, termByKey: termByKey, currentTerm: currentTerm,
@@ -970,7 +985,7 @@ window.BUILD = "2026-12-23 18:24";
         view.appendChild(ph);
         var grid = el('div', 'period-grid');
         list.forEach(function (p) {
-          var t = Q.periodTime(p);
+          var t = Q.periodTime(p, date);
           var b = el('button', 'period-chip' + (state.rollPeriod === p ? ' on' : ''));
           b.dataset.period = String(p);
           b.innerHTML = '<b>第' + p + '节</b><i>' + (t ? esc(t) : '—') + '</i>' + (anyRecorded(date, 'pe', p) ? '<em>已记</em>' : '');
@@ -980,7 +995,7 @@ window.BUILD = "2026-12-23 18:24";
         });
         view.appendChild(grid);
       });
-      var curT = Q.periodTime(state.rollPeriod);
+      var curT = Q.periodTime(state.rollPeriod, date);
       view.appendChild(el('div', 'sec-title', '<b>选合班点名</b><small>' + Q.periodHalf(state.rollPeriod) + '第' + state.rollPeriod + '节' + (curT ? ' · ' + curT : '') + ' · 默认全到，只点异常</small>'));
 
       Q.groups(state.roster).forEach(function (g) {
@@ -992,7 +1007,7 @@ window.BUILD = "2026-12-23 18:24";
         b.dataset.group = g.key;
         var ic = g.classes.join('/');
         b.innerHTML = '<span class="g-ic">' + esc(ic) + '</span>' +
-          '<span class="g-main"><b>' + esc(g.label) + '</b><span>' + members.length + ' 人 · 体育课合班 · 第' + state.rollPeriod + '节' + (Q.periodTime(state.rollPeriod) ? ' ' + esc(Q.periodTime(state.rollPeriod)) : '') + '</span></span>' +
+          '<span class="g-main"><b>' + esc(g.label) + '</b><span>' + members.length + ' 人 · 体育课合班 · 第' + state.rollPeriod + '节' + (Q.periodTime(state.rollPeriod, date) ? ' ' + esc(Q.periodTime(state.rollPeriod, date)) : '') + '</span></span>' +
           '<span class="g-st">' + (sess
             ? '<span class="st done">✓ 已记录</span><span class="g-sub' + (st.abnormal ? ' warn' : '') + '">' + esc(fmtStatsBrief(st)) + '</span>'
             : '<span class="st none">未记录</span><span class="g-sub">点开点名 ›</span>') + '</span>';
@@ -1009,7 +1024,7 @@ window.BUILD = "2026-12-23 18:24";
         var b = el('button', 'gcard' + (sess ? ' rec' : ''));
         b.dataset.slot = rs.key;
         b.innerHTML = '<span class="g-ic">操</span>' +
-          '<span class="g-main"><b>' + esc(rs.label) + '</b><span>全年级 ' + state.roster.length + ' 人 · 课间操' + (rs.time ? ' · ' + esc(rs.time) : '') + '</span></span>' +
+          '<span class="g-main"><b>' + esc(rs.label) + '</b><span>全年级 ' + state.roster.length + ' 人 · 课间操' + (Q.recessTime(rs.key, date) ? ' · ' + esc(Q.recessTime(rs.key, date)) : '') + '</span></span>' +
           '<span class="g-st">' + (sess
             ? '<span class="st done">✓ 已记录</span><span class="g-sub' + (st.abnormal ? ' warn' : '') + '">' + esc(fmtStatsBrief(st)) + '</span>'
             : '<span class="st none">未记录</span><span class="g-sub">点开点名 ›</span>') + '</span>';
@@ -1656,7 +1671,7 @@ window.BUILD = "2026-12-23 18:24";
       save(); renderData(); toast('节次已保存：' + ps.join('、'));
     };
     pi.appendChild(pin); pi.appendChild(pb); r4.appendChild(pi); c2.appendChild(r4);
-    c2.appendChild(el('div', 'note', '作息（初一年级作息时间表，已和日历核对）：上午 ' + [1, 2, 3, 4].map(function (p) { return '第' + p + '节 ' + Q.periodTime(p); }).join('、') + '；下午 ' + [5, 6, 7].map(function (p) { return '第' + p + '节 ' + Q.periodTime(p); }).join('、') + '；上午大课间 ' + Q.RECESS_SLOTS[0].time + '，下午大课间 ' + Q.RECESS_SLOTS[1].time + '。'));
+    c2.appendChild(el('div', 'note', '作息（初一年级作息时间表，已和日历核对）：周二至周五 上午 ' + [1, 2, 3, 4].map(function (p) { return '第' + p + '节 ' + Q.periodTime(p); }).join('、') + '，上午大课间 ' + Q.recessTime('am') + '；<b>周一上午有升旗</b>：第2节 ' + Q.periodTime(2, '2026-12-21') + '、第3节 ' + Q.periodTime(3, '2026-12-21') + '，大课间 ' + Q.recessTime('am', '2026-12-21') + '。下午 ' + [5, 6, 7].map(function (p) { return '第' + p + '节 ' + Q.periodTime(p); }).join('、') + '，下午大课间 ' + Q.recessTime('pm') + '。'));
     c2.appendChild(el('div', 'note', '出勤率 ≥90% → 1.0 分；80% ≤ 出勤率 ＜90% → 0.5 分；＜80% → 0 分。因公不计缺勤、也不进应到；伤病免修按 0.6 分、残疾免修按 1.0 分（在汇总页点学生详情里标记）。'));
     view.appendChild(c2);
 
