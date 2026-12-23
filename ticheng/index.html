@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="体测成绩">
 <meta name="theme-color" content="#f4f1e9">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png?202612160842">
+<link rel="apple-touch-icon" href="icon-180.png?202612231715">
 <title>体测成绩 · 初一男生</title>
 <style>
 :root{
@@ -128,6 +128,9 @@ nav button.on{color:var(--green)}
 .item .sc .gap{font-size:10px}
 .gap-ok{color:var(--green-2)}
 .gap-bad{color:var(--red)}
+.zk-honor{color:var(--amber);font-weight:600}
+.zk-sum{font-size:12px;color:var(--ink-soft);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.zk-item .sc{flex:0 0 70px}
 
 .hint{font-size:11.5px;color:var(--muted);background:var(--amber-soft);border:1px solid #f0e0bf;
   color:#7a5714;border-radius:12px;padding:9px 11px;margin-bottom:10px;line-height:1.5}
@@ -251,7 +254,7 @@ nav button.on{color:var(--green)}
 <div class="toast" id="toast"></div>
 
 <script>window.STUDENTS = [];</script>
-<script>window.BUILD = "2026-12-16 08:42";</script>
+<script>window.BUILD = "2026-12-23 17:15";</script>
 <script src="scoring.js"></script>
 <script>
 (function(){
@@ -451,6 +454,38 @@ function renderDetail(){
   });
   bd.appendChild(card);
 
+  /* ----- 体育中考选考（单独评分，不计入体测总分） ----- */
+  var zkCard=el('div','card','<h3>体育中考 · 选考项目 <small>单独评分 · 不计入体测总分</small></h3>');
+  zkCard.appendChild(el('div','hint','石家庄体育中考现场测试第三类选考（七选一，满分 8 分），按《河北省现场测试项目成绩评定标准（2024 年修订）》直接评分。成绩只在本卡片单独显示，<b>不计入上方国家学生体质健康测试总分</b>。'));
+  S.ZK_ITEMS.forEach(function(it){
+    var g=S.ZK_STD.m[it.key];
+    var fullTh=g.rows[0][0];
+    var wrap=el('div','item zk-item');
+    var sub = it.kind==='high' ? ('次/分钟 · 满分 '+fullTh+' 次') : ('秒 · 满分 '+fullTh+'″');
+    wrap.innerHTML='<span class="lb">'+it.name+'<em>'+sub+'</em></span>';
+    var inp=document.createElement('input');
+    inp.type='text'; inp.inputMode='decimal';
+    inp.placeholder=it.kind==='high' ? '如 16' : '如 13.2';
+    inp.value=(stu[it.key]==null?'':stu[it.key]);
+    inp.oninput=function(){
+      var val=inp.value.trim(); var n=Number(val);
+      stu[it.key]=(val===''||isNaN(n))?null:n;
+      save();
+      refreshNumbers();
+    };
+    wrap.appendChild(inp);
+    var scEl=el('span','sc'); scEl.innerHTML=zkScoreHtml(S.zkScore(stu,it.key,'m'));
+    wrap.appendChild(scEl);
+    wrap._zk=it; wrap._sc=scEl;
+    zkCard.appendChild(wrap);
+  });
+  var zkSum=el('div','zk-sum',''); zkSum.id='zkSum';
+  zkCard.appendChild(zkSum);
+  zkCard.appendChild(el('div','footnote','男标准（满分 8 分）：足球 12.1″ / 篮球 14.1″ / 排球 15 次；7.5 分 12.9″ / 14.9″ / 14 次；7 分 13.7″ / 15.7″ / 13 次；6.4 分 14.5″ / 16.5″ / 12 次。完成测试但低于最低线按 6.4 分计，未完成计 0 分；计时按 0.1 秒向上取整。荣誉标准：足球 ≤12.1″、篮球 ≤13.1″、排球 ≥35 次。'));
+  zkCard.appendChild(el('div','footnote','此分数独立于国家学生体质健康测试，不计入总分、等级和排名。'));
+  bd.appendChild(zkCard);
+  updateZkSum(stu);
+
   var detail=el('div','card','<h3>各项得分与达标线 <small>及格 60 分 · 满分 100 分</small></h3>');
   S.ITEMS.forEach(function(it){
     var p=r.parts[it.key];
@@ -496,6 +531,11 @@ function renderDetail(){
       e.innerHTML='<span class="n">'+it.name+(p.missing?' <span class="dot"></span>':'')+'</span>'+
         '<span class="s">'+(p.missing?'缺测':p.score+' 分')+'</span>';
     });
+    Array.prototype.forEach.call(bd.querySelectorAll('.zk-item'),function(it){
+      var z=it._zk; if(!z) return;
+      it._sc.innerHTML=zkScoreHtml(S.zkScore(stu,z.key,'m'));
+    });
+    updateZkSum(stu);
   }
 }
 function linesOf(it){
@@ -515,6 +555,19 @@ function linesOf(it){
   return '及格 '+fmt(sv)+' · 满分 '+fmt(hv);
 }
 function weightOf(k){ var m={height:0,weight:0,bmi:15,vital:15,run50:20,sitreach:10,longjump:10,pullup:10,run1000:20}; return m[k]||0; }
+function zkScoreHtml(r){
+  if(r.missing) return '<b>—</b><span class="gap">未录</span>';
+  return '<b>'+r.score+'</b><span class="gap'+(r.honor?' zk-honor':'')+'">'+(r.honor?'达荣誉':'分')+'</span>';
+}
+function updateZkSum(stu){
+  var box=$('#zkSum'); if(!box) return;
+  var parts=[];
+  S.ZK_ITEMS.forEach(function(it){
+    var r=S.zkScore(stu,it.key,'m');
+    if(!r.missing) parts.push(it.short+' '+r.score+' 分'+(r.honor?'（达荣誉标准）':''));
+  });
+  box.textContent = parts.length ? ('已录 '+parts.length+' 项：'+parts.join(' · ')) : '尚未录入选考项目';
+}
 function closeDetail(){
   $('#detail').classList.remove('on');
   document.body.classList.remove('lock');
@@ -554,6 +607,22 @@ function renderStats(){
   });
   card.appendChild(el('div','footnote','只统计已录入该项目的人；“N人 · x%及格”指该项目有成绩的人数与及格率。'));
   box.appendChild(card);
+
+  // 体育中考选考（单独计分，不计入体测总分）
+  var zkCard=el('div','card','<h3>体育中考选考 <small>单独计分 · 不计入体测总分</small></h3>');
+  S.ZK_ITEMS.forEach(function(it){
+    var vals=arr.map(function(s){ return S.zkScore(s,it.key,'m'); }).filter(function(x){ return !x.missing; });
+    var m=vals.length? vals.reduce(function(a,b){return a+b.score;},0)/vals.length : 0;
+    var full=vals.filter(function(x){return x.score>=S.ZK_MAX;}).length;
+    var hon=vals.filter(function(x){return x.honor;}).length;
+    var p=el('div','pitem',
+      '<span class="nm">'+it.short+'<em>'+vals.length+' 人'+(vals.length?(' · 满分 '+full+' 人'):'')+(hon?(' · 荣誉 '+hon+' 人'):'')+'</em></span>'+
+      '<span class="track"><i style="width:'+(vals.length?Math.max(0,Math.min(100,m/S.ZK_MAX*100)):0)+'%"></i></span>'+
+      '<span class="num">'+(vals.length?m.toFixed(1):'—')+'</span>');
+    zkCard.appendChild(p);
+  });
+  zkCard.appendChild(el('div','footnote','按已录入选考项目的学生统计，平均分满分 8 分（石家庄中考体育选考）。该成绩单独计算，不参与上方体测总分、平均分与排名。'));
+  box.appendChild(zkCard);
 
   // 排行榜
   rows.sort(function(a,b){return b.r.total-a.r.total;});
@@ -607,8 +676,10 @@ function renderData(){
   about.appendChild(el('div','note',
     '评分表：《国家学生体质健康标准（2014年修订）》初一男生 7 项（BMI 15%、肺活量 15%、50米 20%、'+
     '坐位体前屈 10%、立定跳远 10%、引体向上 10%、1000米 20%），加分最多 20 分（引体向上、1000米各 10 分）。'+
-    '<br>及格 60 分、良好 80 分、优秀 90 分。数据只存在本机浏览器，不联网。'));
-  about.appendChild(el('div','footnote','构建时间 '+ (window.BUILD||'') +' · 版本 1.0'));
+    '<br>及格 60 分、良好 80 分、优秀 90 分。'+
+    '<br>另含「体育中考选考」足球运球绕杆 / 篮球运球绕杆 / 排球正面双手垫球录入与直接评分（石家庄中考体育第三类选考，满分 8 分；河北省 2024 年修订标准），该分数单独计算，<b>不计入</b>体测总分。'+
+    '<br>数据只存在本机浏览器，不联网。'));
+  about.appendChild(el('div','footnote','构建时间 '+ (window.BUILD||'') +' · 版本 1.1'));
   box.appendChild(about);
 }
 
@@ -644,16 +715,20 @@ function importJSON(){
   inp.click();
 }
 function exportCSV(){
-  var head=['班级','学号','姓名','身高cm','体重kg','BMI','肺活量','50米','立定跳远m','体前屈cm','引体向上','1000米','总分','等级','加分','缺测项'];
+  var head=['班级','学号','姓名','身高cm','体重kg','BMI','肺活量','50米','立定跳远m','体前屈cm','引体向上','1000米','总分','等级','加分','缺测项','中考足球秒','足球得分','中考篮球秒','篮球得分','中考排球次','排球得分'];
   var lines=[head.join(',')];
   var list = (state.tab==='list') ? filtered() : state.students;
   list.forEach(function(s){
     var r=S.scoreStudent(s,{mode:'strict'});
+    var zf=S.zkScore(s,'zkFootball','m'), zb=S.zkScore(s,'zkBasketball','m'), zv=S.zkScore(s,'zkVolleyball','m');
     lines.push([
       s.cls+'班', s.no, s.name, nz(s.height), nz(s.weight), r.bmi==null?'':r.bmi, nz(s.vital),
       nz(s.run50), nz(s.longjump), nz(s.sitreach), nz(s.pullup),
       s.run1000==null?'':('"'+S.fmtRun1000(S.parseRun1000(s.run1000))+'"'),
-      r.total, r.level, r.bonus, r.missingCount
+      r.total, r.level, r.bonus, r.missingCount,
+      nz(s.zkFootball), zf.missing?'':zf.score,
+      nz(s.zkBasketball), zb.missing?'':zb.score,
+      nz(s.zkVolleyball), zv.missing?'':zv.score
     ].join(','));
   });
   download('体测成绩_'+stamp()+'.csv', '\ufeff'+lines.join('\r\n'), 'text/csv;charset=utf-8');
@@ -753,6 +828,20 @@ function studentCard(stu){
     ctx.fillText(p.missing?'缺测':String(p.score), 900, y);
     y+=64;
   });
+  // 体育中考选考（不计入总分，仅作展示）
+  var zkParts=[];
+  S.ZK_ITEMS.forEach(function(it){
+    var zr=S.zkScore(stu,it.key,'m');
+    if(zr.missing) return;
+    var zd = it.kind==='high' ? (zr.value+' 次') : (zr.value.toFixed(1)+' 秒');
+    zkParts.push(it.short+' '+zd+' '+zr.score+' 分'+(zr.honor?'(荣誉)':''));
+  });
+  if(zkParts.length){
+    var zkLine='体育中考选考（不计入总分）：'+zkParts.join(' · ');
+    var fs=22; setFont(ctx,fs,'500'); ctx.fillStyle='#a56a17';
+    while(fs>12 && ctx.measureText(zkLine).width>w-176){ fs-=1; setFont(ctx,fs,'500'); }
+    ctx.fillText(zkLine, 88, 1196);
+  }
   setFont(ctx,24); ctx.fillStyle='#99a29b';
   ctx.fillText('依据《国家学生体质健康标准（2014年修订）》初一男生评分表', 88, h-70);
   ctx.fillText('生成于 '+new Date().toLocaleString('zh-CN'), 88, h-34);
