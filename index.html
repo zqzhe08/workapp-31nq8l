@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="工作小程序">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="我的工作小程序：跑操计分与体测成绩。数据只保存在本机。">
+<meta name="description" content="我的工作小程序：跑操计分、体测成绩与体育课/课间操签到。数据只保存在本机。">
 <title>工作小程序</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-hub-180.png">
@@ -33,7 +33,8 @@ main{padding:18px 16px 0;display:flex;flex-direction:column;gap:12px;}
 .tool:active{transform:scale(.99);}
 .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-weight:700;font-size:22px;color:#fff;flex:none;}
 .ic.run{background:linear-gradient(150deg,#2c7a5b,#17513b);}
-.ic.test{background:linear-gradient(150deg,#c08a3e,#8a5a1c);}
+.ic.test{background:linear-gradient(150deg,#c99346,#8a5a1c);}
+.ic.sign{background:linear-gradient(150deg,#3d7ca3,#2f5d7c);}
 .tool-main{flex:1;min-width:0;}
 .tool-main b{display:block;font-size:17px;}
 .tool-main span{display:block;font-size:12px;color:var(--muted);margin-top:3px;}
@@ -47,7 +48,7 @@ main{padding:18px 16px 0;display:flex;flex-direction:column;gap:12px;}
 <div class="hero">
   <div class="brand"><i></i>我的工作</div>
   <h1>工作小程序</h1>
-  <div class="sub">跑操 · 体测</div>
+  <div class="sub">跑操 · 体测 · 签到</div>
 </div>
 <main>
   <a class="tool" href="./paocao/">
@@ -60,8 +61,13 @@ main{padding:18px 16px 0;display:flex;flex-direction:column;gap:12px;}
     <span class="tool-main"><b>体测成绩</b><span>三年六学期 · 国标体测 + 体育中考（必考/抽考/选考）</span><em id="statTest">读取中…</em></span>
     <span class="arrow">›</span>
   </a>
+  <a class="tool" href="./qiandao/">
+    <span class="ic sign">签</span>
+    <span class="tool-main"><b>签到</b><span>体育课 / 课间操出勤 · 按中考过程性考核自动折算 1 分 · 公示表</span><em id="statSign">读取中…</em></span>
+    <span class="arrow">›</span>
+  </a>
   <p class="note">成绩只保存在这台手机，不上传网络。<br>请定期在各自页面里「设置 / 数据 → 导出备份」，存到 iCloud 或微信收藏。</p>
-  <p class="foot">工作小程序 · v2026-12-23 17:43</p>
+  <p class="foot">工作小程序 · v2026-12-23 18:15</p>
 </main>
 <script>
 (function () {
@@ -82,6 +88,13 @@ main{padding:18px 16px 0;display:flex;flex-direction:column;gap:12px;}
   if (test && test.students) {
     testEl.textContent = test.students.length ? "已录入 " + test.students.length + " 人" : "还没有数据";
   } else testEl.textContent = "还没有数据";
+
+  var signEl = document.getElementById("statSign");
+  var sign = read("qiandao-v1");
+  if (sign && sign.roster && sign.roster.length) {
+    var ns = sign.sessions ? Object.keys(sign.sessions).length : 0;
+    signEl.textContent = sign.roster.length + " 人 · 已录 " + ns + " 场考勤";
+  } else signEl.textContent = "还没有名单（从体测 JSON 导入）";
 })();
 
 if ("serviceWorker" in navigator) {
