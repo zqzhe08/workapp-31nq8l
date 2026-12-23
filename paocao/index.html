@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1B5E46">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1B5E46" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1412" media="(prefers-color-scheme: dark)">
 <meta name="description" content="2026级初一体育部跑操计分：每天上午、下午两次，按计分条记分，导出日报、周报和排名图片。">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -12,8 +14,8 @@
 <meta name="format-detection" content="telephone=no">
 <title>跑操计分 · 初一体育部</title>
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icon-180.png?202612231829">
-<link rel="icon" type="image/png" href="./icon-192.png?202612231829">
+<link rel="apple-touch-icon" href="./icon-180.png?202612231836">
+<link rel="icon" type="image/png" href="./icon-192.png?202612231836">
 <style>
 :root {
   --green: #1b5e46;
@@ -1958,6 +1960,108 @@ a.tab {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---------------- 夜间模式（跟随系统 外观） ---------------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --green: #2f8f6d;
+    --green-2: #3ba07c;
+    --green-soft: #172a22;
+    --green-line: rgba(90, 170, 140, 0.2);
+    --amber: #d39b47;
+    --amber-soft: #2b2316;
+    --blue: #5b9cc4;
+    --blue-soft: #15242e;
+    --bg: #0f1412;
+    --card: #171d1a;
+    --ink: #e6ede8;
+    --muted: #8c9a92;
+    --line: #27312c;
+    --line-soft: #1e2622;
+    --danger: #df7a6c;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+  html, body { background: var(--bg); }
+  .shell { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4); }
+  .card { border-color: var(--line); }
+  .btn.plain { background: var(--card); color: var(--ink); }
+  .btn.danger { background: #2f1e1b; color: var(--danger); }
+  .icon-btn { background: var(--card); }
+  .pill.off { background: #1f2723; }
+  .pill.am { color: #e2b567; }
+  .run-card { background: var(--card); border-color: var(--line); }
+  .run-card.done { border-color: #2b4d3f; }
+  .progress { background: #1f2723; }
+  .rank { background: #1b221f; }
+  .rank.r1 { background: #2e2716; color: #f0d08a; }
+  .rank.r2 { background: #222b27; color: #b9c6bf; }
+  .rank.r3 { background: #2f2318; color: #e0b58a; }
+  .notice { border-color: #4a3c1f; color: #e2c27e; }
+  .notice p { color: #c7ad7c; }
+  .notice .notice-icon { background: rgba(211, 155, 71, 0.16); }
+  .notice.green { border-color: #264436; }
+  .notice.green p { color: #9dc3b0; }
+  .detail-head { background: rgba(15, 20, 18, 0.92); border-bottom-color: var(--line); }
+  .ring { background: conic-gradient(var(--green) calc(var(--p) * 1%), #232c27 0); }
+  .ring::before { background: var(--card); }
+  .class-row { background: var(--card); border-color: var(--line); }
+  .class-row:active { background: #1d2521; }
+  .class-row.recorded { border-color: #2b4d3f; }
+  .class-row.part { border-color: #5a4a24; }
+  .class-row.part .class-no { color: var(--amber); }
+  .chevron { color: #4a5852; }
+  .sticky-actions { background: rgba(15, 20, 18, 0.92); }
+  .overlay { background: rgba(0, 0, 0, 0.62); }
+  .sheet { background: var(--card); box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.5); }
+  .grab { background: #3a463f; }
+  .sheet-close { background: #222b26; }
+  .opt { background: #1f2723; }
+  .field input { background: #121815; }
+  .field input:focus { background: #121815; border-color: #3a8a6c; }
+  .sheet-actions { background: var(--card); box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.3); }
+  .bsheet { background: #131a16; }
+  .bsheet.pm { background: #121a20; }
+  .bopt { background: var(--card); }
+  .bnote { background: #121815; }
+  .bnote:focus { border-color: #3a8a6c; }
+  .seg { background: #1f2723; }
+  .seg button.on { background: var(--card); }
+  .table-card { background: var(--card); border-color: var(--line); }
+  table.grid th { background: #1b231f; color: var(--muted); }
+  table.grid th small { color: #6f7c75; }
+  table.grid td.zero { color: #5f6c65; }
+  table.grid td.holiday { color: #b4976a; }
+  table.grid th:first-child, table.grid td:first-child { background: var(--card); }
+  table.grid th:first-child { background: #1b231f; }
+  table.grid.plain th, table.grid.plain th:first-child { background: #1b231f; border-bottom-color: var(--line-strong); }
+  table.grid.plain td { background: var(--card); }
+  table.grid tfoot td { background: #1b231f; }
+  .week-nav { background: var(--card); }
+  .week-nav .icon-btn { background: #1f2723; }
+  .cal-cell { background: var(--card); }
+  .cal-cell.out { color: #4f5c56; }
+  .cal-cell.weekend { background: #141b18; color: #7d8a84; }
+  .cal-cell.holiday { background: #2a2416; color: #d8b578; }
+  .cal-cell.norun { background: #1c2320; color: #66736d; }
+  .list { background: var(--card); border-color: var(--line); }
+  .list-row { background: var(--card); }
+  .list-row:active { background: #1d2521; }
+  .list-icon.red { background: #2f1e1b; }
+  .list-arrow { color: #4a5852; }
+  .field-card input { background: #121815; }
+  .field-card input:focus { background: #121815; border-color: #3a8a6c; }
+  .stats-grid div { background: var(--card); }
+  .tabbar { background: rgba(15, 20, 18, 0.94); }
+  .tab { color: #7f8d86; }
+  .toast { background: rgba(42, 56, 50, 0.96); color: #eef3ef; }
+  .dialog { background: var(--card); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); }
+  .lg[style*="background:#fff;"] { background: var(--card) !important; border-color: var(--line) !important; }
+  .lg[style*="background:#fff7ea"] { background: #2a2416 !important; border-color: #54451f !important; }
+  .lg[style*="background:#f1f3f1"] { background: #1c2320 !important; }
+  input, select { color-scheme: dark; }
 }
 
 </style>
