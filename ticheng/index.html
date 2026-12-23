@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-title" content="体测成绩">
 <meta name="theme-color" content="#f4f1e9">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png?202612231715">
-<title>体测成绩 · 初一男生</title>
+<link rel="apple-touch-icon" href="icon-180.png?202612231735">
+<title>体测成绩 · 男生</title>
 <style>
 :root{
   --paper:#f4f1e9;--paper-deep:#ece7db;--card:#fffdf8;--ink:#1b2a24;--ink-soft:#33443c;
@@ -56,6 +56,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(244,241,233,.92);backdro
 .chip{flex:0 0 auto;padding:5px 11px;border-radius:999px;border:1px solid var(--line-strong);
   background:var(--card);color:var(--ink-soft);font-size:12.5px;white-space:nowrap}
 .chip.on{background:var(--green);border-color:var(--green);color:#fff}
+#terms .chip{padding:4px 10px;font-size:12px}
+#terms .chip.on{background:var(--ink);border-color:var(--ink)}
 
 /* 列表 */
 main{padding:10px 12px 24px}
@@ -114,7 +116,7 @@ nav button.on{color:var(--green)}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);
   padding:12px;margin-bottom:10px;box-shadow:var(--shadow-sm)}
-.card h3{font-size:14px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.card h3{font-size:14px;margin-bottom:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .card h3 small{font-weight:400;color:var(--muted);font-size:11px}
 .item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
 .item:last-child{border-bottom:0}
@@ -129,8 +131,34 @@ nav button.on{color:var(--green)}
 .gap-ok{color:var(--green-2)}
 .gap-bad{color:var(--red)}
 .zk-honor{color:var(--amber);font-weight:600}
-.zk-sum{font-size:12px;color:var(--ink-soft);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.zk-sum{font-size:12px;color:var(--ink-soft);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);line-height:1.6}
 .zk-item .sc{flex:0 0 70px}
+.zk-row.on{background:var(--green-pale);margin:0 -6px;padding-left:6px;padding-right:6px;border-radius:9px}
+.subhd{font-size:12px;font-weight:650;color:var(--green);margin:10px 0 2px;letter-spacing:.3px}
+.subhd small{font-weight:400;color:var(--muted-2);font-size:10.5px;margin-left:4px}
+.zk-draw{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-soft);margin-top:8px;margin-bottom:2px}
+.zk-sel{flex:1;padding:7px 8px;border-radius:10px;border:1px solid var(--line-strong);background:#fff;font-size:13px}
+.pick-row{display:flex;align-items:center;gap:6px;margin:4px 0 2px}
+.pick-lb{font-size:11.5px;color:var(--muted)}
+.pchip{padding:4px 10px;border-radius:999px;border:1px solid var(--line-strong);background:#fff;font-size:12px;color:var(--ink-soft)}
+.pchip.on{background:var(--green);border-color:var(--green);color:#fff}
+.mini-btn{display:block;width:100%;margin-top:8px;padding:8px;border-radius:10px;border:1px dashed var(--line-strong);
+  background:transparent;color:var(--green);font-size:12px}
+.hist-row{display:flex;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px dashed var(--line);font-size:12.5px}
+.hist-row:last-child{border-bottom:0}
+.hist-row.cur{background:var(--green-pale);margin:0 -6px;padding-left:6px;padding-right:6px;border-radius:8px}
+.hist-row .hl{flex:0 0 86px;font-weight:600;color:var(--ink)}
+.hist-row .hl em{display:block;font-style:normal;font-weight:400;font-size:10px;color:var(--muted-2)}
+.hist-row .hr{flex:1;text-align:right;display:flex;justify-content:flex-end;gap:4px;flex-wrap:wrap}
+.hpill{font-size:10.5px;padding:2px 6px;border-radius:999px;background:var(--green-soft);color:var(--green)}
+.hp-zk{background:var(--amber-soft);color:var(--amber)}
+.hp-pr{background:var(--blue-soft);color:var(--blue)}
+.hp-none{background:var(--paper-deep);color:var(--muted-2)}
+.trend{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.trend-hd{font-size:11px;color:var(--muted);margin-bottom:4px}
+.tline{font-size:12px;color:var(--ink-soft);line-height:1.8}
+.tline b{font-weight:600}
+.tline em{font-style:normal;font-size:10px;color:var(--muted-2);margin-left:2px}
 
 .hint{font-size:11.5px;color:var(--muted);background:var(--amber-soft);border:1px solid #f0e0bf;
   color:#7a5714;border-radius:12px;padding:9px 11px;margin-bottom:10px;line-height:1.5}
@@ -207,7 +235,7 @@ nav button.on{color:var(--green)}
 <header>
   <div class="brand">
     <button class="app-switch" id="appSwitch" aria-label="切换小程序" title="点这里切换小程序">
-      <b>体测成绩</b><span class="sub2">初一男生</span><span class="caret">▾</span>
+      <b>体测成绩</b><span class="sub2" id="brandSub">初一男生</span><span class="caret">▾</span>
     </button>
     <span class="pills">
       <span class="pill" id="cacheTag" title="页面已存到手机，可离线打开">检测缓存…</span>
@@ -217,6 +245,7 @@ nav button.on{color:var(--green)}
     <div class="search"><input id="q" type="search" placeholder="搜姓名 / 学号" autocomplete="off"></div>
     <button class="sortbtn" id="sortBtn">按班级</button>
   </div>
+  <div class="chips" id="terms"></div>
   <div class="chips" id="chips"></div>
   <div class="chips" id="filters"></div>
 </header>
@@ -254,93 +283,237 @@ nav button.on{color:var(--green)}
 <div class="toast" id="toast"></div>
 
 <script>window.STUDENTS = [];</script>
-<script>window.BUILD = "2026-12-23 17:15";</script>
+<script>window.BUILD = "2026-12-23 17:35";</script>
 <script src="scoring.js"></script>
 <script>
 (function(){
 'use strict';
 var S = window.SCORE;
 var KEY = 'ticheng-v1';
-var state = { students: [], tab: 'list', cls: 'all', q: '', sort: 'cls', cur: null, filter: 'all' };
+
+/* 三年六个学期：跟同一届（2026 级，2029 年中考） */
+var TERMS = [
+  { key:'2026-1', label:'初一上', sub:'2026 秋', grade:1, kind:'fit' },
+  { key:'2026-2', label:'初一下', sub:'2027 春', grade:1, kind:'fit' },
+  { key:'2027-1', label:'初二上', sub:'2027 秋', grade:2, kind:'fit' },
+  { key:'2027-2', label:'初二下', sub:'2028 春', grade:2, kind:'fit' },
+  { key:'2028-1', label:'初三上', sub:'2028 秋', grade:3, kind:'fit' },
+  { key:'2028-2', label:'初三下', sub:'2029 春 · 中考', grade:3, kind:'zk' }
+];
+/* 过程性考核：河北 20 分 = 七下 3 + 八上 7 + 八下 3 + 九上 7（手动录入） */
+var PROC = { '2026-2': 3, '2027-1': 7, '2027-2': 3, '2028-1': 7 };
+var PROC_TERMS = [
+  { key:'2026-2', label:'七下', max:3 }, { key:'2027-1', label:'八上', max:7 },
+  { key:'2027-2', label:'八下', max:3 }, { key:'2028-1', label:'九上', max:7 }
+];
+var LEGACY_FIELDS = ['height','weight','vital','run50','longjump','sitreach','pullup','run1000','zkFootball','zkBasketball','zkVolleyball'];
+
+var state = { students: [], settings: null, tab: 'list', cls: 'all', q: '', sort: 'cls', cur: null, filter: 'all', term: '2026-1' };
 
 function $(s){ return document.querySelector(s); }
 function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
-function toast(msg){ var t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('on')},1600); }
+function toast(msg){ var t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('on')},1800); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+/* ---------- 学期 / 记录辅助 ---------- */
+function termOf(k){ for(var i=0;i<TERMS.length;i++){ if(TERMS[i].key===k) return TERMS[i]; } return TERMS[0]; }
+function curT(){ return termOf(state.term); }
+function gradeName(g){ return {1:'初一',2:'初二',3:'初三'}[g]||'初一'; }
+function recOf(s, tk, create){
+  tk = tk || state.term;
+  if(!s.records) s.records = {};
+  var r = s.records[tk];
+  if(!r && create){ r = {}; s.records[tk] = r; }
+  return r || null;
+}
+function fitOf(s, tk){
+  var T = termOf(tk || state.term);
+  return S.scoreStudent(recOf(s, tk, false) || {}, { mode:'strict', grade:T.grade });
+}
+function zkOf(s, tk){
+  var rec = recOf(s, tk, false) || {};
+  return S.zkTotal(rec, { draw: state.settings.zkDraw, pick: s.zkPick || '' });
+}
+function procOf(s, tk){
+  var r = recOf(s, tk, false) || {};
+  var v = S.num(r.proc);
+  return v == null ? null : v;
+}
+function procTotal(s){
+  var t = 0;
+  PROC_TERMS.forEach(function(p){ var v = procOf(s, p.key); if(v != null) t += v; });
+  return Math.round(t * 10) / 10;
+}
+function totalOf(s, tk){
+  tk = tk || state.term;
+  var T = termOf(tk);
+  if(T.kind === 'zk'){
+    var z = zkOf(s, tk);
+    return { total:z.total, missingCount:z.missingCount, zk:true, z:z };
+  }
+  var r = fitOf(s, tk);
+  return { total:r.total, missingCount:r.missingCount, zk:false, r:r };
+}
+function hasAnyData(){
+  return state.students.some(function(s){
+    if(!s.records) return false;
+    return Object.keys(s.records).some(function(k){ return s.records[k] && Object.keys(s.records[k]).length > 0; });
+  });
+}
 
 /* ---------- 存储 ---------- */
 var canStore = (function(){ try{ localStorage.setItem('__t','1'); localStorage.removeItem('__t'); return true; }catch(e){ return false; } })();
+function defaultSettings(){ return { zkDraw:'rope', lastBackup:null }; }
+function normalizeStudents(list){
+  (list || []).forEach(function(s){
+    if(!s.records){
+      var rec = {};
+      LEGACY_FIELDS.forEach(function(k){
+        if(Object.prototype.hasOwnProperty.call(s, k)){
+          if(s[k] != null && s[k] !== '') rec[k] = s[k];
+          delete s[k];
+        }
+      });
+      s.records = {};
+      if(Object.keys(rec).length) s.records['2026-1'] = rec;
+    }
+    if(s.zkPick == null) s.zkPick = '';
+  });
+  return list || [];
+}
 function load(){
   var raw = null;
   try{ raw = localStorage.getItem(KEY); }catch(e){ raw = null; }
-  if(!raw){ return { students: window.STUDENTS.slice() }; }
+  if(!raw){ return { students: normalizeStudents(window.STUDENTS.slice()), settings: defaultSettings() }; }
   try{
     var d = JSON.parse(raw);
     if(!d || !Array.isArray(d.students)) throw 0;
-    return { students: d.students };
-  }catch(e){ return { students: window.STUDENTS.slice() }; }
+    return { students: normalizeStudents(d.students), settings: normalizeSettings(d.settings) };
+  }catch(e){ return { students: normalizeStudents(window.STUDENTS.slice()), settings: defaultSettings() }; }
+}
+function normalizeSettings(src){
+  var s = defaultSettings();
+  if(src){
+    if(src.zkDraw && S.ZK_DRAW_KEYS.indexOf(src.zkDraw) >= 0) s.zkDraw = src.zkDraw;
+    if(src.lastBackup) s.lastBackup = src.lastBackup;
+  }
+  return s;
 }
 var savedOnce = false;
 function save(){
-  if(!canStore){ if(!savedOnce){ savedOnce=true; toast('当前打开方式无法保存，请用 Safari 打开或添加到主屏幕'); } return; }
+  if(!canStore){ if(!savedOnce){ savedOnce = true; toast('当前打开方式无法保存，请用 Safari 打开或添加到主屏幕'); } return; }
   try{
-    localStorage.setItem(KEY, JSON.stringify({v:2, students:state.students}));
+    localStorage.setItem(KEY, JSON.stringify({ v:3, settings:state.settings, students:state.students }));
     localStorage.setItem(KEY+'-last', new Date().toLocaleString('zh-CN', {hour12:false}));
   }
   catch(e){ toast('保存失败：存储空间不足'); }
 }
+function markBackup(){
+  state.settings.lastBackup = new Date().toISOString();
+  save();
+}
+function daysSinceBackup(){
+  if(!state.settings.lastBackup) return null;
+  var t = new Date(state.settings.lastBackup).getTime();
+  if(isNaN(t)) return null;
+  return Math.max(0, Math.floor((Date.now() - t) / 86400000));
+}
 
 /* ---------- 评分辅助 ---------- */
-function scored(stu){ return S.scoreStudent(stu, {mode: 'strict'}); }
 function fmtNum(v, d){ if(v==null||v===''||isNaN(v)) return '—'; return Number(v).toFixed(d==null?1:d); }
 function clsLabel(c){ return c+'班'; }
+function zkSub(ev){
+  var full = ev.rows[0][0], s;
+  if(ev.key === 'run1000') s = "分.秒 · 满分 " + S.fmtRun1000(full);
+  else if(ev.unit === '秒') s = '秒 · 满分 ' + full + '″';
+  else if(ev.unit === '米') s = '米 · 满分 ' + full;
+  else if(ev.key === 'rope') s = '次/分钟 · 满分 ' + full + ' 次';
+  else s = '次 · 满分 ' + full + ' 次';
+  return s;
+}
+function zkScoreHtml(r){
+  if(r.missing) return '<b>—</b><span class="gap">未录</span>';
+  return '<b>'+r.score+'</b><span class="gap'+(r.honor?' zk-honor':'')+'">'+(r.honor?'达荣誉':'分')+'</span>';
+}
 
 /* ---------- 列表 ---------- */
+function classList(){
+  var set = {};
+  state.students.forEach(function(s){ set[Number(s.cls)] = 1; });
+  var arr = Object.keys(set).map(Number).filter(function(n){ return !isNaN(n); }).sort(function(a,b){ return a-b; });
+  if(!arr.length){ arr = [1,2,3,4,5,6,7,8,9,10]; }
+  return arr;
+}
+function renderTerms(){
+  var box = $('#terms'); if(!box) return; box.innerHTML = '';
+  TERMS.forEach(function(t){
+    var b = el('button', 'chip' + (state.term === t.key ? ' on' : ''), t.label + (t.kind === 'zk' ? ' · 中考' : ''));
+    b.title = t.sub;
+    b.onclick = function(){ setTerm(t.key); };
+    box.appendChild(b);
+  });
+}
+function updateBrand(){
+  var e = $('#brandSub'); if(!e) return;
+  e.textContent = state.students.length ? ('初一男生 · ' + state.students.length + ' 人 · ' + curT().label) : ('初一男生 · ' + curT().label);
+}
 function renderChips(){
-  var box = $('#chips'); box.innerHTML='';
+  var box = $('#chips'); box.innerHTML = '';
   var all = el('button','chip'+(state.cls==='all'?' on':''),'全部');
-  all.onclick=function(){ state.cls='all'; renderChips(); refresh(); };
+  all.onclick = function(){ state.cls = 'all'; renderChips(); refresh(); };
   box.appendChild(all);
-  for(var c=1;c<=10;c++){
-    (function(c){
-      var b=el('button','chip'+(String(state.cls)===String(c)?' on':''), clsLabel(c));
-      b.onclick=function(){ state.cls=c; renderChips(); refresh(); };
-      box.appendChild(b);
-    })(c);
-  }
+  classList().forEach(function(c){
+    var b = el('button','chip'+(String(state.cls)===String(c)?' on':''), clsLabel(c));
+    b.onclick = function(){ state.cls = c; renderChips(); refresh(); };
+    box.appendChild(b);
+  });
 }
 var SHORT = {bmi:'BMI', vital:'肺活量', run50:'50米', sitreach:'体前屈', longjump:'跳远', pullup:'引体', run1000:'1000米'};
 function missingOf(s){
-  var r = scored(s), out = [];
+  var T = curT();
+  var r = fitOf(s);
+  var out = [];
   S.ITEMS.forEach(function(it){ if(r.parts[it.key].missing) out.push(SHORT[it.key]); });
   return out;
 }
-function missCount(){ return state.students.filter(function(s){ return scored(s).missingCount>0; }).length; }
+function missingNamesZk(s){
+  var z = zkOf(s);
+  var out = [];
+  if(z.must.missing) out.push('必考');
+  if(z.draw.missing) out.push('抽考');
+  if(z.choice.missing) out.push('选考');
+  return out;
+}
+function missCount(){ return state.students.filter(function(s){ return totalOf(s).missingCount > 0; }).length; }
 function filtered(){
   var q = state.q.trim().toLowerCase();
   var arr = state.students.filter(function(s){
-    if(state.cls!=='all' && Number(s.cls)!==Number(state.cls)) return false;
-    if(state.filter==='miss' && scored(s).missingCount===0) return false;
-    if(state.filter==='done' && scored(s).missingCount>0) return false;
+    if(state.cls !== 'all' && Number(s.cls) !== Number(state.cls)) return false;
+    var m = totalOf(s).missingCount;
+    if(state.filter === 'miss' && m === 0) return false;
+    if(state.filter === 'done' && m > 0) return false;
     if(!q) return true;
-    return (s.name||'').toLowerCase().indexOf(q)>=0 || String(s.no).indexOf(q)>=0 || String(s.id).indexOf(q)>=0;
+    return (s.name||'').toLowerCase().indexOf(q) >= 0 || String(s.no).indexOf(q) >= 0 || String(s.id).indexOf(q) >= 0;
   });
-  if(state.sort==='score'){ arr.sort(function(a,b){ return scored(b).total - scored(a).total; }); }
-  else if(state.sort==='miss'){ arr.sort(function(a,b){ return scored(b).missingCount - scored(a).missingCount || Number(a.cls)-Number(b.cls) || Number(a.no)-Number(b.no); }); }
+  if(state.sort === 'score'){ arr.sort(function(a,b){ return totalOf(b).total - totalOf(a).total; }); }
+  else if(state.sort === 'miss'){ arr.sort(function(a,b){ return totalOf(b).missingCount - totalOf(a).missingCount || Number(a.cls)-Number(b.cls) || Number(a.no)-Number(b.no); }); }
   else { arr.sort(function(a,b){ return Number(a.cls)-Number(b.cls) || Number(a.no)-Number(b.no); }); }
   return arr;
 }
 function renderFilters(){
-  var box=$('#filters'); if(!box) return; box.innerHTML='';
-  var total=state.students.length, m=missCount();
-  var defs=[['all','全部 '+total,''], ['miss','缺项 '+m,'warn'], ['done','已测齐 '+(total-m),'done']];
+  var box = $('#filters'); if(!box) return; box.innerHTML = '';
+  var total = state.students.length, m = missCount();
+  var defs = [['all','全部 '+total,''], ['miss','缺项 '+m,'warn'], ['done','已测齐 '+(total-m),'done']];
+  if(curT().kind === 'zk'){ defs[2][1] = '已录齐 ' + (total-m); }
   defs.forEach(function(d){
-    var b=el('button','chip '+d[2]+(state.filter===d[0]?' on':''), d[1]);
-    b.onclick=function(){ state.filter=d[0]; renderFilters(); refresh(); };
+    var b = el('button','chip '+d[2]+(state.filter===d[0]?' on':''), d[1]);
+    b.onclick = function(){ state.filter = d[0]; renderFilters(); refresh(); };
     box.appendChild(b);
   });
 }
 function renderList(){
   var box=$('#list'); box.innerHTML='';
+  var T = curT();
   var standalone = (window.navigator.standalone === true) ||
     (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
   if(!standalone && !state.tipOff){
@@ -349,34 +522,50 @@ function renderList(){
     tip.querySelector('button').onclick=function(){ state.tipOff=true; renderList(); };
     box.appendChild(tip);
   }
-  var mTotal = missCount();
-  if(state.filter==='miss'){
-    box.appendChild(el('div','notice','只显示<b>缺项</b>的 '+mTotal+' 人（按班级、学号排序），点名单可逐个体测补录。'));
-  } else if(mTotal>0 && state.filter==='all'){
-    box.appendChild(el('div','notice','还有 <b>'+mTotal+' 人</b>缺项，点上方 <b>「缺项」</b> 只看需要补测的名单；缺哪几项已标在每行下面。'));
+  // 备份提醒（14 天未备份且已有数据）
+  var dbak = daysSinceBackup();
+  if(hasAnyData() && (dbak === null || dbak >= 14)){
+    var bn = el('div','notice',(dbak === null ? '还没有备份过' : '距上次备份已经 <b>'+dbak+' 天</b>')+'，建议把 JSON 备份导出一份存到「文件」里，免得换手机或清理浏览器后丢失。');
+    var bkb = el('button','','去数据页备份'); bkb.onclick = function(){ switchTab('data'); };
+    bn.appendChild(bkb); box.appendChild(bn);
   }
-  var arr=filtered();
+  var mTotal = missCount();
+  if(state.filter === 'miss'){
+    box.appendChild(el('div','notice',(T.kind==='zk' ? '只显示<b>现场测试没录齐</b>的 '+mTotal+' 人' : '只显示<b>缺项</b>的 '+mTotal+' 人')+'（按班级、学号排序），点名单可逐个体测补录。'));
+  } else if(mTotal > 0 && state.filter === 'all'){
+    box.appendChild(el('div','notice',(T.kind==='zk' ? '还有 <b>'+mTotal+' 人</b>现场测试没录齐' : '还有 <b>'+mTotal+' 人</b>缺项')+'，点上方 <b>「缺项」</b> 只看需要补测的名单；缺哪几项已标在每行下面。'));
+  }
+  var arr = filtered();
   if(!arr.length){ box.appendChild(el('div','empty', state.students.length ? '没有匹配的学生' : '还没有学生数据<br><br>点底部「数据」→「导入 JSON 备份」导入你的体测备份')); return; }
-  var frag=document.createDocumentFragment();
+  var frag = document.createDocumentFragment();
   arr.forEach(function(s){
-    var r=scored(s);
-    var row=el('div','row');
-    var miss = r.missingCount>0 ? '<span class="dot" title="有缺项"></span>' : '';
-    var mnames = missingOf(s);
-    var mtext = mnames.length ? '<span class="missline">缺 '+mnames.join('、')+'</span>' : '<span class="okline">已测齐</span>';
-    var who=el('div','who',
+    var tr = totalOf(s);
+    var row = el('div','row');
+    var miss = tr.missingCount > 0 ? '<span class="dot" title="有缺项"></span>' : '';
+    var subline, scHtml;
+    if(tr.zk){
+      var z = tr.z;
+      var names = missingNamesZk(s);
+      subline = names.length ? '<span class="missline">缺 '+names.join('、')+'</span>' : '<span class="okline">必考+抽考+选考已录齐</span>';
+      var tt = (z.missingCount === 3 && z.total === 0) ? '—' : fmtNum(z.total,1);
+      var lv = z.missingCount > 0 ? '<span class="lv lv-不及格">缺 '+z.missingCount+' 项</span>'
+             : (z.honorAll ? '<span class="lv lv-优秀">达荣誉标准</span>' : '<span class="lv lv-良好">现场 /30</span>');
+      scHtml = '<div class="tt">'+tt+'</div>'+lv;
+    } else {
+      var r = tr.r;
+      subline = r.missingCount ? '<span class="missline">缺 '+missingOf(s).join('、')+'</span>' : '<span class="okline">已测齐</span>';
+      scHtml = '<div class="tt">'+fmtNum(r.total,1)+'</div><span class="lv lv-'+r.level+'">'+r.level+'</span>';
+    }
+    var who = el('div','who',
       '<div class="nm">'+esc(s.name)+miss+'</div>'+
-      '<div class="sub">'+clsLabel(s.cls)+' · 学号 '+s.no+' · '+mtext+'</div>');
-    var sc=el('div','score',
-      '<div class="tt">'+fmtNum(r.total,1)+'</div>'+
-      '<span class="lv lv-'+r.level+'">'+r.level+'</span>');
+      '<div class="sub">'+clsLabel(s.cls)+' · 学号 '+s.no+' · '+subline+'</div>');
+    var sc = el('div','score', scHtml);
     row.appendChild(who); row.appendChild(sc);
-    row.onclick=function(){ openDetail(s.id); };
+    row.onclick = function(){ openDetail(s.id); };
     frag.appendChild(row);
   });
   box.appendChild(frag);
 }
-function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
 
 /* ---------- 详情 ---------- */
 var FIELDS = [
@@ -387,257 +576,475 @@ var FIELDS = [
   {k:'longjump', label:'立定跳远', unit:'米', ph:'如 1.95', step:'0.01'},
   {k:'sitreach', label:'坐位体前屈', unit:'cm', ph:'如 6.5', step:'0.1'},
   {k:'pullup', label:'引体向上', unit:'次', ph:'如 3', step:'1'},
-  {k:'run1000', label:'1000米跑', unit:'分.秒', ph:'4.56 或 4\'30\"', step:'0.01', text:true}
+  {k:'run1000', label:'1000米跑', unit:'分.秒', ph:"4.56 或 4'30\"", step:'0.01', text:true}
 ];
 function openDetail(id){
   state.cur = id;
-  var stu = state.students.find(function(s){return s.id===id;});
+  var stu = state.students.find(function(s){ return s.id === id; });
   if(!stu) return;
   $('#dTitle').textContent = stu.cls+'班 · '+stu.name;
   renderDetail();
   $('#detail').classList.add('on');
   document.body.classList.add('lock');
 }
-function curStu(){
-  return state.students.find(function(s){return s.id===state.cur;});
-}
+function curStu(){ return state.students.find(function(s){ return s.id === state.cur; }); }
+
 function renderDetail(){
-  var stu=curStu(); if(!stu) return;
-  var r=S.scoreStudent(stu,{mode:'strict'});
-  var bd=$('#dBody'); bd.innerHTML='';
+  var stu = curStu(); if(!stu) return;
+  var T = curT(), tk = T.key, grade = T.grade;
+  var rec = recOf(stu, tk, false);
+  if(!rec) rec = {};
+  function attachRec(){ if(!stu.records[tk]) stu.records[tk] = rec; }
+  var r = S.scoreStudent(rec, { mode:'strict', grade:grade });
+  var z = zkOf(stu, tk);
+  var bd = $('#dBody'); bd.innerHTML = '';
+  $('#dTitle').textContent = stu.cls+'班 · '+stu.name;
 
-  var hero=el('div','hero',
-    '<div class="n">'+esc(stu.name)+'</div>'+
-    '<div class="m">'+clsLabel(stu.cls)+' · 学号 '+stu.no+' · '+S.ITEMS.length+' 项 · 缺 '+r.missingCount+' 项</div>'+
-    '<div class="big"><b>'+fmtNum(r.total,1)+'</b><span>分</span></div>'+
-    '<div class="tag">'+r.level+' · 满分 120'+(r.bonus?(' · 加分 +'+r.bonus):'')+(r.bmi?(' · BMI '+r.bmi+' '+r.bmiLevel):'')+'</div>');
-  bd.appendChild(hero);
+  // 学期切换
+  var tchips = el('div','chips',''); tchips.style.paddingTop = '0';
+  TERMS.forEach(function(t){
+    var b = el('button','chip'+(t.key===tk?' on':''), t.label + (t.kind==='zk'?' · 中考':''));
+    b.title = t.sub;
+    b.onclick = function(){ setTerm(t.key); };
+    tchips.appendChild(b);
+  });
+  bd.appendChild(tchips);
 
-  if(r.missingCount>0){
-    bd.appendChild(el('div','hint','还有 '+r.missingCount+' 项没录，按 0 分计入总分。补录后分数会自动更新。'));
+  // Hero
+  if(T.kind === 'zk'){
+    var pt = procTotal(stu);
+    var zTotal = Math.round((pt + z.total) * 10) / 10;
+    var hero = el('div','hero',
+      '<div class="n">'+esc(stu.name)+'</div>'+
+      '<div class="m">'+clsLabel(stu.cls)+' · 学号 '+stu.no+' · '+T.label+' · 体育中考总分</div>'+
+      '<div class="big"><b>'+fmtNum(zTotal,1)+'</b><span>分 / 50</span></div>'+
+      '<div class="tag">现场 '+fmtNum(z.total,1)+'/30 · 过程性 '+fmtNum(pt,1)+'/20'+(z.missingCount?(' · 现场缺 '+z.missingCount+' 项'):'')+'</div>');
+    bd.appendChild(hero);
+  } else {
+    var hero = el('div','hero',
+      '<div class="n">'+esc(stu.name)+'</div>'+
+      '<div class="m">'+clsLabel(stu.cls)+' · 学号 '+stu.no+' · '+T.label+' · 国标 '+S.ITEMS.length+' 项 · 缺 '+r.missingCount+' 项</div>'+
+      '<div class="big"><b>'+fmtNum(r.total,1)+'</b><span>分</span></div>'+
+      '<div class="tag">'+r.level+' · 满分 120'+(r.bonus?(' · 加分 +'+r.bonus):'')+(r.bmi?(' · BMI '+r.bmi+' '+r.bmiLevel):'')+'</div>');
+    bd.appendChild(hero);
+    if(r.missingCount > 0){
+      bd.appendChild(el('div','hint','还有 '+r.missingCount+' 项没录，按 0 分计入总分。补录后分数会自动更新。'));
+    }
   }
 
-  var card=el('div','card','<h3>录入成绩 <small>改完自动保存</small></h3>');
+  // 国标录入
+  var card = el('div','card','<h3>国标录入 <small>'+T.label+' · '+gradeName(grade)+'男生标准 · 改完自动保存</small></h3>');
   FIELDS.forEach(function(f){
-    var v = stu[f.k];
+    var v = rec[f.k];
     var part = r.parts[f.k];
-    var wrap=el('div','item');
+    var wrap = el('div','item');
     var scHtml = '';
-    if(f.k==='height'||f.k==='weight'){ scHtml='<span class="sc">'+(f.k==='height'?'<b>'+(stu.height&&stu.weight?(r.bmi||'—'):'—')+'</b>BMI':'')+'</span>'; }
-    else {
+    if(f.k === 'height' || f.k === 'weight'){
+      scHtml = '<span class="sc">'+(f.k==='height' ? '<b>'+(rec.height && rec.weight ? (r.bmi||'—') : '—')+'</b>BMI' : '')+'</span>';
+    } else {
       var sc = part.score, miss = part.missing;
-      scHtml='<span class="sc"><b>'+(miss?'0':sc)+'</b><span class="gap '+(miss?'gap-bad':'')+'">'+(miss?'未录':'分')+'</span></span>';
+      scHtml = '<span class="sc"><b>'+(miss?0:sc)+'</b><span class="gap '+(miss?'gap-bad':'')+'">'+(miss?'未录':'分')+'</span></span>';
     }
-    var sub = (f.k==='height'||f.k==='weight') ? (f.unit+' · BMI 15%')
-            : (f.k==='run1000' ? '分.秒 · 权重 '+weightOf(f.k)+'%'
-            : f.unit+' · 权重 '+weightOf(f.k)+'%');
+    var sub = (f.k==='height' || f.k==='weight') ? (f.unit+' · BMI 15%')
+            : (f.k==='run1000' ? '分.秒 · 权重 '+weightOf(f.k)+'%' : f.unit+' · 权重 '+weightOf(f.k)+'%');
     wrap.innerHTML = '<span class="lb">'+f.label+'<em>'+sub+'</em></span>';
-    var inp=document.createElement('input');
-    inp.type='text'; inp.inputMode = f.text?'text':'decimal';
-    inp.placeholder=f.ph; inp.value = (v==null?'':v);
-    inp.oninput=function(){
-      var val=inp.value.trim();
-      var key=f.k;
-      if(key==='run1000'){
-        stu[key]= val==='' ? null : val;
-      } else {
-        stu[key]= val==='' ? null : Number(val);
-      }
-      save();
-      refreshNumbers();
+    var inp = document.createElement('input');
+    inp.type = 'text'; inp.inputMode = f.text ? 'text' : 'decimal';
+    inp.placeholder = f.ph; inp.value = (v == null ? '' : v);
+    inp.oninput = function(){
+      var val = inp.value.trim();
+      attachRec();
+      var key = f.k;
+      if(key === 'run1000'){ rec[key] = val === '' ? null : val; }
+      else { rec[key] = val === '' ? null : Number(val); }
+      save(); refreshNumbers();
     };
     wrap.appendChild(inp);
-    var scEl=el('span','sc'); scEl.innerHTML=scHtml;
+    var scEl = el('span','sc'); scEl.innerHTML = scHtml;
     wrap.appendChild(scEl);
     card.appendChild(wrap);
-    wrap._f=f; wrap._sc=scEl;
+    wrap._f = f; wrap._sc = scEl;
   });
   bd.appendChild(card);
 
-  /* ----- 体育中考选考（单独评分，不计入体测总分） ----- */
-  var zkCard=el('div','card','<h3>体育中考 · 选考项目 <small>单独评分 · 不计入体测总分</small></h3>');
-  zkCard.appendChild(el('div','hint','石家庄体育中考现场测试第三类选考（七选一，满分 8 分），按《河北省现场测试项目成绩评定标准（2024 年修订）》直接评分。成绩只在本卡片单独显示，<b>不计入上方国家学生体质健康测试总分</b>。'));
-  S.ZK_ITEMS.forEach(function(it){
-    var g=S.ZK_STD.m[it.key];
-    var fullTh=g.rows[0][0];
-    var wrap=el('div','item zk-item');
-    var sub = it.kind==='high' ? ('次/分钟 · 满分 '+fullTh+' 次') : ('秒 · 满分 '+fullTh+'″');
-    wrap.innerHTML='<span class="lb">'+it.name+'<em>'+sub+'</em></span>';
-    var inp=document.createElement('input');
-    inp.type='text'; inp.inputMode='decimal';
-    inp.placeholder=it.kind==='high' ? '如 16' : '如 13.2';
-    inp.value=(stu[it.key]==null?'':stu[it.key]);
-    inp.oninput=function(){
-      var val=inp.value.trim(); var n=Number(val);
-      stu[it.key]=(val===''||isNaN(n))?null:n;
-      save();
-      refreshNumbers();
+  // 体育中考 · 现场测试
+  var zkCard = el('div','card','<h3>体育中考 · 现场测试 <small>单独计分 · 不计入国标体测总分</small></h3>');
+  zkCard.appendChild(el('div','hint','石家庄体育中考现场测试满分 30 分 = 必考 12 + 抽考 10 + 选考 8，按《河北省现场测试项目成绩评定标准（2024 年修订）》直接评分。分数单独显示与统计，<b>不计入上方国标体测总分</b>。'));
+  var selRow = el('div','zk-draw','<span>本年度抽考项目</span>');
+  var sel = document.createElement('select'); sel.className = 'zk-sel';
+  S.ZK_DRAW_KEYS.forEach(function(k){
+    var o = document.createElement('option'); o.value = k;
+    o.textContent = S.ZK_EVENTS[k].name + '（10 分）';
+    if(k === state.settings.zkDraw) o.selected = true;
+    sel.appendChild(o);
+  });
+  sel.onchange = function(){ state.settings.zkDraw = sel.value; save(); renderDetail(); };
+  selRow.appendChild(sel);
+  zkCard.appendChild(selRow);
+
+  function zkRow(ev){
+    var wrap = el('div','item zk-item zk-row');
+    var sub = zkSub(ev);
+    if(ev.group === 'draw' && ev.key === state.settings.zkDraw) sub += ' · 计入抽考';
+    if(ev.group === 'choice' && stu.zkPick === ev.key) sub += ' · 计入选考';
+    var on = (ev.key === 'run1000') || (ev.group === 'draw' && ev.key === state.settings.zkDraw) || (ev.group === 'choice' && stu.zkPick === ev.key);
+    if(on) wrap.classList.add('on');
+    wrap.innerHTML = '<span class="lb">'+ev.name+'<em>'+sub+'</em></span>';
+    var inp = document.createElement('input');
+    inp.type = 'text'; inp.inputMode = ev.round === 'run' ? 'text' : 'decimal';
+    inp.placeholder = ev.ph;
+    inp.value = (rec[ev.field] == null ? '' : rec[ev.field]);
+    inp.oninput = function(){
+      var val = inp.value.trim();
+      attachRec();
+      if(ev.round === 'run'){ rec[ev.field] = val === '' ? null : val; }
+      else { var n = Number(val); rec[ev.field] = (val === '' || isNaN(n)) ? null : n; }
+      save(); refreshNumbers();
     };
     wrap.appendChild(inp);
-    var scEl=el('span','sc'); scEl.innerHTML=zkScoreHtml(S.zkScore(stu,it.key,'m'));
+    var scEl = el('span','sc'); scEl.innerHTML = zkScoreHtml(S.zkEventScore(rec, ev.key));
     wrap.appendChild(scEl);
-    wrap._zk=it; wrap._sc=scEl;
-    zkCard.appendChild(wrap);
+    wrap._zk = ev.key; wrap._sc = scEl;
+    return wrap;
+  }
+  zkCard.appendChild(el('div','subhd','必考 <small>12 分</small>'));
+  zkCard.appendChild(zkRow(S.ZK_EVENTS.run1000));
+  zkCard.appendChild(el('div','subhd','抽考 <small>10 分 · 只把上面选定的抽考项目计入总分，其余仅作记录</small>'));
+  S.ZK_DRAW_KEYS.forEach(function(k){ zkCard.appendChild(zkRow(S.ZK_EVENTS[k])); });
+  zkCard.appendChild(el('div','subhd','选考 <small>8 分 · 足球 / 篮球 / 排球 三选一</small>'));
+
+  var pickBox = el('div','pick-row','');
+  pickBox.appendChild(el('span','pick-lb','本人选考项目'));
+  S.ZK_CHOICE_KEYS.forEach(function(k){
+    var ev = S.ZK_EVENTS[k];
+    var b = el('button','pchip'+(stu.zkPick===k?' on':''), ev.short);
+    b.onclick = function(){ stu.zkPick = (stu.zkPick === k ? '' : k); save(); renderDetail(); };
+    pickBox.appendChild(b);
   });
-  var zkSum=el('div','zk-sum',''); zkSum.id='zkSum';
+  zkCard.appendChild(pickBox);
+  S.ZK_CHOICE_KEYS.forEach(function(k){ zkCard.appendChild(zkRow(S.ZK_EVENTS[k])); });
+
+  var quote = el('button','mini-btn','引用本学期国标成绩（1000米 / 50米 / 立定跳远 / 引体向上，只填未录的）');
+  quote.onclick = function(){
+    var map = [['zkRun1000','run1000'], ['zkRun50','run50'], ['zkLongjump','longjump'], ['zkPullup','pullup']];
+    var n = 0, kept = 0;
+    map.forEach(function(p){
+      var sv = rec[p[1]];
+      if(sv == null || sv === '') return;
+      if(rec[p[0]] != null && rec[p[0]] !== ''){ kept++; return; }
+      attachRec();
+      rec[p[0]] = sv; n++;
+    });
+    if(!n && !kept) return toast('本学期国标还没录这四项');
+    if(n){ save(); renderDetail(); }
+    toast(n ? ('已引用 '+n+' 项'+(kept?('，已填的 '+kept+' 项保持不变'):'')) : '这四项中考成绩都已经填过');
+  };
+  zkCard.appendChild(quote);
+
+  var zkSum = el('div','zk-sum',''); zkSum.id = 'zkSum';
   zkCard.appendChild(zkSum);
-  zkCard.appendChild(el('div','footnote','男标准（满分 8 分）：足球 12.1″ / 篮球 14.1″ / 排球 15 次；7.5 分 12.9″ / 14.9″ / 14 次；7 分 13.7″ / 15.7″ / 13 次；6.4 分 14.5″ / 16.5″ / 12 次。完成测试但低于最低线按 6.4 分计，未完成计 0 分；计时按 0.1 秒向上取整。荣誉标准：足球 ≤12.1″、篮球 ≤13.1″、排球 ≥35 次。'));
-  zkCard.appendChild(el('div','footnote','此分数独立于国家学生体质健康测试，不计入总分、等级和排名。'));
+  zkCard.appendChild(el('div','footnote','男标准（满分线）：必考 1000米 4\'05″=12、4\'10″=11.5、4\'14″=11、4\'18″=10.5、4\'24″=10、4\'29″=9.6；抽考 50米 7.7″ / 跳远 2.25m / 跳绳 165 次 / 引体 11 次 / 实心球 8.5m = 10 分；选考 足球 12.1″ / 篮球 14.1″ / 排球 15 次 = 8 分。完成测试但低于最低线按满分 80%（9.6 / 8 / 6.4）计，未完成计 0 分。'));
+  zkCard.appendChild(el('div','footnote','取整：1000米向上取整到秒；50米、足球、篮球向上取整到 0.1 秒；立定跳远到 0.01 米；实心球向下取整到 0.1 米；跳绳、引体、排球取整数。荣誉标准：1000米 ≤3\'37″、50米 ≤7.3″、跳远 ≥2.50m、跳绳 ≥175、引体 ≥15、实心球 ≥8.5m、足球 ≤12.1″、篮球 ≤13.1″、排球 ≥35。'));
   bd.appendChild(zkCard);
   updateZkSum(stu);
 
-  var detail=el('div','card','<h3>各项得分与达标线 <small>及格 60 分 · 满分 100 分</small></h3>');
+  // 过程性考核（七下 / 八上 / 八下 / 九上 手动录入）
+  if(PROC[tk] != null){
+    var pmax = PROC[tk];
+    var pcard = el('div','card','<h3>过程性考核 <small>'+T.label+' · 满分 '+pmax+' 分 · 手动录入</small></h3>');
+    var pwrap = el('div','item');
+    pwrap.innerHTML = '<span class="lb">本学期过程性得分<em>满分 '+pmax+' 分（0–'+pmax+'）</em></span>';
+    var pinp = document.createElement('input');
+    pinp.type = 'text'; pinp.inputMode = 'decimal'; pinp.placeholder = '如 '+pmax;
+    pinp.value = (rec.proc == null ? '' : rec.proc);
+    pinp.oninput = function(){
+      var val = pinp.value.trim(); var n = Number(val);
+      attachRec();
+      if(val === '' || isNaN(n)){ rec.proc = null; }
+      else { n = Math.max(0, Math.min(pmax, n)); rec.proc = n; }
+      save();
+      refreshNumbers();
+      var ps = $('#procSum'); if(ps) ps.textContent = '过程性合计：'+fmtNum(procTotal(stu),1)+' / 20';
+    };
+    pwrap.appendChild(pinp);
+    pcard.appendChild(pwrap);
+    var ps = el('div','zk-sum',''); ps.id = 'procSum';
+    ps.textContent = '过程性合计：'+fmtNum(procTotal(stu),1)+' / 20';
+    pcard.appendChild(ps);
+    pcard.appendChild(el('div','footnote','河北中考体育过程性考核 20 分 = 七下 3 + 八上 7 + 八下 3 + 九上 7（其中体测折算、出勤、课程分按学校细则给分）。这里直接录本学期总分。'));
+    bd.appendChild(pcard);
+  }
+
+  // 体育中考总分构成（初三）
+  if(tk === '2028-1' || tk === '2028-2'){
+    var pt2 = procTotal(stu);
+    var bc = el('div','card','<h3>体育中考总分构成 <small>总分 50 = 过程性 20 + 现场 30</small></h3>');
+    var html = '';
+    PROC_TERMS.forEach(function(p){
+      var v = procOf(stu, p.key);
+      html += '<div class="rank"><span class="n">过程性 · '+p.label+'</span><span class="s">'+(v==null?'未录':v+' / '+p.max)+'</span></div>';
+    });
+    html += '<div class="rank"><span class="n">过程性小计</span><span class="s"><span class="js-proc-total">'+fmtNum(pt2,1)+' / 20</span></span></div>';
+    html += '<div class="rank"><span class="n">现场 · 必考 1000米</span><span class="s"><span class="js-bc-must">'+(z.must.missing?'未录':z.must.score+' / 12')+'</span></span></div>';
+    html += '<div class="rank"><span class="n">现场 · 抽考 '+S.ZK_EVENTS[z.drawKey].short+'</span><span class="s"><span class="js-bc-draw">'+(z.draw.missing?'未录':z.draw.score+' / 10')+'</span></span></div>';
+    html += '<div class="rank"><span class="n">现场 · 选考 '+(z.pick?S.ZK_EVENTS[z.pick].short:'未选')+'</span><span class="s"><span class="js-bc-choice">'+(z.choice.missing?'未录':z.choice.score+' / 8')+'</span></span></div>';
+    html += '<div class="rank"><span class="n"><b>体育中考合计</b></span><span class="s"><b class="js-total50">'+fmtNum(Math.round((pt2 + z.total)*10)/10,1)+' / 50</b></span></div>';
+    bc.innerHTML += html;
+    bd.appendChild(bc);
+  }
+
+  // 各项得分与达标线
+  var detail = el('div','card','<h3>各项得分与达标线 <small>'+gradeName(grade)+'男生 · 及格 60 分 · 满分 100 分</small></h3>');
+  detail.id = 'dItems';
   S.ITEMS.forEach(function(it){
-    var p=r.parts[it.key];
-    var line=el('div','rank');
-    line.innerHTML='<span class="n">'+it.name+(p.missing?' <span class="dot"></span>':'')+'</span>'+
-      '<span class="l2">'+linesOf(it)+'</span>'+
+    var p = r.parts[it.key];
+    var line = el('div','rank');
+    line.innerHTML = '<span class="n">'+it.name+(p.missing?' <span class="dot"></span>':'')+'</span>'+
+      '<span class="l2">'+linesOf(it, grade)+'</span>'+
       '<span class="s">'+(p.missing?'缺测':p.score+' 分')+'</span>';
     detail.appendChild(line);
   });
   bd.appendChild(detail);
 
-  var acts=el('div');
-  var del=el('button','btn danger','删除该学生');
-  del.onclick=function(){
+  // 历年记录 + 趋势
+  var histCard = el('div','card','<h3>历年记录 <small>点任一行切换学期</small></h3>');
+  var histBox = el('div',''); histBox.id = 'dHistory';
+  histCard.appendChild(histBox);
+  bd.appendChild(histCard);
+  renderHistoryInto(histBox, stu);
+
+  // 操作
+  var acts = el('div');
+  if(T.kind !== 'zk'){
+    var share = el('button','btn','生成成绩单图片（可保存/分享）');
+    share.onclick = function(){ canvasShare(studentCard(stu, tk), '成绩单_'+stu.cls+'班_'+stu.name+'_'+T.label+'.png'); };
+    acts.appendChild(share);
+  }
+  var del = el('button','btn danger','删除该学生');
+  del.onclick = function(){
     if(!confirm('确定删除 '+stu.name+'？此操作不可撤销。')) return;
-    state.students=state.students.filter(function(s){return s.id!==stu.id;});
+    state.students = state.students.filter(function(s){ return s.id !== stu.id; });
     save(); closeDetail(); renderList();
   };
-  var share=el('button','btn','生成成绩单图片（可保存/分享）');
-  share.onclick=function(){ canvasShare(studentCard(stu), '成绩单_'+stu.cls+'班_'+stu.name+'.png'); };
-  acts.appendChild(share);
   acts.appendChild(del);
   bd.appendChild(acts);
 
   function refreshNumbers(){
-    var rr=S.scoreStudent(stu,{mode:'strict'});
-    bd.querySelector('.hero .big b').textContent = fmtNum(rr.total,1);
-    bd.querySelector('.hero .tag').textContent = rr.level+(rr.bmi?(' · BMI '+rr.bmi+' '+rr.bmiLevel):'');
-    bd.querySelector('.hero .m').textContent = clsLabel(stu.cls)+' · 学号 '+stu.no+' · 缺 '+rr.missingCount+' 项';
-    Array.prototype.forEach.call(bd.querySelectorAll('.item'),function(it){
-      var f=it._f; if(!f) return;
-      if(f.k==='height'){
-        it._sc.innerHTML='<b>'+(rr.bmi==null?'—':rr.bmi)+'</b><span class="gap">BMI</span>';
-        return;
-      }
-      if(f.k==='weight'){ return; }
-      var p=rr.parts[f.k];
-      it._sc.innerHTML='<b>'+(p.missing?0:p.score)+'</b><span class="gap '+(p.missing?'gap-bad':'')+'">'+(p.missing?'未录':'分')+'</span>';
+    var rr = S.scoreStudent(rec, { mode:'strict', grade:grade });
+    var zz = zkOf(stu, tk);
+    var heroBig = bd.querySelector('.hero .big b');
+    var heroTag = bd.querySelector('.hero .tag');
+    var heroM = bd.querySelector('.hero .m');
+    if(T.kind === 'zk'){
+      var pt = procTotal(stu);
+      heroBig.textContent = fmtNum(Math.round((pt + zz.total)*10)/10, 1);
+      heroTag.textContent = '现场 '+fmtNum(zz.total,1)+'/30 · 过程性 '+fmtNum(pt,1)+'/20'+(zz.missingCount?(' · 现场缺 '+zz.missingCount+' 项'):'');
+    } else {
+      heroBig.textContent = fmtNum(rr.total, 1);
+      heroTag.textContent = rr.level+(rr.bonus?(' · 加分 +'+rr.bonus):'')+(rr.bmi?(' · BMI '+rr.bmi+' '+rr.bmiLevel):'');
+      heroM.textContent = clsLabel(stu.cls)+' · 学号 '+stu.no+' · '+T.label+' · 国标 '+S.ITEMS.length+' 项 · 缺 '+rr.missingCount+' 项';
+    }
+    Array.prototype.forEach.call(bd.querySelectorAll('.item'), function(it){
+      var f = it._f; if(!f) return;
+      if(f.k === 'height'){ it._sc.innerHTML = '<b>'+(rr.bmi==null?'—':rr.bmi)+'</b><span class="gap">BMI</span>'; return; }
+      if(f.k === 'weight'){ return; }
+      var p = rr.parts[f.k];
+      it._sc.innerHTML = '<b>'+(p.missing?0:p.score)+'</b><span class="gap '+(p.missing?'gap-bad':'')+'">'+(p.missing?'未录':'分')+'</span>';
     });
-    var rows=bd.querySelectorAll('.rank');
-    S.ITEMS.forEach(function(it,i){
-      var p=rr.parts[it.key]; var e=rows[i]; if(!e) return;
-      e.innerHTML='<span class="n">'+it.name+(p.missing?' <span class="dot"></span>':'')+'</span>'+
+    var rows = bd.querySelectorAll('#dItems .rank');
+    S.ITEMS.forEach(function(it, i){
+      var p = rr.parts[it.key]; var e = rows[i]; if(!e) return;
+      e.innerHTML = '<span class="n">'+it.name+(p.missing?' <span class="dot"></span>':'')+'</span>'+
+        '<span class="l2">'+linesOf(it, grade)+'</span>'+
         '<span class="s">'+(p.missing?'缺测':p.score+' 分')+'</span>';
     });
-    Array.prototype.forEach.call(bd.querySelectorAll('.zk-item'),function(it){
-      var z=it._zk; if(!z) return;
-      it._sc.innerHTML=zkScoreHtml(S.zkScore(stu,z.key,'m'));
+    Array.prototype.forEach.call(bd.querySelectorAll('.zk-item'), function(it){
+      var k = it._zk; if(!k) return;
+      it._sc.innerHTML = zkScoreHtml(S.zkEventScore(rec, k));
     });
     updateZkSum(stu);
+    var ptNow = procTotal(stu);
+    function setAll(sel, txt){ Array.prototype.forEach.call(bd.querySelectorAll(sel), function(e){ e.textContent = txt; }); }
+    setAll('.js-proc-total', fmtNum(ptNow,1)+' / 20');
+    setAll('.js-total50', fmtNum(Math.round((ptNow + zz.total)*10)/10,1)+' / 50');
+    setAll('.js-bc-must', zz.must.missing?'未录':zz.must.score+' / 12');
+    setAll('.js-bc-draw', zz.draw.missing?'未录':zz.draw.score+' / 10');
+    setAll('.js-bc-choice', zz.choice.missing?'未录':zz.choice.score+' / 8');
+    var hb = bd.querySelector('#dHistory'); if(hb){ hb.innerHTML = ''; renderHistoryInto(hb, stu); }
   }
 }
-function linesOf(it){
-  var t = S.STD[it.key];
-  if(it.key==='bmi') return '正常 15.5–22.1';
-  var sv=null, hv=null;
-  (t||[]).forEach(function(row){ if(row[1]===60) sv=row[0]; if(row[1]===100) hv=row[0]; });
+function linesOf(it, grade){
+  var std = S.stdOf(grade);
+  if(it.key === 'bmi') return '正常 '+std.bmi.normal[0]+'–'+std.bmi.normal[1];
+  var t = std[it.key];
+  var sv = null, hv = null;
+  (t||[]).forEach(function(row){ if(row[1] === 60) sv = row[0]; if(row[1] === 100) hv = row[0]; });
   function fmt(v){
-    if(v==null) return '—';
-    if(it.key==='run1000') return S.fmtRun1000(v);
-    if(it.key==='run50') return v+'″';
-    if(it.key==='longjump') return v+'cm';
-    if(it.key==='vital') return v+'ml';
-    if(it.key==='pullup') return v+'个';
+    if(v == null) return '—';
+    if(it.key === 'run1000') return S.fmtRun1000(v);
+    if(it.key === 'run50') return v+'″';
+    if(it.key === 'longjump') return v+'cm';
+    if(it.key === 'vital') return v+'ml';
+    if(it.key === 'pullup') return v+'个';
     return v+'cm';
   }
   return '及格 '+fmt(sv)+' · 满分 '+fmt(hv);
 }
 function weightOf(k){ var m={height:0,weight:0,bmi:15,vital:15,run50:20,sitreach:10,longjump:10,pullup:10,run1000:20}; return m[k]||0; }
-function zkScoreHtml(r){
-  if(r.missing) return '<b>—</b><span class="gap">未录</span>';
-  return '<b>'+r.score+'</b><span class="gap'+(r.honor?' zk-honor':'')+'">'+(r.honor?'达荣誉':'分')+'</span>';
-}
 function updateZkSum(stu){
-  var box=$('#zkSum'); if(!box) return;
-  var parts=[];
-  S.ZK_ITEMS.forEach(function(it){
-    var r=S.zkScore(stu,it.key,'m');
-    if(!r.missing) parts.push(it.short+' '+r.score+' 分'+(r.honor?'（达荣誉标准）':''));
+  var box = $('#zkSum'); if(!box) return;
+  var z = zkOf(stu, state.term);
+  var dk = S.ZK_EVENTS[z.drawKey], pk = z.pick ? S.ZK_EVENTS[z.pick] : null;
+  var line = '现场测试：必考 '+(z.must.missing?'未录':z.must.score+' 分')+' + 抽考·'+dk.short+' '+(z.draw.missing?'未录':z.draw.score+' 分')+
+    ' + 选考·'+(pk?pk.short:'未选')+' '+(z.choice.missing?'未录':z.choice.score+' 分')+' = <b>'+fmtNum(z.total,1)+' / 30</b>'+(z.honorAll?'（三项均达荣誉标准）':'');
+  var notes = [];
+  if(!stu.zkPick && pk) notes.push('未指定本人选考项目，暂按'+pk.short+'（已录三项中的最高分）计入');
+  if(!stu.zkPick && !pk) notes.push('还没指定本人选考项目：在上方点 足球 / 篮球 / 排球');
+  box.innerHTML = line + (notes.length ? '<br>'+notes.join('；') : '');
+}
+function renderHistoryInto(box, stu){
+  TERMS.forEach(function(t){
+    var rec = recOf(stu, t.key, false);
+    var right = '';
+    if(rec){
+      var fr = S.scoreStudent(rec, { mode:'strict', grade:t.grade });
+      var hasFit = (fr.bmi != null) || S.ITEMS.some(function(it){ return it.key !== 'bmi' && !fr.parts[it.key].missing; });
+      if(hasFit) right += '<span class="hpill">国标 '+fmtNum(fr.total,1)+' '+fr.level+'</span>';
+    }
+    var z = zkOf(stu, t.key);
+    if(z.missingCount < 3) right += '<span class="hpill hp-zk">现场 '+fmtNum(z.total,1)+'/30</span>';
+    var pr = procOf(stu, t.key);
+    if(pr != null) right += '<span class="hpill hp-pr">过程 '+pr+'</span>';
+    if(!right) right = '<span class="hpill hp-none">未录</span>';
+    var row = el('div','hist-row'+(t.key===state.term?' cur':''),
+      '<span class="hl">'+t.label+'<em>'+t.sub+'</em></span><span class="hr">'+right+'</span>');
+    row.onclick = function(){ setTerm(t.key); };
+    box.appendChild(row);
   });
-  box.textContent = parts.length ? ('已录 '+parts.length+' 项：'+parts.join(' · ')) : '尚未录入选考项目';
+  // 国标关键项趋势
+  var trends = [['run50','50米'], ['run1000','1000米'], ['longjump','立定跳远'], ['pullup','引体向上']];
+  var tlines = [];
+  trends.forEach(function(p){
+    var vals = [];
+    TERMS.forEach(function(t){
+      var rec = recOf(stu, t.key, false); if(!rec) return;
+      var v = rec[p[0]]; if(v == null || v === '') return;
+      var disp;
+      if(p[0] === 'run50') disp = Number(v).toFixed(2);
+      else if(p[0] === 'run1000') disp = S.fmtRun1000(S.parseRun1000(v));
+      else if(p[0] === 'longjump') disp = Number(v).toFixed(2);
+      else disp = String(v);
+      vals.push({ t:t, d:disp });
+    });
+    if(vals.length) tlines.push('<div class="tline"><b>'+p[1]+'：</b>'+vals.map(function(x){ return x.d+'<em>('+x.t.label+')</em>'; }).join(' → ')+'</div>');
+  });
+  if(tlines.length){
+    var tr = el('div','trend','<div class="trend-hd">三年趋势（国标原始成绩）</div>'+tlines.join(''));
+    box.appendChild(tr);
+  }
 }
 function closeDetail(){
   $('#detail').classList.remove('on');
   document.body.classList.remove('lock');
-  state.cur=null;
+  state.cur = null;
   renderList();
 }
 
 /* ---------- 统计 ---------- */
 function renderStats(){
-  var box=$('#list'); box.innerHTML='';
+  var box = $('#list'); box.innerHTML = '';
+  var T = curT();
   var arr = state.students.filter(function(s){ return state.cls==='all' || Number(s.cls)===Number(state.cls); });
-  var rows = arr.map(function(s){ return {s:s, r:scored(s)}; });
-  var n=rows.length;
-  var avg = n? rows.reduce(function(a,b){return a+b.r.total;},0)/n : 0;
-  var pass = n? rows.filter(function(x){return x.r.total>=60;}).length/n*100 : 0;
-  var good = n? rows.filter(function(x){return x.r.total>=80;}).length/n*100 : 0;
-  var miss = n? rows.filter(function(x){return x.r.missingCount>0;}).length : 0;
+  var n = arr.length;
 
-  var grid=el('div','stat-grid',
-    '<div class="stat"><div class="k">平均总分</div><div class="v">'+avg.toFixed(1)+'<small>分</small></div></div>'+
-    '<div class="stat"><div class="k">人数</div><div class="v">'+n+'<small>人</small></div></div>'+
-    '<div class="stat"><div class="k">及格率（≥60）</div><div class="v">'+pass.toFixed(0)+'<small>%</small></div></div>'+
-    '<div class="stat"><div class="k">良好以上（≥80）</div><div class="v">'+good.toFixed(0)+'<small>%</small></div></div>');
-  box.appendChild(grid);
+  if(T.kind !== 'zk'){
+    var rows = arr.map(function(s){ return { s:s, r:fitOf(s) }; });
+    var avg = n ? rows.reduce(function(a,b){ return a+b.r.total; }, 0) / n : 0;
+    var pass = n ? rows.filter(function(x){ return x.r.total >= 60; }).length / n * 100 : 0;
+    var good = n ? rows.filter(function(x){ return x.r.total >= 80; }).length / n * 100 : 0;
+    var miss = n ? rows.filter(function(x){ return x.r.missingCount > 0; }).length : 0;
 
-  // 各项目平均得分
-  var card=el('div','card','<h3>各项目平均得分 <small>满分 100</small></h3>');
-  S.ITEMS.forEach(function(it){
-    var vals=rows.filter(function(x){return !x.r.parts[it.key].missing;})
-                 .map(function(x){return x.r.parts[it.key].score;});
-    var m = vals.length? vals.reduce(function(a,b){return a+b;},0)/vals.length : 0;
-    var p=el('div','pitem',
-      '<span class="nm">'+it.name+'<em>'+vals.length+'人'+(vals.length?(' · '+Math.round(vals.filter(function(v){return v>=60;}).length/vals.length*100)+'%及格'):'')+'</em></span>'+
-      '<span class="track"><i style="width:'+Math.max(0,Math.min(100,m))+'%"></i></span>'+
-      '<span class="num">'+(vals.length?m.toFixed(0):'—')+'</span>');
-    card.appendChild(p);
-  });
-  card.appendChild(el('div','footnote','只统计已录入该项目的人；“N人 · x%及格”指该项目有成绩的人数与及格率。'));
-  box.appendChild(card);
+    box.appendChild(el('div','stat-grid',
+      '<div class="stat"><div class="k">'+T.label+' · 平均总分</div><div class="v">'+avg.toFixed(1)+'<small>分</small></div></div>'+
+      '<div class="stat"><div class="k">人数</div><div class="v">'+n+'<small>人</small></div></div>'+
+      '<div class="stat"><div class="k">及格率（≥60）</div><div class="v">'+pass.toFixed(0)+'<small>%</small></div></div>'+
+      '<div class="stat"><div class="k">良好以上（≥80）</div><div class="v">'+good.toFixed(0)+'<small>%</small></div></div>'));
 
-  // 体育中考选考（单独计分，不计入体测总分）
-  var zkCard=el('div','card','<h3>体育中考选考 <small>单独计分 · 不计入体测总分</small></h3>');
-  S.ZK_ITEMS.forEach(function(it){
-    var vals=arr.map(function(s){ return S.zkScore(s,it.key,'m'); }).filter(function(x){ return !x.missing; });
-    var m=vals.length? vals.reduce(function(a,b){return a+b.score;},0)/vals.length : 0;
-    var full=vals.filter(function(x){return x.score>=S.ZK_MAX;}).length;
-    var hon=vals.filter(function(x){return x.honor;}).length;
-    var p=el('div','pitem',
-      '<span class="nm">'+it.short+'<em>'+vals.length+' 人'+(vals.length?(' · 满分 '+full+' 人'):'')+(hon?(' · 荣誉 '+hon+' 人'):'')+'</em></span>'+
-      '<span class="track"><i style="width:'+(vals.length?Math.max(0,Math.min(100,m/S.ZK_MAX*100)):0)+'%"></i></span>'+
+    var card = el('div','card','<h3>国标各项目平均得分 <small>'+gradeName(T.grade)+'男生 · 满分 100</small></h3>');
+    S.ITEMS.forEach(function(it){
+      var vals = rows.filter(function(x){ return !x.r.parts[it.key].missing; })
+                     .map(function(x){ return x.r.parts[it.key].score; });
+      var m = vals.length ? vals.reduce(function(a,b){ return a+b; }, 0) / vals.length : 0;
+      var p = el('div','pitem',
+        '<span class="nm">'+it.name+'<em>'+vals.length+'人'+(vals.length?(' · '+Math.round(vals.filter(function(v){ return v>=60; }).length/vals.length*100)+'%及格'):'')+'</em></span>'+
+        '<span class="track"><i style="width:'+Math.max(0,Math.min(100,m))+'%"></i></span>'+
+        '<span class="num">'+(vals.length?m.toFixed(0):'—')+'</span>');
+      card.appendChild(p);
+    });
+    card.appendChild(el('div','footnote','只统计已录入该项目的人；“N人 · x%及格”指该项目有成绩的人数与及格率。'));
+    box.appendChild(card);
+  }
+
+  // 体育中考 · 现场测试统计（所有学期都显示；当前学期的记录）
+  var zrows = arr.map(function(s){ return { s:s, z:zkOf(s) }; });
+  var zAvg = n ? zrows.reduce(function(a,b){ return a+b.z.total; }, 0)/n : 0;
+  var zDone = zrows.filter(function(x){ return x.z.missingCount === 0; }).length;
+  var zHon = zrows.filter(function(x){ return x.z.honorAll; }).length;
+  if(T.kind === 'zk'){
+    box.appendChild(el('div','stat-grid',
+      '<div class="stat"><div class="k">'+T.label+' · 平均现场分</div><div class="v">'+zAvg.toFixed(1)+'<small>/30</small></div></div>'+
+      '<div class="stat"><div class="k">人数</div><div class="v">'+n+'<small>人</small></div></div>'+
+      '<div class="stat"><div class="k">录齐（必考+抽考+选考）</div><div class="v">'+zDone+'<small>人</small></div></div>'+
+      '<div class="stat"><div class="k">三项均达荣誉标准</div><div class="v">'+zHon+'<small>人</small></div></div>'));
+  }
+  var zcard = el('div','card','<h3>体育中考 · 现场测试 <small>'+T.label+' · 单独计分 · 不计入国标总分</small></h3>');
+  function zStatRow(label, getter, max, extra){
+    var vals = zrows.map(function(x){ return getter(x.z); }).filter(function(v){ return v != null; });
+    var m = vals.length ? vals.reduce(function(a,b){ return a+b; }, 0)/vals.length : 0;
+    var row = el('div','pitem',
+      '<span class="nm">'+label+'<em>'+vals.length+' 人'+(extra?(' · '+extra):'')+'</em></span>'+
+      '<span class="track"><i style="width:'+(vals.length?Math.max(0,Math.min(100,m/max*100)):0)+'%"></i></span>'+
       '<span class="num">'+(vals.length?m.toFixed(1):'—')+'</span>');
-    zkCard.appendChild(p);
+    zcard.appendChild(row);
+  }
+  var dk = S.ZK_EVENTS[state.settings.zkDraw];
+  zStatRow('必考 1000米', function(z){ return z.must.missing?null:z.must.score; }, 12, '满分 12');
+  zStatRow('抽考·'+dk.short, function(z){ return z.draw.missing?null:z.draw.score; }, 10, '满分 10');
+  zStatRow('选考（本人项目）', function(z){ return z.choice.missing?null:z.choice.score; }, 8, '满分 8');
+  S.ZK_CHOICE_KEYS.forEach(function(k){
+    var vals = arr.map(function(s){ return S.zkEventScore(recOf(s, state.term, false)||{}, k); }).filter(function(r){ return !r.missing; });
+    var mm = vals.length ? vals.reduce(function(a,b){ return a+b.score; }, 0)/vals.length : 0;
+    var hon = vals.filter(function(r){ return r.honor; }).length;
+    zcard.appendChild(el('div','pitem',
+      '<span class="nm">选考·'+S.ZK_EVENTS[k].short+'<em>'+vals.length+' 人'+(hon?(' · 荣誉 '+hon+' 人'):'')+'</em></span>'+
+      '<span class="track"><i style="width:'+(vals.length?Math.max(0,Math.min(100,mm/8*100)):0)+'%"></i></span>'+
+      '<span class="num">'+(vals.length?mm.toFixed(1):'—')+'</span>'));
   });
-  zkCard.appendChild(el('div','footnote','按已录入选考项目的学生统计，平均分满分 8 分（石家庄中考体育选考）。该成绩单独计算，不参与上方体测总分、平均分与排名。'));
-  box.appendChild(zkCard);
+  zcard.appendChild(el('div','footnote','按已收录、录入该项目的学生统计；现场总分 = 必考 + 当前抽考项（' + dk.name + '） + 本人选考项目，满分 30。该成绩不参与国标体测总分、平均分与排名。'));
+  box.appendChild(zcard);
 
   // 排行榜
-  rows.sort(function(a,b){return b.r.total-a.r.total;});
-  var rankCard=el('div','card','<h3>总分排行 <small>'+(state.cls==='all'?'全年级':clsLabel(state.cls))+' · '+miss+' 人缺项</small></h3>');
-  var show = rows.slice(0, 30);
-  show.forEach(function(x,i){
-    var line=el('div','rank tap',
+  var rankRows;
+  var rankTitle;
+  if(T.kind === 'zk'){
+    rankRows = zrows.slice().sort(function(a,b){ return b.z.total - a.z.total; });
+    rankTitle = '<h3>现场总分排行 <small>'+(state.cls==='all'?'全年级':clsLabel(state.cls))+' · 满分 30</small></h3>';
+  } else {
+    rankRows = arr.map(function(s){ return { s:s, r:fitOf(s) }; }).sort(function(a,b){ return b.r.total - a.r.total; });
+    rankTitle = '<h3>国标总分排行 <small>'+(state.cls==='all'?'全年级':clsLabel(state.cls))+'</small></h3>';
+  }
+  var rankCard = el('div','card',rankTitle);
+  rankRows.slice(0, 30).forEach(function(x, i){
+    var score = T.kind==='zk' ? fmtNum(x.z.total,1) : fmtNum(x.r.total,1);
+    var line = el('div','rank tap',
       '<span class="no'+(i<3?' top':'')+'">'+(i+1)+'</span>'+
       '<span class="n">'+esc(x.s.name)+' <span style="color:#99a29b;font-size:11px">'+clsLabel(x.s.cls)+'</span></span>'+
-      '<span class="s">'+fmtNum(x.r.total,1)+'</span>'+
+      '<span class="s">'+score+'</span>'+
       '<span style="color:#c9cfc9;font-size:14px">›</span>');
-    line.onclick=function(){ openDetail(x.s.id); };
+    line.onclick = function(){ openDetail(x.s.id); };
     rankCard.appendChild(line);
   });
-  rankCard.appendChild(el('div','footnote',(rows.length>30?'仅显示前 30 名。':'')+' 点任意一行可进入该生的分数页。'));
+  rankCard.appendChild(el('div','footnote',(rankRows.length>30?'仅显示前 30 名。':'')+' 点任意一行可进入该生的分数页。'));
   box.appendChild(rankCard);
 }
 
@@ -645,25 +1052,64 @@ function renderStats(){
 function renderData(){
   var box=$('#list'); box.innerHTML='';
   var back=el('a','btn','← 返回首页'); back.href='../'; back.style.cssText='text-decoration:none;text-align:center;margin-bottom:10px'; box.appendChild(back);
-  var ex=el('div','card','<h3>导出与备份</h3>');
-  var bj=el('button','btn','导出 JSON 备份');
-  bj.onclick=exportJSON;
-  var bi=el('button','btn','导入 JSON 备份');
-  bi.onclick=importJSON;
-  var bc=el('button','btn','导出 CSV（当前筛选的名单）');
-  bc.onclick=exportCSV;
-  var bp=el('button','btn','生成班级汇总图片');
-  bp.onclick=function(){ canvasShare(classCard(), '班级汇总_'+stamp()+'.png'); };
-  ex.appendChild(bj); ex.appendChild(bi); ex.appendChild(bc); ex.appendChild(bp);
+  var T = curT();
+  // 学期概览
+  var ov = el('div','card','<h3>学期概览 <small>点一行切换当前学期</small></h3>');
+  TERMS.forEach(function(t){
+    var fitN = 0, zkN = 0, procN = 0;
+    state.students.forEach(function(s){
+      var rec = recOf(s, t.key, false);
+      if(rec){
+        var fr = S.scoreStudent(rec, { mode:'strict', grade:t.grade });
+        var hasFit = (fr.bmi != null) || S.ITEMS.some(function(it){ return it.key !== 'bmi' && !fr.parts[it.key].missing; });
+        if(hasFit) fitN++;
+        var z = S.zkTotal(rec, { draw: state.settings.zkDraw, pick: s.zkPick || '' });
+        if(z.missingCount < 3) zkN++;
+        if(rec.proc != null) procN++;
+      }
+    });
+    var parts = [];
+    if(fitN) parts.push('国标 '+fitN+' 人');
+    if(zkN) parts.push('中考 '+zkN+' 人');
+    if(procN) parts.push('过程 '+procN+' 人');
+    var row = el('div','hist-row'+(t.key===state.term?' cur':''),
+      '<span class="hl">'+t.label+'<em>'+t.sub+'</em></span><span class="hr"><span class="hpill '+(parts.length?'':'hp-none')+'">'+(parts.length?parts.join(' · '):'未录')+'</span></span>');
+    row.onclick = function(){ state.term = t.key; renderTerms(); renderFilters(); updateBrand(); switchTab('list'); };
+    ov.appendChild(row);
+  });
+  box.appendChild(ov);
+
+  var ex = el('div','card','<h3>导出与备份</h3>');
+  var bj = el('button','btn','导出 JSON 备份（全部 6 个学期 + 过程性 + 设置）');
+  bj.onclick = exportJSON;
+  var bi1 = el('button','btn','导入 JSON 备份（覆盖当前数据）');
+  bi1.onclick = function(){ importJSON('replace'); };
+  var bi2 = el('button','btn','导入 JSON 备份（按学号合并）');
+  bi2.onclick = function(){ importJSON('merge'); };
+  var bc = el('button','btn','导出当前学期 CSV（国标 + 中考成绩）');
+  bc.onclick = exportCSV;
+  var bt = el('button','btn','导出体质上报 CSV（当前学期 · 导入模板格式）');
+  bt.onclick = exportTiceCSV;
+  var bp = el('button','btn','生成当前学期班级汇总图片');
+  bp.onclick = function(){
+    if(curT().kind === 'zk'){ canvasShare(zkClassCard(), '中考现场汇总_'+stamp()+'.png'); }
+    else { canvasShare(classCard(), '班级汇总_'+stamp()+'.png'); }
+  };
+  var bz = el('button','btn','生成当前学期中考现场汇总图片');
+  bz.onclick = function(){ canvasShare(zkClassCard(), '中考现场汇总_'+stamp()+'.png'); };
+  ex.appendChild(bj); ex.appendChild(bi1); ex.appendChild(bi2); ex.appendChild(bc); ex.appendChild(bt); ex.appendChild(bp); ex.appendChild(bz);
+  var dbak = daysSinceBackup();
+  var lb = state.settings.lastBackup;
+  ex.appendChild(el('div','note','上次备份：'+(lb ? new Date(lb).toLocaleString('zh-CN',{hour12:false}) : '还没有导出过')+(dbak != null ? '（'+dbak+' 天前）' : '')+'。备份是全部学生的 JSON 文件，换手机后用「导入」恢复；平时改动用「合并」不会冲掉其他学期。'));
   box.appendChild(ex);
 
-  var add=el('div','card','<h3>学生管理</h3>');
-  var ba=el('button','btn','新增学生');
-  ba.onclick=addStudent;
-  var br=el('button','btn','恢复内置名单（放弃本机修改）');
-  br.onclick=function(){
+  var add = el('div','card','<h3>学生管理</h3>');
+  var ba = el('button','btn','新增学生');
+  ba.onclick = addStudent;
+  var br = el('button','btn','恢复内置名单（放弃本机修改）');
+  br.onclick = function(){
     if(!confirm('将丢弃本机所有修改，恢复为内置名单（此公开版没有内置学生数据），确定？')) return;
-    state.students=window.STUDENTS.slice(); save(); renderData(); toast('已恢复内置数据');
+    state.students = normalizeStudents(window.STUDENTS.slice()); save(); renderData(); renderChips(); renderTerms(); updateBrand(); toast('已恢复内置数据');
   };
   add.appendChild(ba); add.appendChild(br);
   add.appendChild(el('div','note','共 '+state.students.length+' 人。删除请在学生详情页操作。'));
@@ -672,14 +1118,13 @@ function renderData(){
   if(lastSave){ add.appendChild(el('div','footnote','最近一次修改：'+lastSave)); }
   box.appendChild(add);
 
-  var about=el('div','card','<h3>关于</h3>');
+  var about = el('div','card','<h3>关于</h3>');
   about.appendChild(el('div','note',
-    '评分表：《国家学生体质健康标准（2014年修订）》初一男生 7 项（BMI 15%、肺活量 15%、50米 20%、'+
-    '坐位体前屈 10%、立定跳远 10%、引体向上 10%、1000米 20%），加分最多 20 分（引体向上、1000米各 10 分）。'+
-    '<br>及格 60 分、良好 80 分、优秀 90 分。'+
-    '<br>另含「体育中考选考」足球运球绕杆 / 篮球运球绕杆 / 排球正面双手垫球录入与直接评分（石家庄中考体育第三类选考，满分 8 分；河北省 2024 年修订标准），该分数单独计算，<b>不计入</b>体测总分。'+
-    '<br>数据只存在本机浏览器，不联网。'));
-  about.appendChild(el('div','footnote','构建时间 '+ (window.BUILD||'') +' · 版本 1.1'));
+    '国标评分表：《国家学生体质健康标准（2014年修订）》男生 初一 / 初二 / 初三 各一套 7 项（BMI 15%、肺活量 15%、50米 20%、'+
+    '坐位体前屈 10%、立定跳远 10%、引体向上 10%、1000米 20%），加分最多 20 分（引体向上、1000米各 10 分），按所在学期自动切换年级表。'+
+    '<br>体育中考：石家庄体育中考现场测试 30 分 = 必考 1000米 12 + 抽考 10（50米/立定跳远/1分钟跳绳/引体向上/掷实心球，按本年度抽考项计入）+ 选考 8（足球/篮球/排球，本人选考项目），按河北省 2024 年修订标准直接评分，<b>单独统计，不计入</b>国标体测总分。过程性考核 20 分手动录入。'+
+    '<br>每个学生按 6 个学期（初一上 → 初三下）分别存放记录，可在学期切换条之间切换。数据只存在本机浏览器，不联网。'));
+  about.appendChild(el('div','footnote','构建时间 '+ (window.BUILD||'') +' · 版本 2.0'));
   box.appendChild(about);
 }
 
@@ -692,11 +1137,13 @@ function download(name, text, type){
   setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 2000);
 }
 function exportJSON(){
-  var data={app:'ticheng', version:2, exportedAt:new Date().toISOString(), students:state.students};
+  state.settings.lastBackup = new Date().toISOString();
+  var data={app:'ticheng', version:3, exportedAt:new Date().toISOString(), settings:state.settings, students:state.students};
   download('体测成绩备份_'+stamp()+'.json', JSON.stringify(data,null,1), 'application/json');
-  toast('已导出 JSON');
+  save();
+  toast('已导出 JSON 备份');
 }
-function importJSON(){
+function importJSON(mode){
   var inp=document.createElement('input'); inp.type='file'; inp.accept='.json,application/json';
   inp.onchange=function(){
     var f=inp.files&&inp.files[0]; if(!f) return;
@@ -705,47 +1152,91 @@ function importJSON(){
       try{
         var d=JSON.parse(fr.result);
         if(!d || !Array.isArray(d.students)) throw 0;
-        if(!confirm('导入将覆盖当前 '+state.students.length+' 人的数据，确定？')) return;
-        state.students=d.students;
-        save(); renderList(); toast('已导入 '+d.students.length+' 人');
+        var incoming=normalizeStudents(d.students);
+        if(mode === 'replace'){
+          if(!confirm('覆盖导入：用文件里的 '+incoming.length+' 人替换当前 '+state.students.length+' 人的全部记录，确定？')) return;
+          state.students=incoming;
+          if(d.settings) state.settings=normalizeSettings(d.settings);
+          save(); renderChips(); renderTerms(); updateBrand(); renderList(); toast('已覆盖导入 '+incoming.length+' 人');
+        } else {
+          var added=0, merged=0;
+          incoming.forEach(function(ns){
+            var cur=state.students.find(function(s){ return s.id===ns.id; }) || state.students.find(function(s){ return Number(s.cls)===Number(ns.cls) && String(s.no)===String(ns.no) && s.name===ns.name; });
+            if(!cur){ state.students.push(ns); added++; }
+            else {
+              cur.records = cur.records || {};
+              Object.keys(ns.records || {}).forEach(function(tk){
+                cur.records[tk] = Object.assign({}, cur.records[tk] || {}, ns.records[tk]);
+              });
+              if(ns.zkPick) cur.zkPick = ns.zkPick;
+              merged++;
+            }
+          });
+          if(d.settings){ if(d.settings.lastBackup && !state.settings.lastBackup) state.settings.lastBackup = d.settings.lastBackup; }
+          save(); renderChips(); renderTerms(); updateBrand(); renderList(); toast('已合并：新增 '+added+' 人，合并 '+merged+' 人');
+        }
       }catch(e){ toast('文件格式不对'); }
     };
     fr.readAsText(f);
   };
   inp.click();
 }
+function nz(v){ return v==null||v===''?'':v; }
 function exportCSV(){
-  var head=['班级','学号','姓名','身高cm','体重kg','BMI','肺活量','50米','立定跳远m','体前屈cm','引体向上','1000米','总分','等级','加分','缺测项','中考足球秒','足球得分','中考篮球秒','篮球得分','中考排球次','排球得分'];
+  var T=curT();
+  var head=['学期','班级','学号','姓名','身高cm','体重kg','BMI','肺活量','50米','立定跳远m','体前屈cm','引体向上','1000米','国标总分','等级','加分','缺测项',
+            '中考1000米','1000米得分','抽考项目','抽考成绩','抽考得分','选考项目','选考成绩','选考得分','现场总分','过程性分'];
   var lines=[head.join(',')];
-  var list = (state.tab==='list') ? filtered() : state.students;
+  var list = (state.tab==='list') ? filtered() : state.students.slice().sort(function(a,b){ return Number(a.cls)-Number(b.cls) || Number(a.no)-Number(b.no); });
   list.forEach(function(s){
-    var r=S.scoreStudent(s,{mode:'strict'});
-    var zf=S.zkScore(s,'zkFootball','m'), zb=S.zkScore(s,'zkBasketball','m'), zv=S.zkScore(s,'zkVolleyball','m');
+    var rec = recOf(s, T.key, false) || {};
+    var r = S.scoreStudent(rec, {mode:'strict', grade:T.grade});
+    var z = S.zkTotal(rec, { draw:state.settings.zkDraw, pick:s.zkPick||'' });
+    var dk = S.ZK_EVENTS[z.drawKey];
+    var pk = z.pick ? S.ZK_EVENTS[z.pick] : null;
+    var proc = procOf(s, T.key);
     lines.push([
-      s.cls+'班', s.no, s.name, nz(s.height), nz(s.weight), r.bmi==null?'':r.bmi, nz(s.vital),
-      nz(s.run50), nz(s.longjump), nz(s.sitreach), nz(s.pullup),
-      s.run1000==null?'':('"'+S.fmtRun1000(S.parseRun1000(s.run1000))+'"'),
+      T.label, s.cls+'班', s.no, s.name, nz(rec.height), nz(rec.weight), r.bmi==null?'':r.bmi, nz(rec.vital),
+      nz(rec.run50), nz(rec.longjump), nz(rec.sitreach), nz(rec.pullup),
+      rec.run1000==null?'':('"'+S.fmtRun1000(S.parseRun1000(rec.run1000))+'"'),
       r.total, r.level, r.bonus, r.missingCount,
-      nz(s.zkFootball), zf.missing?'':zf.score,
-      nz(s.zkBasketball), zb.missing?'':zb.score,
-      nz(s.zkVolleyball), zv.missing?'':zv.score
+      nz(rec.zkRun1000), z.must.missing?'':z.must.score,
+      dk.name, nz(rec[dk.field]), z.draw.missing?'':z.draw.score,
+      pk?pk.name:'', pk?nz(rec[pk.field]):'', z.choice.missing?'':z.choice.score,
+      z.total, proc==null?'':proc
     ].join(','));
   });
-  download('体测成绩_'+stamp()+'.csv', '\ufeff'+lines.join('\r\n'), 'text/csv;charset=utf-8');
+  download('体测成绩_'+T.label+'_'+stamp()+'.csv', '\ufeff'+lines.join('\r\n'), 'text/csv;charset=utf-8');
   toast('已导出 CSV');
 }
-function nz(v){ return v==null||v===''?'':v; }
+function exportTiceCSV(){
+  var T=curT();
+  var head=['序号','学生姓名','身份证号','身高(cm)','体重(kg)','肺活量(mL)','50米跑(秒)','坐位体前屈(cm)','立定跳远(cm)','引体向上/仰卧起坐(个)','1000/800米(秒)'];
+  var lines=[head.join(',')];
+  var list = (state.tab==='list') ? filtered() : state.students.slice().sort(function(a,b){ return Number(a.cls)-Number(b.cls) || Number(a.no)-Number(b.no); });
+  list.forEach(function(s, i){
+    var rec = recOf(s, T.key, false) || {};
+    var lj = (rec.longjump==null||rec.longjump==='') ? '' : Math.round(Number(rec.longjump)*100);
+    lines.push([
+      i+1, s.name, nz(s.idcard), nz(rec.height), nz(rec.weight), nz(rec.vital),
+      nz(rec.run50), nz(rec.sitreach), lj, nz(rec.pullup),
+      rec.run1000==null?'':('"'+S.fmtRun1000(S.parseRun1000(rec.run1000))+'"')
+    ].join(','));
+  });
+  download('体质上报_'+T.label+'_'+stamp()+'.csv', '\ufeff'+lines.join('\r\n'), 'text/csv;charset=utf-8');
+  toast('已导出上报 CSV');
+}
 function stamp(){
   var d=new Date(), p=function(x){return (x<10?'0':'')+x;};
   return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes());
 }
 function addStudent(){
-  var cls=prompt('班级（1–10）'); if(cls==null) return;
+  var cls=prompt('班级（如 1）'); if(cls==null) return;
   var name=prompt('姓名'); if(!name) return;
   var no=prompt('学号（如 28）') || '';
   var id=String(cls).padStart(2,'0')+'-'+String(no||'0').padStart(2,'0')+'-'+Date.now().toString(36);
-  state.students.push({id:id, cls:Number(cls), no:no, name:name.trim()});
-  save(); renderList(); toast('已添加 '+name);
+  state.students.push({id:id, cls:Number(cls), no:no, name:name.trim(), records:{}, zkPick:''});
+  save(); renderChips(); updateBrand(); renderList(); toast('已添加 '+name);
 }
 
 /* ---------- 生成图片 ---------- */
@@ -779,17 +1270,18 @@ function drawBase(w,h){
 function setFont(ctx, size, weight){
   ctx.font=(weight||'400')+' '+size+'px -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif';
 }
-function studentCard(stu){
-  var r=S.scoreStudent(stu,{mode:'strict'});
+function studentCard(stu, tk){
+  tk = tk || state.term;
+  var T = termOf(tk), rec = recOf(stu, tk, false) || {};
+  var r = S.scoreStudent(rec, {mode:'strict', grade:T.grade});
   var w=1080, h=1350, o=drawBase(w,h), ctx=o.ctx;
   ctx.fillStyle='#17513b'; ctx.fillRect(0,0,w,300);
   setFont(ctx,34,'600'); ctx.fillStyle='rgba(255,255,255,.7)';
-  ctx.fillText('体测成绩单 · 初一男生', 64, 96);
+  ctx.fillText('体测成绩单 · '+T.label+' 男生', 64, 96);
   setFont(ctx,64,'700'); ctx.fillStyle='#fff';
   ctx.fillText(stu.name, 64, 186);
   setFont(ctx,30); ctx.fillStyle='rgba(255,255,255,.8)';
-  ctx.fillText(stu.cls+'班 · 学号 '+stu.no+' · '+r.level, 64, 238);
-  setFont(ctx,96,'700'); ctx.fillStyle='#fff';
+  ctx.fillText(stu.cls+'班 · 学号 '+stu.no+' · '+T.label+' · '+r.level, 64, 238);
   // 总分块
   ctx.fillStyle='#fffdf8'; ctx.beginPath();
   var rr=28;
@@ -798,7 +1290,7 @@ function studentCard(stu){
   setFont(ctx,88,'700'); ctx.fillStyle='#17513b';
   ctx.fillText(fmtNum(r.total,1), 88, 452);
   setFont(ctx,28); ctx.fillStyle='#748077';
-  ctx.fillText('总分（满分 120）'+(r.bonus?(' · 加分 +'+r.bonus):''), 92, 506);
+  ctx.fillText('国标总分（满分 120）'+(r.bonus?(' · 加分 +'+r.bonus):''), 92, 506);
 
   // 项目表
   var y=620;
@@ -806,8 +1298,8 @@ function studentCard(stu){
   ctx.fillText('项目', 88, y); ctx.fillText('成绩', 620, y); ctx.fillText('得分', 900, y);
   y+=16; ctx.strokeStyle='#e4dfd2'; ctx.beginPath(); ctx.moveTo(88,y); ctx.lineTo(w-88,y); ctx.stroke();
   y+=52;
-  var vals={bmi:r.bmi, vital:stu.vital, run50:stu.run50, sitreach:stu.sitreach,
-            longjump:stu.longjump, pullup:stu.pullup, run1000:S.fmtRun1000(S.parseRun1000(stu.run1000))};
+  var vals={bmi:r.bmi, vital:rec.vital, run50:rec.run50, sitreach:rec.sitreach,
+            longjump:rec.longjump, pullup:rec.pullup, run1000:S.fmtRun1000(S.parseRun1000(rec.run1000))};
   S.ITEMS.forEach(function(it){
     var p=r.parts[it.key];
     setFont(ctx,30,'500'); ctx.fillStyle='#1b2a24'; ctx.fillText(it.name, 88, y);
@@ -830,11 +1322,11 @@ function studentCard(stu){
   });
   // 体育中考选考（不计入总分，仅作展示）
   var zkParts=[];
-  S.ZK_ITEMS.forEach(function(it){
-    var zr=S.zkScore(stu,it.key,'m');
+  S.ZK_CHOICE_KEYS.forEach(function(k){
+    var ev=S.ZK_EVENTS[k], zr=S.zkEventScore(rec, k);
     if(zr.missing) return;
-    var zd = it.kind==='high' ? (zr.value+' 次') : (zr.value.toFixed(1)+' 秒');
-    zkParts.push(it.short+' '+zd+' '+zr.score+' 分'+(zr.honor?'(荣誉)':''));
+    var zd = ev.unit==='秒' ? (zr.value.toFixed(1)+' 秒') : (zr.value+' 次');
+    zkParts.push(ev.short+' '+zd+' '+zr.score+' 分'+(zr.honor?'(荣誉)':''));
   });
   if(zkParts.length){
     var zkLine='体育中考选考（不计入总分）：'+zkParts.join(' · ');
@@ -843,13 +1335,14 @@ function studentCard(stu){
     ctx.fillText(zkLine, 88, 1196);
   }
   setFont(ctx,24); ctx.fillStyle='#99a29b';
-  ctx.fillText('依据《国家学生体质健康标准（2014年修订）》初一男生评分表', 88, h-70);
+  ctx.fillText('依据《国家学生体质健康标准（2014年修订）》'+T.label+'男生评分表', 88, h-70);
   ctx.fillText('生成于 '+new Date().toLocaleString('zh-CN'), 88, h-34);
   return o.cv;
 }
 function classCard(){
+  var T=curT();
   var arr=state.students.filter(function(s){ return state.cls==='all'||Number(s.cls)===Number(state.cls); });
-  var rows=arr.map(function(s){ return {s:s,r:scored(s)}; });
+  var rows=arr.map(function(s){ return {s:s,r:fitOf(s)}; });
   var n=rows.length||1;
   var avg=rows.reduce(function(a,b){return a+b.r.total;},0)/n;
   var pass=rows.filter(function(x){return x.r.total>=60;}).length/n*100;
@@ -858,7 +1351,7 @@ function classCard(){
   setFont(ctx,44,'700'); ctx.fillStyle='#fff';
   ctx.fillText((state.cls==='all'?'全年级':(state.cls+'班'))+' 体测汇总', 64, 108);
   setFont(ctx,26); ctx.fillStyle='rgba(255,255,255,.78)';
-  ctx.fillText('初一男生 · '+n+' 人 · '+new Date().toLocaleDateString('zh-CN'), 64, 158);
+  ctx.fillText(T.label+' 男生 · '+n+' 人 · '+new Date().toLocaleDateString('zh-CN'), 64, 158);
   var y=290;
   setFont(ctx,32,'500'); ctx.fillStyle='#33443c';
   var stats=[['人数', n], ['平均总分', avg.toFixed(1)], ['及格率', pass.toFixed(0)+'%'],
@@ -893,15 +1386,72 @@ function classCard(){
   ctx.fillText('缺项按 0 分计入总分', 64, h-40);
   return o.cv;
 }
+function zkClassCard(){
+  var T=curT();
+  var arr=state.students.filter(function(s){ return state.cls==='all'||Number(s.cls)===Number(state.cls); });
+  var rows=arr.map(function(s){ return {s:s,z:zkOf(s)}; });
+  var n=rows.length||1;
+  var avg=rows.reduce(function(a,b){return a+b.z.total;},0)/n;
+  var done=rows.filter(function(x){return x.z.missingCount===0;}).length;
+  var hon=rows.filter(function(x){return x.z.honorAll;}).length;
+  var dk=S.ZK_EVENTS[state.settings.zkDraw];
+  var w=1080, h=1620, o=drawBase(w,h), ctx=o.ctx;
+  ctx.fillStyle='#8a5a1c'; ctx.fillRect(0,0,w,220);
+  setFont(ctx,44,'700'); ctx.fillStyle='#fff';
+  ctx.fillText((state.cls==='all'?'全年级':(state.cls+'班'))+' 中考现场模拟汇总', 64, 108);
+  setFont(ctx,26); ctx.fillStyle='rgba(255,255,255,.82)';
+  ctx.fillText(T.label+' 男生 · '+n+' 人 · 抽考 '+dk.name+' · '+new Date().toLocaleDateString('zh-CN'), 64, 158);
+  var y=290;
+  var stats=[['人数', n], ['平均现场分', avg.toFixed(1)], ['录齐人数', done], ['达荣誉人数', hon]];
+  stats.forEach(function(p,i){
+    ctx.fillStyle='#fffdf8'; ctx.fillRect(64+i*240, y, 216, 132);
+    setFont(ctx,22); ctx.fillStyle='#748077'; ctx.fillText(p[0], 84+i*240, y+44);
+    setFont(ctx,42,'700'); ctx.fillStyle='#8a5a1c'; ctx.fillText(String(p[1]), 84+i*240, y+104);
+  });
+  y+=200;
+  setFont(ctx,30,'600'); ctx.fillStyle='#1b2a24'; ctx.fillText('各项目平均得分（满分 30 = 12 + 10 + 8）', 64, y); y+=56;
+  function bar(label, getter, max){
+    var vals=rows.map(function(x){return getter(x.z);}).filter(function(v){return v!=null;});
+    var m=vals.length? vals.reduce(function(a,b){return a+b;},0)/vals.length:0;
+    setFont(ctx,26); ctx.fillStyle='#33443c'; ctx.fillText(label, 64, y);
+    ctx.fillStyle='#ece7db'; ctx.fillRect(380, y-20, 480, 18);
+    ctx.fillStyle='#c08a3e'; ctx.fillRect(380, y-20, 480*m/max, 18);
+    setFont(ctx,26,'600'); ctx.fillStyle='#1b2a24'; ctx.fillText(m.toFixed(1), 890, y);
+    y+=54;
+  }
+  bar('必考 1000米（12）', function(z){return z.must.missing?null:z.must.score;}, 12);
+  bar('抽考 '+dk.short+'（10）', function(z){return z.draw.missing?null:z.draw.score;}, 10);
+  bar('选考（8）', function(z){return z.choice.missing?null:z.choice.score;}, 8);
+  bar('现场总分（30）', function(z){return z.total;}, 30);
+  y+=24;
+  setFont(ctx,30,'600'); ctx.fillStyle='#1b2a24'; ctx.fillText('现场总分前 10', 64, y); y+=56;
+  rows.sort(function(a,b){return b.z.total-a.z.total;});
+  rows.slice(0,10).forEach(function(x,i){
+    setFont(ctx,26); ctx.fillStyle='#748077'; ctx.fillText(String(i+1), 64, y);
+    setFont(ctx,28,'500'); ctx.fillStyle='#1b2a24'; ctx.fillText(x.s.name, 110, y);
+    setFont(ctx,24); ctx.fillStyle='#99a29b'; ctx.fillText(x.s.cls+'班', 300, y);
+    setFont(ctx,28,'700'); ctx.fillStyle='#8a5a1c'; ctx.fillText(fmtNum(x.z.total,1), 900, y);
+    y+=52;
+  });
+  setFont(ctx,22); ctx.fillStyle='#99a29b';
+  ctx.fillText('选考按本人选考项目计（未指定的按三项最高分）；缺项按 0 分', 64, h-40);
+  return o.cv;
+}
 
 /* ---------- 交互 ---------- */
-function refresh(){ if(state.tab==='stats') renderStats(); else renderList(); }
+function setTerm(k){
+  state.term = k;
+  renderTerms(); renderFilters(); updateBrand();
+  if($('#detail').classList.contains('on')) renderDetail(); else refresh();
+}
+function refresh(){ renderFilters(); if(state.tab==='stats') renderStats(); else renderList(); }
 function switchTab(t){
   state.tab=t;
   Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(b){
     b.classList.toggle('on', b.dataset.tab===t);
   });
   $('#toolbar').style.display = t==='list' ? 'flex' : 'none';
+  $('#terms').style.display = t==='data' ? 'none' : 'flex';
   $('#chips').style.display = t==='data' ? 'none' : 'flex';
   $('#filters').style.display = t==='list' ? 'flex' : 'none';
   if(t==='list') renderList(); else if(t==='stats') renderStats(); else renderData();
@@ -966,7 +1516,8 @@ function checkCache(){
 (function boot(){
   var d=load();
   state.students=d.students;
-  renderChips(); renderFilters(); renderList();
+  state.settings=d.settings;
+  renderTerms(); renderChips(); renderFilters(); updateBrand(); renderList();
   checkCache();
   if(false){
     navigator.serviceWorker.register('sw.js').then(function(){
