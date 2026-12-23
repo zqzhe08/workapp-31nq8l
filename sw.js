@@ -1,5 +1,5 @@
 /* 工作小程序 — 统一离线缓存（网络优先，联网时总是拿最新版） */
-const CACHE = "hub-" + "20261223-3";
+const CACHE = "hub-" + "20261223-4";
 const ASSETS = [
   "./", "./index.html", "./manifest.webmanifest",
   "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
@@ -7,7 +7,9 @@ const ASSETS = [
   "./paocao/index.html", "./paocao/manifest.webmanifest",
   "./paocao/icon-180.png", "./paocao/icon-192.png", "./paocao/icon-512.png", "./paocao/icon-maskable-512.png",
   "./ticheng/index.html", "./ticheng/scoring.js", "./ticheng/manifest.webmanifest",
-  "./ticheng/icon-180.png", "./ticheng/icon-512.png"
+  "./ticheng/icon-180.png", "./ticheng/icon-512.png",
+  "./qiandao/index.html", "./qiandao/manifest.webmanifest",
+  "./qiandao/icon-180.png", "./qiandao/icon-192.png", "./qiandao/icon-512.png", "./qiandao/icon-maskable-512.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -48,6 +50,7 @@ self.addEventListener("fetch", (event) => {
     let target = "./index.html";
     if (rel === "paocao" || rel.startsWith("paocao/")) target = "./paocao/index.html";
     else if (rel === "ticheng" || rel.startsWith("ticheng/")) target = "./ticheng/index.html";
+    else if (rel === "qiandao" || rel.startsWith("qiandao/")) target = "./qiandao/index.html";
 
     event.respondWith((async () => {
       const cache = await caches.open(CACHE);
