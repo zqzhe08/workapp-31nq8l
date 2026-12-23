@@ -188,12 +188,74 @@
     return '不及格';
   }
 
+  /* ---------- 石家庄体育中考 · 现场测试选考项目（足球 / 篮球 / 排球） ----------
+   * 标准来源：《河北省初中学业水平体育与健康科目考试现场测试项目成绩评定标准（2024年修订）》
+   * 石家庄市中考体育现场测试第三类选考项目（七选一，满分 8 分）。
+   * 注意：此项成绩单独计算，不计入国家学生体质健康测试总分。
+   */
+  var ZK_ITEMS = [
+    { key: 'zkFootball',   name: '足球运球绕杆',     short: '足球', kind: 'low' },
+    { key: 'zkBasketball', name: '篮球运球绕杆',     short: '篮球', kind: 'low' },
+    { key: 'zkVolleyball', name: '排球正面双手垫球', short: '排球', kind: 'high' }
+  ];
+  var ZK_MAX = 8;          // 选考项目满分 8 分
+  var ZK_BASE = 6.4;       // 完成测试但未达最低标准：按满分的 80% 计
+  var ZK_STD = {
+    m: {  // 男生
+      zkFootball:   { honor: 12.1, rows: [[12.1, 8], [12.9, 7.5], [13.7, 7], [14.5, 6.4]] },
+      zkBasketball: { honor: 13.1, rows: [[14.1, 8], [14.9, 7.5], [15.7, 7], [16.5, 6.4]] },
+      zkVolleyball: { honor: 35,   rows: [[15, 8], [14, 7.5], [13, 7], [12, 6.4]] }
+    },
+    f: {  // 女生
+      zkFootball:   { honor: 13.7, rows: [[13.7, 8], [14.5, 7.5], [15.3, 7], [16.1, 6.4]] },
+      zkBasketball: { honor: 14.3, rows: [[15.8, 8], [16.6, 7.5], [17.4, 7], [18.4, 6.4]] },
+      zkVolleyball: { honor: 35,   rows: [[15, 8], [14, 7.5], [13, 7], [12, 6.4]] }
+    }
+  };
+
+  // 计时成绩向上取整到 0.1 秒（如 14.21 秒 → 14.3 秒）
+  function zkCeil1(v) { return Math.ceil(v * 10 - 1e-9) / 10; }
+
+  // 单项选考评分：返回 { score, missing, honor, value }
+  //   missing=true 表示未录入；value 为按规则取整后的成绩（秒 / 次）
+  function zkScore(stu, key, gender) {
+    var raw = num(stu ? stu[key] : null);
+    if (raw === null) return { score: null, missing: true, honor: false, value: null };
+    var g = (gender === 'f' ? ZK_STD.f : ZK_STD.m)[key];
+    if (!g) return { score: null, missing: true, honor: false, value: null };
+    var kind = (key === 'zkVolleyball') ? 'high' : 'low';
+    var v = kind === 'low' ? zkCeil1(raw) : Math.floor(raw);
+    if (v <= 0) return { score: 0, missing: false, honor: false, value: v };
+    for (var i = 0; i < g.rows.length; i++) {
+      var th = g.rows[i][0], sc = g.rows[i][1];
+      if (kind === 'high' ? v >= th : v <= th) {
+        var honor = (kind === 'high' ? v >= g.honor : v <= g.honor);
+        return { score: sc, missing: false, honor: honor, value: v };
+      }
+    }
+    return { score: ZK_BASE, missing: false, honor: false, value: v };
+  }
+
+  // 三项中已录成绩的最高分（仅作参考，实际考试七选一）
+  function zkBest(stu, gender) {
+    var best = null;
+    ZK_ITEMS.forEach(function (it) {
+      var r = zkScore(stu, it.key, gender);
+      if (!r.missing && (best === null || r.score > best.score)) {
+        best = { key: it.key, name: it.short, score: r.score, honor: r.honor };
+      }
+    });
+    return best;
+  }
+
   var api = {
     STD: STD, ITEMS: ITEMS, WEIGHT: WEIGHT, BONUS_1000: BONUS_1000,
+    ZK_ITEMS: ZK_ITEMS, ZK_STD: ZK_STD, ZK_MAX: ZK_MAX, ZK_BASE: ZK_BASE,
     tableScore: tableScore, bmiScore: bmiScore, bmiLevel: bmiLevel,
     bonusPullup: bonusPullup, bonusRun1000: bonusRun1000,
     parseRun1000: parseRun1000, fmtRun1000: fmtRun1000,
-    scoreStudent: scoreStudent, levelOf: levelOf, num: num
+    scoreStudent: scoreStudent, levelOf: levelOf, num: num,
+    zkScore: zkScore, zkBest: zkBest, zkCeil1: zkCeil1
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.SCORE = api;
