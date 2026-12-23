@@ -6,9 +6,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="体测成绩">
-<meta name="theme-color" content="#f4f1e9">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f1e9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1412" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png?202612231829">
+<link rel="apple-touch-icon" href="icon-180.png?202612231836">
 <title>体测成绩 · 男生</title>
 <style>
 :root{
@@ -230,6 +232,41 @@ nav button.on{color:var(--green)}
 .sw-tx em{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:2px}
 .sw-cancel{width:100%;padding:12px;border-radius:13px;border:1px solid var(--line-strong);background:var(--card);
   color:var(--ink-soft);font-size:15px}
+/* ---------- 夜间模式（跟随系统 外观） ---------- */
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0f1412;--paper-deep:#1a211e;--card:#171d1a;--ink:#e6ede8;--ink-soft:#c2cdc6;
+    --muted:#8c9a92;--muted-2:#6a7872;--line:#27312c;--line-strong:#37433d;
+    --green:#2f8f6d;--green-2:#3ba07c;--green-soft:#172a22;--green-pale:#14211b;
+    --red:#df7a6c;--red-soft:#2f1e1b;--amber:#d39b47;--amber-soft:#2b2316;
+    --blue:#5b9cc4;--blue-soft:#15242e;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.35),0 4px 12px rgba(0,0,0,.22);
+    --shadow-md:0 12px 32px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+  body{background:var(--paper);color:var(--ink)}
+  header{background:rgba(15,20,18,.92)}
+  .brand .pill{border-color:#4a3c1f}
+  .brand .pill.ok{border-color:#264436}
+  #terms .chip.on{background:#2b3732;border-color:#3c4a44;color:var(--ink)}
+  .tip{border-color:#29445a;color:#9cc4de}
+  .tip button{color:#7fa9c4}
+  .notice{background:#282114;border-color:#4a3c1f;color:#e2c27e}
+  .notice b{color:#f0d79f}
+  .notice button{background:var(--card);border-color:#54451f;color:#e2c27e}
+  nav{background:rgba(15,20,18,.94)}
+  .item input,.zk-sel,.pchip{background:var(--card);color:var(--ink)}
+  .hint{border-color:#54451f;color:#e2c27e}
+  .btn.danger{border-color:#54332d}
+  .chip.warn{color:#e2c27e;border-color:#54451f;background:var(--amber-soft)}
+  .chip.warn.on{color:#fff}
+  .toast{background:rgba(42,56,50,.96);color:#eef3ef}
+  .sw-mask{background:rgba(0,0,0,.62)}
+  .sw-item{background:var(--card)}
+  .sw-item.current{background:var(--green-pale);border-color:var(--green)}
+  input,select{color-scheme:dark}
+  input::placeholder{color:var(--muted-2)}
+}
 </style>
 </head>
 <body>
@@ -285,7 +322,7 @@ nav button.on{color:var(--green)}
 <div class="toast" id="toast"></div>
 
 <script>window.STUDENTS = [];</script>
-<script>window.BUILD = "2026-12-23 18:29";</script>
+<script>window.BUILD = "2026-12-23 18:36";</script>
 <script src="scoring.js"></script>
 <script>
 (function(){
