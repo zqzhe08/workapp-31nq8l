@@ -1,0 +1,1727 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="签到">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f4f1e9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png?202612231815">
+<link rel="icon" type="image/png" href="icon-192.png?202612231815">
+<title>签到 · 体育课与课间操出勤</title>
+<style>
+:root{
+  --paper:#f4f1e9;--paper-deep:#ece7db;--card:#fffdf8;--ink:#1b2a24;--ink-soft:#33443c;
+  --muted:#748077;--muted-2:#99a29b;--line:#e4dfd2;--line-strong:#d6cfbf;
+  --green:#17513b;--green-2:#2b7255;--green-soft:#e5efe8;--green-pale:#f0f6f1;
+  --blue:#2f5d7c;--blue-soft:#e8eff5;--amber:#a56a17;--amber-soft:#fbf0da;
+  --red:#b94b3c;--red-soft:#f8e9e5;
+  --shadow-sm:0 1px 2px rgba(29,43,35,.04),0 4px 12px rgba(29,43,35,.035);
+  --shadow-md:0 12px 32px rgba(29,43,35,.09);
+  --radius-lg:22px;--radius-md:16px;--radius-sm:12px;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45;
+  padding-bottom:calc(74px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+button,input,select{font-family:inherit;font-size:16px;color:inherit}
+h1,h2,h3{margin:0;font-weight:650}
+button{cursor:pointer}
+
+/* 顶部 */
+header{position:sticky;top:0;z-index:20;background:rgba(244,241,233,.94);backdrop-filter:blur(12px);
+  padding:calc(10px + env(safe-area-inset-top)) 16px 6px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand b{white-space:nowrap;font-size:20px;letter-spacing:.5px}
+.brand .sub2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;color:var(--muted)}
+.brand .pills{margin-left:auto;display:flex;gap:5px;flex:none}
+.brand .pill{font-size:10px;padding:3px 7px;border-radius:999px;white-space:nowrap;
+  background:var(--amber-soft);color:var(--amber);border:1px solid #eeddb8}
+.brand .pill.ok{background:var(--green-pale);color:var(--green);border-color:#cfe0d6}
+
+.app-switch{display:flex;align-items:center;gap:6px;min-width:0;background:none;border:0;padding:0;margin:0;
+  font:inherit;color:inherit;text-align:left}
+.app-switch:active{opacity:.65}
+.app-switch .caret{font-size:10px;color:var(--muted);margin-top:2px;flex:none}
+
+/* 顶部学期 / 筛选条 */
+.subbar{padding:6px 0 2px;display:flex;flex-direction:column;gap:0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:5px 11px;border-radius:999px;border:1px solid var(--line-strong);
+  background:var(--card);color:var(--ink-soft);font-size:12.5px;white-space:nowrap;line-height:1.3}
+.chip small{font-size:10px;opacity:.7;margin-left:3px}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.chip.on.warn{background:var(--amber);border-color:var(--amber)}
+.chip.cls.on{background:var(--ink);border-color:var(--ink)}
+
+main{padding:10px 12px 24px;min-height:50vh}
+
+/* 通用卡片 / 按钮 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);
+  padding:12px;margin-bottom:10px;box-shadow:var(--shadow-sm)}
+.card h3{font-size:14px;margin-bottom:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.card h3 small{font-weight:400;color:var(--muted);font-size:11px}
+.btn{display:block;width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line-strong);
+  background:var(--card);color:var(--ink-soft);font-size:14.5px;margin-bottom:8px;text-align:center;text-decoration:none}
+.btn:last-child{margin-bottom:0}
+.btn:active{background:var(--paper-deep)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.danger{color:var(--red);border-color:#e6c3bc;background:var(--red-soft)}
+.btnrow{display:flex;gap:8px;margin-bottom:8px}
+.btnrow .btn{margin-bottom:0}
+.note{font-size:12px;color:var(--muted);line-height:1.65;margin-top:8px}
+.empty{text-align:center;color:var(--muted);padding:34px 20px;font-size:13.5px;line-height:1.8}
+.empty b{color:var(--ink);font-size:15px;display:block;margin-bottom:4px}
+.tip{display:flex;align-items:flex-start;gap:8px;background:var(--blue-soft);border:1px solid #cfdde8;
+  border-radius:12px;padding:9px 11px;margin-bottom:9px;font-size:12px;color:#2f5d7c;line-height:1.55}
+.notice{background:#fff6e3;border:1px solid #f0dfb8;border-radius:14px;padding:11px 12px;margin-bottom:10px;
+  font-size:12.5px;color:#7a5714;line-height:1.55}
+.notice b{color:#6b4a0d}
+
+/* 底部导航 */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:rgba(255,253,248,.96);
+  backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;padding:9px 0 10px;color:var(--muted);font-size:11px;display:flex;
+  flex-direction:column;align-items:center;gap:3px}
+nav button i{font-size:19px;font-style:normal;line-height:1}
+nav button.on{color:var(--green)}
+
+/* ---------- 点名页 ---------- */
+.datecard{padding:10px 12px}
+.date-row{display:flex;align-items:center;gap:8px}
+.date-row .arrow{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  font-size:20px;color:var(--ink-soft);flex:none}
+.date-main{flex:1;text-align:center;min-width:0}
+.date-main input[type=date]{border:0;background:none;font-size:18px;font-weight:650;text-align:center;
+  width:100%;color:var(--ink);outline:none;padding:0;appearance:none;-webkit-appearance:none}
+.date-main span{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+.date-quick{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.date-quick button{font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid var(--line-strong);
+  background:var(--card);color:var(--ink-soft)}
+.date-quick button.on{background:var(--green-soft);border-color:#cfe0d6;color:var(--green)}
+
+.seg{display:flex;background:var(--paper-deep);border-radius:13px;padding:3px;margin-bottom:10px}
+.seg button{flex:1;border:0;background:none;padding:8px 0;border-radius:10px;font-size:14px;color:var(--muted);font-weight:500}
+.seg button.on{background:var(--card);color:var(--green);font-weight:650;box-shadow:var(--shadow-sm)}
+
+.periods{background:none;padding:0 0 6px}
+.period-chip{flex:0 0 auto;padding:7px 14px;border-radius:11px;border:1px solid var(--line-strong);
+  background:var(--card);color:var(--ink-soft);font-size:13.5px;white-space:nowrap}
+.period-chip.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+.period-chip em{font-style:normal;font-size:10px;opacity:.78;margin-left:4px}
+
+.sec-title{font-size:12px;color:var(--muted);font-weight:600;margin:4px 4px 6px;display:flex;align-items:center;gap:6px}
+.sec-title small{font-weight:400}
+.gcard{display:flex;align-items:center;gap:10px;width:100%;padding:13px 13px;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--radius-md);margin-bottom:7px;box-shadow:var(--shadow-sm);
+  text-align:left;color:inherit}
+.gcard:active{background:var(--paper-deep)}
+.gcard .g-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;
+  background:var(--green-soft);color:var(--green);font-weight:700;font-size:14px}
+.gcard.rec .g-ic{background:var(--blue-soft);color:var(--blue)}
+.gcard .g-main{flex:1;min-width:0}
+.gcard .g-main b{display:block;font-size:16px}
+.gcard .g-main span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.gcard .g-st{text-align:right;flex:none}
+.gcard .g-st .st{font-size:12px;padding:2px 8px;border-radius:999px;display:inline-block;white-space:nowrap}
+.st.done{background:var(--green-soft);color:var(--green)}
+.st.none{background:var(--paper-deep);color:var(--muted)}
+.gcard .g-st .g-sub{display:block;font-size:10.5px;color:var(--muted);margin-top:3px;white-space:nowrap}
+.gcard .g-st .g-sub.warn{color:var(--amber);font-weight:600}
+
+.today-card{margin-top:10px}
+.today-card .trow{display:flex;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px dashed var(--line);
+  font-size:13px;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;color:inherit}
+.today-card .trow:last-child{border-bottom:0}
+.today-card .trow b{font-weight:600}
+.today-card .trow .tt{color:var(--muted);flex:1}
+.today-card .trow .ta{color:var(--muted-2);font-size:12px}
+.today-card .trow .ta.warn{color:var(--amber);font-weight:600}
+
+/* ---------- 点名全屏弹层 ---------- */
+.sheet{position:fixed;inset:0;z-index:50;background:var(--paper);display:flex;flex-direction:column}
+.sheet .hd{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;
+  border-bottom:1px solid var(--line);background:var(--paper)}
+.sheet .hd .back{border:0;background:none;color:var(--green);font-size:15px;padding:6px 4px;font-weight:500}
+.sheet .hd .ttl{flex:1;font-weight:650;font-size:15px;text-align:center;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet .hd .hd-r{font-size:13px;color:var(--green);padding:6px 4px;border:0;background:none;min-width:52px;text-align:right}
+.sheet .hd .hd-l{min-width:52px;text-align:left}
+.sheet .bd{flex:1;overflow-y:auto;padding:10px 12px 30px;-webkit-overflow-scrolling:touch}
+
+.counts{display:flex;flex-wrap:wrap;gap:5px 6px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--card);font-size:11.5px}
+.counts .c{padding:2px 8px;border-radius:999px;background:var(--paper-deep);color:var(--ink-soft);white-space:nowrap}
+.counts .c b{font-weight:700}
+.counts .c.shi{background:var(--amber-soft);color:var(--amber)}
+.counts .c.bing{background:var(--blue-soft);color:var(--blue)}
+.counts .c.kuang{background:var(--red-soft);color:var(--red)}
+.counts .c.gong{background:var(--green-pale);color:var(--green)}
+.sheet-search{padding:8px 12px 2px;background:var(--card);border-bottom:1px solid var(--line)}
+.sheet-search input{width:100%;padding:8px 12px;border-radius:11px;border:1px solid var(--line);background:var(--paper);
+  outline:none;font-size:14px}
+.sheet-search input:focus{border-color:var(--green-2);box-shadow:0 0 0 3px var(--green-soft)}
+
+.csec{margin-bottom:12px}
+.csec-h{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);font-weight:600;margin:2px 2px 7px}
+.csec-h b{color:var(--ink);font-size:13.5px}
+.csec-h .badge{font-weight:600;color:var(--amber);background:var(--amber-soft);padding:1px 7px;border-radius:999px;font-size:11px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  padding:8px 2px 7px;border-radius:12px;border:1px solid var(--line);background:var(--card);min-height:52px;
+  color:var(--ink);overflow:hidden}
+.tile:active{transform:scale(.98)}
+.tile b{font-size:14.5px;font-weight:600;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile i{font-style:normal;font-size:10px;color:var(--muted-2);line-height:1.2}
+.tile .tflag{position:absolute;top:0;right:0;font-size:9px;line-height:1;padding:3px 5px;border-radius:0 0 0 8px;color:#fff;display:none}
+.tile.s-shi{background:var(--amber-soft);border-color:#ecd7a8}
+.tile.s-shi i{color:var(--amber);font-weight:700}
+.tile.s-shi .tflag{display:block;background:var(--amber)}
+.tile.s-bing{background:var(--blue-soft);border-color:#c5d7e6}
+.tile.s-bing i{color:var(--blue);font-weight:700}
+.tile.s-bing .tflag{display:block;background:var(--blue)}
+.tile.s-kuang{background:var(--red-soft);border-color:#e8c4bc}
+.tile.s-kuang i{color:var(--red);font-weight:700}
+.tile.s-kuang .tflag{display:block;background:var(--red)}
+.tile.s-gong{background:var(--green-pale);border-color:#cfe0d6}
+.tile.s-gong i{color:var(--green);font-weight:700}
+.tile.s-gong .tflag{display:block;background:var(--green)}
+
+.sheet-foot{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);background:rgba(255,253,248,.97)}
+.sheet-foot button{flex:1;padding:12px 8px;border-radius:13px;font-size:15px;font-weight:600;border:1px solid var(--line-strong);background:var(--card);color:var(--ink-soft)}
+.sheet-foot button.primary{background:var(--green);border-color:var(--green);color:#fff;flex:2}
+.sheet-foot button.danger{color:var(--red);border-color:#e6c3bc;background:var(--red-soft)}
+
+/* 底部小弹层（标记状态） */
+.mmask{position:fixed;inset:0;z-index:80;background:rgba(15,25,20,.45);display:flex;align-items:flex-end;justify-content:center}
+.mcard{width:min(100%,430px);background:var(--card);border-radius:22px 22px 0 0;
+  padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+.mcard .mh{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
+.mcard .mh b{font-size:19px}
+.mcard .mh span{font-size:12px;color:var(--muted)}
+.mopts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.mopts button{padding:11px 2px;border-radius:12px;border:1px solid var(--line-strong);background:var(--card);
+  font-size:14px;font-weight:600;color:var(--ink-soft)}
+.mopts button.on{color:#fff;border-color:transparent}
+.mopts button[data-v=""]{background:var(--green-soft);color:var(--green);border-color:#cfe0d6}
+.mopts button[data-v=""].on{background:var(--green)}
+.mopts button[data-v="shi"]{background:var(--amber-soft);color:var(--amber);border-color:#ecd7a8}
+.mopts button[data-v="shi"].on{background:var(--amber)}
+.mopts button[data-v="bing"]{background:var(--blue-soft);color:var(--blue);border-color:#c5d7e6}
+.mopts button[data-v="bing"].on{background:var(--blue)}
+.mopts button[data-v="kuang"]{background:var(--red-soft);color:var(--red);border-color:#e8c4bc}
+.mopts button[data-v="kuang"].on{background:var(--red)}
+.mopts button[data-v="gong"]{background:var(--green-pale);color:var(--green);border-color:#cfe0d6}
+.mopts button[data-v="gong"].on{background:var(--green)}
+.mnote{display:flex;gap:6px}
+.mnote input{flex:1;padding:9px 11px;border-radius:11px;border:1px solid var(--line);background:var(--paper);outline:none;font-size:14px}
+.mnote button{padding:0 14px;border-radius:11px;border:1px solid var(--line-strong);background:var(--card);font-size:13.5px}
+.mclose{width:100%;margin-top:8px;padding:10px;border-radius:12px;border:0;background:var(--paper-deep);color:var(--ink-soft);font-size:14px}
+
+/* ---------- 记录页 ---------- */
+.dayblock{margin-bottom:12px}
+.dayh{display:flex;align-items:baseline;gap:8px;margin:6px 4px 6px}
+.dayh b{font-size:14.5px}
+.dayh span{font-size:11.5px;color:var(--muted)}
+.lrow{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;margin-bottom:6px;box-shadow:var(--shadow-sm);text-align:left;color:inherit}
+.lrow:active{background:var(--paper-deep)}
+.lrow .lic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;
+  background:var(--green-soft);color:var(--green);font-weight:700;font-size:13px}
+.lrow.recess .lic{background:var(--blue-soft);color:var(--blue)}
+.lrow .lmain{flex:1;min-width:0}
+.lrow .lmain b{display:block;font-size:14.5px;font-weight:600}
+.lrow .lmain span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.lrow .lmain span em{font-style:normal;color:var(--amber);font-weight:600}
+.lrow .larrow{color:var(--muted-2);font-size:19px;flex:none}
+
+/* ---------- 汇总页 ---------- */
+.hero{background:linear-gradient(160deg,#1d5a42,#2b7255);color:#fff;border-radius:var(--radius-lg);
+  padding:15px 16px 14px;box-shadow:var(--shadow-md);margin-bottom:10px}
+.hero.idle{background:linear-gradient(160deg,#4d5e70,#37485a)}
+.hero.end{background:linear-gradient(160deg,#6a5a48,#4b3f33)}
+.hero .h-top{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.94}
+.hero .h-top .tag{margin-left:auto;padding:2px 9px;border-radius:999px;font-size:11px;background:rgba(255,255,255,.2)}
+.hero .h-main{display:flex;align-items:flex-end;gap:12px;margin-top:8px}
+.hero .h-main .big{font-size:32px;font-weight:700;line-height:1}
+.hero .h-main .big small{font-size:12px;font-weight:400;opacity:.8;margin-left:3px}
+.hero .h-main .h-sub{font-size:11.5px;opacity:.85;line-height:1.5;padding-bottom:2px}
+.hero .h-dist{display:flex;gap:6px;margin-top:11px}
+.hero .h-dist .d{flex:1;background:rgba(255,255,255,.14);border-radius:12px;padding:7px 8px;text-align:center}
+.hero .h-dist .d b{display:block;font-size:19px;font-weight:700;line-height:1.1}
+.hero .h-dist .d span{display:block;font-size:10.5px;opacity:.85;margin-top:2px}
+.hero .h-note{font-size:11px;opacity:.82;margin-top:8px;line-height:1.5}
+
+.sum-tools{display:flex;gap:6px;margin-bottom:8px}
+.sum-tools .search{flex:1;position:relative}
+.sum-tools input{width:100%;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);outline:none;font-size:14px}
+.sum-tools .sortbtn{padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);font-size:12.5px;white-space:nowrap}
+.export-row{display:flex;gap:8px;margin-bottom:10px}
+.export-row button{flex:1;padding:9px 6px;border-radius:12px;border:1px solid var(--line-strong);background:var(--card);
+  font-size:12.5px;color:var(--ink-soft);white-space:nowrap}
+.export-row button:active{background:var(--paper-deep)}
+
+.srow{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;margin-bottom:6px;box-shadow:var(--shadow-sm);text-align:left;color:inherit}
+.srow:active{background:var(--paper-deep)}
+.srow .who{flex:1;min-width:0}
+.srow .who b{display:flex;align-items:center;gap:6px;font-size:15.5px;font-weight:600}
+.srow .who b em{font-style:normal;font-size:11px;color:var(--muted);font-weight:400}
+.srow .who span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .who span.warn{color:var(--amber)}
+.srow .sc{text-align:right;flex:none;min-width:66px}
+.srow .sc b{display:block;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.srow .sc b.low{color:var(--red)}
+.srow .sc b.mid{color:var(--amber)}
+.srow .sc .spill{display:inline-block;margin-top:3px;font-size:10.5px;padding:1px 7px;border-radius:999px;font-weight:600}
+.spill.ok{background:var(--green-soft);color:var(--green)}
+.spill.mid{background:var(--amber-soft);color:var(--amber)}
+.spill.zero{background:var(--red-soft);color:var(--red)}
+.spill.none{background:var(--paper-deep);color:var(--muted)}
+.spill.excused{background:var(--blue-soft);color:var(--blue)}
+
+/* 学生详情 */
+.detail-hero{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:14px;
+  margin-bottom:10px;box-shadow:var(--shadow-sm);text-align:center}
+.detail-hero .dn{font-size:22px;font-weight:700}
+.detail-hero .ds{font-size:12px;color:var(--muted);margin-top:2px}
+.detail-hero .dbig{font-size:40px;font-weight:750;line-height:1.1;margin-top:8px;color:var(--green);font-variant-numeric:tabular-nums}
+.detail-hero .dbig.mid{color:var(--amber)}
+.detail-hero .dbig.zero{color:var(--red)}
+.detail-hero .dbig small{font-size:13px;color:var(--muted);font-weight:400;margin-left:4px}
+.detail-hero .dlv{display:inline-block;margin-top:6px;font-size:12px;padding:2px 10px;border-radius:999px;background:var(--green-soft);color:var(--green);font-weight:600}
+.detail-hero .dlv.mid{background:var(--amber-soft);color:var(--amber)}
+.detail-hero .dlv.zero{background:var(--red-soft);color:var(--red)}
+.detail-hero .dlv.none{background:var(--paper-deep);color:var(--muted)}
+.detail-hero .dlv.excused{background:var(--blue-soft);color:var(--blue)}
+.kgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.kgrid .k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
+.kgrid .k b{display:block;font-size:17px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.kgrid .k span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.kgrid .k.warn b{color:var(--amber)}
+.kgrid .k.bad b{color:var(--red)}
+.margin-note{background:var(--green-pale);border:1px solid #cfe0d6;border-radius:12px;padding:10px 12px;
+  font-size:12.5px;color:var(--green);line-height:1.65;margin-bottom:10px}
+.margin-note.warn{background:var(--amber-soft);border-color:#ecd7a8;color:#7a5714}
+.margin-note.bad{background:var(--red-soft);border-color:#e8c4bc;color:var(--red)}
+.margin-note b{font-weight:700}
+.exempt-row{display:flex;gap:6px;margin-bottom:10px}
+.exempt-row button{flex:1;padding:8px 2px;border-radius:11px;border:1px solid var(--line-strong);background:var(--card);
+  font-size:12.5px;color:var(--ink-soft)}
+.exempt-row button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.rlist{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.rrow{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.rrow:last-child{border-bottom:0}
+.rrow .rd{width:86px;flex:none;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.rrow .rt{flex:1;min-width:0;color:var(--muted);font-size:12px}
+.rrow .rt em{display:block;font-style:normal;color:var(--muted-2);font-size:11px;margin-top:1px}
+.rrow .rs{flex:none;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--green-soft);color:var(--green)}
+.rrow .rs.shi{background:var(--amber-soft);color:var(--amber)}
+.rrow .rs.bing{background:var(--blue-soft);color:var(--blue)}
+.rrow .rs.kuang{background:var(--red-soft);color:var(--red)}
+.rrow .rs.gong{background:var(--green-pale);color:var(--green)}
+
+/* ---------- 数据页 ---------- */
+.setrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.setrow:last-child{border-bottom:0}
+.setrow .sl{flex:1;min-width:0}
+.setrow .sl b{display:block;font-size:14px;font-weight:600}
+.setrow .sl span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+.stepper{display:flex;align-items:center;gap:6px;flex:none}
+.stepper button{width:32px;height:32px;border-radius:10px;border:1px solid var(--line-strong);background:var(--card);font-size:17px;line-height:1;color:var(--ink-soft)}
+.stepper b{min-width:22px;text-align:center;font-size:17px;font-variant-numeric:tabular-nums}
+.sw{position:relative;width:48px;height:28px;border-radius:999px;border:0;background:#cfd6d0;flex:none;transition:.15s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on{background:var(--green)}
+.sw.on::after{left:23px}
+.periods-input{display:flex;gap:6px;margin-top:8px}
+.periods-input input{flex:1;padding:9px 11px;border-radius:11px;border:1px solid var(--line);background:var(--paper);outline:none;font-size:14px}
+.periods-input button{padding:0 14px;border-radius:11px;border:1px solid var(--green);background:var(--green);color:#fff;font-size:13.5px}
+.footnote{font-size:11px;color:var(--muted-2);line-height:1.7;padding:8px 4px 0}
+
+/* 应用切换 */
+.sw-modal{position:fixed;inset:0;z-index:300;display:flex;align-items:flex-end;justify-content:center}
+.sw-mask{position:absolute;inset:0;background:rgba(15,25,20,.45);backdrop-filter:blur(2px)}
+.sw-card{position:relative;width:min(100%,430px);background:var(--card);border-radius:22px 22px 0 0;
+  padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+.sw-title{font-size:12.5px;color:var(--muted);font-weight:600;margin:2px 4px 10px}
+.sw-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;border:1px solid var(--line);
+  margin-bottom:8px;text-decoration:none;color:inherit;background:#fff}
+.sw-item:active{background:var(--paper-deep)}
+.sw-item.current{border-color:var(--green);background:var(--green-pale)}
+.sw-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:17px;color:#fff;flex:none}
+.sw-ic-q{background:linear-gradient(150deg,#3d7ca3,#2a5573)}
+.sw-ic-t{background:linear-gradient(150deg,#c08a3e,#8a5a1c)}
+.sw-ic-p{background:linear-gradient(150deg,#2c7a5b,#17513b)}
+.sw-ic-h{background:linear-gradient(150deg,#5a6b80,#3d4a5a)}
+.sw-tx{flex:1;min-width:0}
+.sw-tx b{display:block;font-size:15.5px}
+.sw-tx em{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:2px}
+.sw-cancel{width:100%;padding:12px;border-radius:13px;border:1px solid var(--line-strong);background:var(--card);
+  color:var(--ink-soft);font-size:15px}
+
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(10px);opacity:0;
+  background:rgba(27,42,36,.94);color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;
+  z-index:400;transition:.22s;pointer-events:none;max-width:86vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <button class="app-switch" id="appSwitch" aria-label="切换小程序" title="点这里切换小程序">
+      <b>签到</b><span class="sub2" id="brandSub">体育课 · 课间操出勤</span><span class="caret">▾</span>
+    </button>
+    <span class="pills">
+      <span class="pill" id="cacheTag" title="页面已存到手机，可离线打开">检测缓存…</span>
+    </span>
+  </div>
+  <div class="subbar" id="subBar"></div>
+</header>
+
+<main id="view"></main>
+
+<nav id="nav">
+  <button data-tab="roll" class="on"><i>☑</i>点名</button>
+  <button data-tab="log"><i>▤</i>记录</button>
+  <button data-tab="sum"><i>◔</i>汇总</button>
+  <button data-tab="data"><i>⚙</i>数据</button>
+</nav>
+
+<div id="layer"></div>
+
+<div class="sw-modal" id="swModal" aria-hidden="true">
+  <div class="sw-mask" data-close="1"></div>
+  <div class="sw-card" role="dialog" aria-modal="true" aria-label="切换小程序">
+    <div class="sw-title">切换小程序</div>
+    <a class="sw-item current" href="./"><span class="sw-ic sw-ic-q">签</span><span class="sw-tx"><b>签到</b><em>当前 · 体育课 / 课间操出勤</em></span></a>
+    <a class="sw-item" id="swTicheng" href="../ticheng/"><span class="sw-ic sw-ic-t">体</span><span class="sw-tx"><b>体测成绩</b><em>国标体测 + 体育中考</em></span></a>
+    <a class="sw-item" id="swPao" href="../paocao/"><span class="sw-ic sw-ic-p">跑</span><span class="sw-tx"><b>跑操计分</b><em>每日跑操记分</em></span></a>
+    <a class="sw-item" id="swHome" href="../"><span class="sw-ic sw-ic-h">⌂</span><span class="sw-tx"><b>工作小程序首页</b><em>三个入口 · 数据状态</em></span></a>
+    <button class="sw-cancel" id="swCancel">取消</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+window.BUILD = "2026-12-23 18:13";
+</script>
+<script>
+/* 签到 · 核心逻辑（纯函数，可在 node / 浏览器里直接跑）
+ * 依据《河北省初中学业水平体育与健康科目考试方案（2024 年修订）》：
+ *   日常参与体育锻炼情况（每学期 1.0 分，七下 / 八上 / 八下 / 九上 共 4 分）
+ *   按体育课、课间操出勤率评定；事假、病假须履行请假手续，同一学期内分别累计，
+ *   超过 3 课时者，超出课时按缺勤记录；因参加上级部门规定活动的不计缺勤。
+ *   出勤率 ≥90% → 1.0 分；90%＞出勤率 ≥80% → 0.5 分；＜80% → 0 分。
+ *   因伤、病不能参加过程性考核的，该项按满分 60% 记（每学期 0.6 分）；残疾学生按满分记。
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.QD = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  /* 三年六个学期：2026 级（2029 年中考） */
+  var TERMS = [
+    { key: '2026-1', label: '初一上', sub: '2026 秋', kind: 'idle', note: '过渡期 · 不计分' },
+    { key: '2026-2', label: '初一下', sub: '2027 春', kind: 'score', note: '计 1 分' },
+    { key: '2027-1', label: '初二上', sub: '2027 秋', kind: 'score', note: '计 1 分' },
+    { key: '2027-2', label: '初二下', sub: '2028 春', kind: 'score', note: '计 1 分' },
+    { key: '2028-1', label: '初三上', sub: '2028 秋', kind: 'score', note: '计 1 分' },
+    { key: '2028-2', label: '初三下', sub: '2029 春 · 中考', kind: 'end', note: '不实施过程性考核' }
+  ];
+
+  /* 每次考勤的学生状态：'' = 出勤；gong = 因公（不计应到）；其余三种记入统计 */
+  var STATE_LABEL = { '': '出勤', shi: '事假', bing: '病假', kuang: '旷课', gong: '因公' };
+  var STATE_SHORT = { '': '到', shi: '事', bing: '病', kuang: '旷', gong: '公' };
+  var EXEMPT_LABEL = { injury: '伤病免修（按 60% 记 0.6 分）', disability: '残疾免修（按满分记 1.0 分）' };
+  var RECESS_SLOTS = [{ key: 'am', label: '上午大课间' }, { key: 'pm', label: '下午大课间' }];
+
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function defaultSettings() {
+    return { quotaShi: 3, quotaBing: 3, countRecess: true, periods: [2, 3, 4, 5, 6, 7], lastBackup: null };
+  }
+
+  function normalizeSettings(src) {
+    var s = defaultSettings();
+    if (!src || typeof src !== 'object') return s;
+    if (typeof src.quotaShi === 'number' && isFinite(src.quotaShi)) s.quotaShi = Math.max(0, Math.min(10, Math.floor(src.quotaShi)));
+    if (typeof src.quotaBing === 'number' && isFinite(src.quotaBing)) s.quotaBing = Math.max(0, Math.min(10, Math.floor(src.quotaBing)));
+    if (typeof src.countRecess === 'boolean') s.countRecess = src.countRecess;
+    if (Array.isArray(src.periods)) {
+      var ps = [];
+      src.periods.forEach(function (p) {
+        p = Number(p);
+        if (p >= 1 && p <= 12 && Math.floor(p) === p && ps.indexOf(p) < 0) ps.push(p);
+      });
+      if (ps.length) { ps.sort(function (a, b) { return a - b; }); s.periods = ps; }
+    }
+    if (src.lastBackup) s.lastBackup = String(src.lastBackup);
+    return s;
+  }
+
+  /* "2,3,4,5,6,7" / "第2节 3" → [2,3,4,5,6,7] */
+  function parsePeriods(text) {
+    var ps = [];
+    String(text == null ? '' : text).split(/[^0-9]+/).forEach(function (t) {
+      var n = Number(t);
+      if (t !== '' && n >= 1 && n <= 12 && Math.floor(n) === n && ps.indexOf(n) < 0) ps.push(n);
+    });
+    ps.sort(function (a, b) { return a - b; });
+    return ps;
+  }
+
+  /* ---------- 学期 ---------- */
+  /* 9–12 月与次年 1 月 → 秋季学期（YYYY-1）；2–8 月 → 春季学期（YYYY-2） */
+  function termOfDate(dateStr) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ''));
+    if (!m) return null;
+    var y = +m[1], mo = +m[2];
+    if (mo >= 9) return y + '-1';
+    if (mo === 1) return (y - 1) + '-1';
+    return (y - 1) + '-2';
+  }
+  function termByKey(k) {
+    for (var i = 0; i < TERMS.length; i++) if (TERMS[i].key === k) return TERMS[i];
+    return null;
+  }
+  function termOfDateSafe(dateStr) {
+    var k = termOfDate(dateStr);
+    return termByKey(k) ? k : null;
+  }
+  /* 默认当前学期：落在 6 个学期内取对应学期；早于 2026-1 取 2026-1；晚于 2028-2 取 2028-2 */
+  function currentTerm(now) {
+    var d = now || new Date();
+    var k = termOfDate(d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()));
+    if (termByKey(k)) return k;
+    if (k < TERMS[0].key) return TERMS[0].key;
+    return TERMS[TERMS.length - 1].key;
+  }
+
+  /* ---------- 名单（来自体测成绩 JSON 备份） ---------- */
+  /* 支持体测 v3（students[].records）与 v2 / v1（students[] 平铺）备份；
+   * 只取 id / cls / no / name，其它字段和成绩一律忽略。 */
+  function parseRoster(raw) {
+    var out = { ok: false, error: '', students: [], total: 0, exportedAt: null, app: '', version: null };
+    if (!raw || typeof raw !== 'object') { out.error = '文件内容不是 JSON 对象'; return out; }
+    var arr = Array.isArray(raw.students) ? raw.students : (Array.isArray(raw) ? raw : null);
+    if (!arr) { out.error = '文件里没有 students 名单（需要体测成绩「导出 JSON 备份」的文件）'; return out; }
+    out.total = arr.length;
+    out.exportedAt = raw.exportedAt || null;
+    out.app = raw.app || '';
+    out.version = raw.version == null ? null : raw.version;
+    var seen = {}, list = [];
+    arr.forEach(function (s, i) {
+      if (!s || typeof s !== 'object') return;
+      var name = String(s.name == null ? '' : s.name).trim();
+      var cls = Number(s.cls);
+      if (!name || !isFinite(cls) || cls <= 0) return;
+      cls = Math.floor(cls);
+      var no = s.no == null ? '' : String(s.no).trim();
+      var id = s.id ? String(s.id).trim() : (pad2(cls) + '-' + (no || pad2(i + 1)));
+      if (seen[id]) return;
+      seen[id] = 1;
+      list.push({ id: id, cls: cls, no: no, name: name });
+    });
+    if (!list.length) { out.error = '没找到有效学生（每位学生需要有 cls 班级、name 姓名）'; return out; }
+    list.sort(function (a, b) {
+      return a.cls - b.cls || (Number(a.no) || 0) - (Number(b.no) || 0) || String(a.name).localeCompare(String(b.name), 'zh');
+    });
+    out.ok = true;
+    out.students = list;
+    return out;
+  }
+
+  function normalizeRoster(list) {
+    var res = parseRoster({ students: list || [] });
+    return res.ok ? res.students : [];
+  }
+
+  function classStats(students) {
+    var map = {};
+    (students || []).forEach(function (s) { map[s.cls] = (map[s.cls] || 0) + 1; });
+    return Object.keys(map).map(Number).sort(function (a, b) { return a - b; })
+      .map(function (c) { return { cls: c, count: map[c] }; });
+  }
+
+  /* 合班分组：按班号两两合并（1-2、3-4、5-6…），最后一个班落单时单独成组 */
+  function groups(students) {
+    var cs = classStats(students).map(function (x) { return x.cls; });
+    var gs = [];
+    for (var i = 0; i < cs.length; i += 2) {
+      var a = cs[i], b = cs[i + 1];
+      var classes = b == null ? [a] : [a, b];
+      gs.push({
+        key: classes.join('-'),
+        classes: classes,
+        label: b == null ? (a + '班') : (a + ' / ' + b + '班'),
+        short: b == null ? (a + '班') : (a + '·' + b + '班')
+      });
+    }
+    return gs;
+  }
+  function groupByKey(students, key) {
+    var gs = groups(students);
+    for (var i = 0; i < gs.length; i++) if (gs[i].key === key) return gs[i];
+    return null;
+  }
+  function groupOfClass(students, cls) {
+    var gs = groups(students);
+    for (var i = 0; i < gs.length; i++) if (gs[i].classes.indexOf(Number(cls)) >= 0) return gs[i];
+    return null;
+  }
+
+  /* ---------- 考勤场次 ---------- */
+  function sessionKey(date, type, slot, group) { return date + '|' + type + '|' + slot + '|' + group; }
+  function makeSession(date, type, slot, group) {
+    return { date: date, type: type, slot: String(slot), group: group, at: new Date().toISOString(), marks: {}, notes: {} };
+  }
+  function validState(v) { return v === 'shi' || v === 'bing' || v === 'kuang' || v === 'gong' ? v : ''; }
+  function stateOf(session, sid) {
+    if (!session || !session.marks) return '';
+    return validState(session.marks[sid]);
+  }
+  function noteOf(session, sid) {
+    if (!session || !session.notes) return '';
+    return String(session.notes[sid] || '');
+  }
+  function sessionCovers(session, cls) {
+    if (!session) return false;
+    if (session.group === 'all') return true;
+    var parts = String(session.group).split('-').map(Number);
+    return parts.indexOf(Number(cls)) >= 0;
+  }
+  function sessionTitle(session) {
+    if (!session) return '';
+    if (session.type === 'recess') {
+      var r = session.slot === 'am' ? '上午大课间' : (session.slot === 'pm' ? '下午大课间' : '课间操');
+      return '课间操 · ' + r;
+    }
+    return '体育课 · 第' + session.slot + '节';
+  }
+  function sessionGroupLabel(session, students) {
+    if (!session) return '';
+    if (session.group === 'all') return '全年级';
+    var g = groupByKey(students || [], session.group);
+    return g ? g.short : session.group + '班';
+  }
+  function sessionStats(session, students) {
+    var st = { total: 0, present: 0, shi: 0, bing: 0, kuang: 0, gong: 0, abnormal: 0 };
+    if (!session) return st;
+    (students || []).forEach(function (s) {
+      if (!sessionCovers(session, s.cls)) return;
+      st.total++;
+      var v = stateOf(session, s.id);
+      if (v === '') st.present++;
+      else { st[v]++; st.abnormal++; }
+    });
+    return st;
+  }
+
+  /* ---------- 计分 ---------- */
+  /* 返回单个学生在某学期的出勤统计与折算分（满分 1.0） */
+  function studentTerm(student, termKey, sessions, settings, exemptMap) {
+    var st = normalizeSettings(settings);
+    var ex = (exemptMap && exemptMap[student.id]) || '';
+    if (ex !== 'injury' && ex !== 'disability') ex = '';
+    var rec = {
+      sid: student.id, term: termKey,
+      sessions: 0, present: 0, shi: 0, bing: 0, kuang: 0, gong: 0,
+      owed: 0, absence: 0, shiExcess: 0, bingExcess: 0,
+      rate: null, score: null, display: null, status: 'none',
+      maxD1: 0, maxD05: 0, left1: 0, left05: 0, exempt: ex
+    };
+    var keys = Object.keys(sessions || {});
+    for (var i = 0; i < keys.length; i++) {
+      var s = sessions[keys[i]];
+      if (!s || !s.date) continue;
+      if (termOfDate(s.date) !== termKey) continue;
+      if (s.type === 'recess' && !st.countRecess) continue;
+      if (s.type !== 'recess' && s.type !== 'pe') continue;
+      if (!sessionCovers(s, student.cls)) continue;
+      var v = stateOf(s, student.id);
+      if (v === 'gong') { rec.gong++; continue; } /* 因公不计缺勤，也不进应到 */
+      rec.sessions++;
+      if (v === '') rec.present++;
+      else if (v === 'shi') rec.shi++;
+      else if (v === 'bing') rec.bing++;
+      else if (v === 'kuang') rec.kuang++;
+    }
+    rec.owed = rec.sessions;
+    rec.shiExcess = Math.max(0, rec.shi - st.quotaShi);
+    rec.bingExcess = Math.max(0, rec.bing - st.quotaBing);
+    rec.absence = rec.kuang + rec.shiExcess + rec.bingExcess;
+    if (rec.owed > 0) {
+      var N = rec.owed, D = rec.absence;
+      var present = N - D;
+      rec.rate = present / N;
+      if (10 * present >= 9 * N) rec.score = 1;          /* 出勤率 ≥ 90% */
+      else if (5 * present >= 4 * N) rec.score = 0.5;    /* 80% ≤ 出勤率 < 90% */
+      else rec.score = 0;
+      rec.maxD1 = Math.floor(N / 10);   /* 保住 1 分最多可缺次数：D ≤ 0.1N */
+      rec.maxD05 = Math.floor(N / 5);   /* 保住 0.5 分最多可缺次数：D ≤ 0.2N */
+      rec.left1 = rec.maxD1 - D;
+      rec.left05 = rec.maxD05 - D;
+      rec.status = rec.score === 1 ? 'ok' : (rec.score === 0.5 ? 'mid' : 'zero');
+    }
+    if (ex === 'injury') { rec.display = 0.6; rec.status = 'excused'; }
+    else if (ex === 'disability') { rec.display = 1; rec.status = 'excused'; }
+    else rec.display = rec.score;
+    return rec;
+  }
+
+  /* 某学期全体学生汇总 */
+  function termOverview(students, termKey, sessions, settings, exemptAll) {
+    var counts = { ok: 0, mid: 0, zero: 0, none: 0, excused: 0, absence: 0 };
+    var list = [];
+    var exMap = (exemptAll || {})[termKey] || {};
+    (students || []).forEach(function (s) {
+      var r = studentTerm(s, termKey, sessions, settings, exMap);
+      list.push({ student: s, rec: r });
+      if (r.exempt) counts.excused++;
+      else if (r.owed === 0) counts.none++;
+      else if (r.score === 1) counts.ok++;
+      else if (r.score === 0.5) counts.mid++;
+      else counts.zero++;
+      if (r.absence > 0) counts.absence++;
+    });
+    return { list: list, counts: counts };
+  }
+
+  /* 某学期录了多少场（体育课 / 课间操） */
+  function termSessionCounts(termKey, sessions, settings) {
+    var st = normalizeSettings(settings);
+    var out = { pe: 0, recess: 0, total: 0 };
+    Object.keys(sessions || {}).forEach(function (k) {
+      var s = sessions[k];
+      if (!s || !s.date) return;
+      if (termOfDate(s.date) !== termKey) return;
+      if (s.type === 'recess') { if (st.countRecess) out.recess++; }
+      else if (s.type === 'pe') out.pe++;
+    });
+    out.total = out.pe + out.recess;
+    return out;
+  }
+
+  /* 公示表 / CSV 的得分文字 */
+  function scoreText(rec) {
+    if (!rec) return '—';
+    if (rec.exempt) return rec.exempt === 'injury' ? '0.6（免修）' : '1.0（免修）';
+    if (rec.owed === 0) return '暂无';
+    return rec.score === 1 ? '1.0' : (rec.score === 0.5 ? '0.5' : '0');
+  }
+  function rateText(rec) {
+    if (!rec || rec.rate == null) return '—';
+    return (Math.round(rec.rate * 1000) / 10).toFixed(1) + '%';
+  }
+
+  return {
+    TERMS: TERMS, STATE_LABEL: STATE_LABEL, STATE_SHORT: STATE_SHORT,
+    EXEMPT_LABEL: EXEMPT_LABEL, RECESS_SLOTS: RECESS_SLOTS,
+    pad2: pad2,
+    defaultSettings: defaultSettings, normalizeSettings: normalizeSettings, parsePeriods: parsePeriods,
+    termOfDate: termOfDate, termOfDateSafe: termOfDateSafe, termByKey: termByKey, currentTerm: currentTerm,
+    parseRoster: parseRoster, normalizeRoster: normalizeRoster, classStats: classStats,
+    groups: groups, groupByKey: groupByKey, groupOfClass: groupOfClass,
+    sessionKey: sessionKey, makeSession: makeSession, validState: validState,
+    stateOf: stateOf, noteOf: noteOf, sessionCovers: sessionCovers,
+    sessionTitle: sessionTitle, sessionGroupLabel: sessionGroupLabel, sessionStats: sessionStats,
+    studentTerm: studentTerm, termOverview: termOverview, termSessionCounts: termSessionCounts,
+    scoreText: scoreText, rateText: rateText
+  };
+});
+</script>
+<script>
+(function () {
+  'use strict';
+  var Q = window.QD;
+  var KEY = 'qiandao-v1';
+  var TERMS = Q.TERMS;
+  var TERM_ANCHOR = { '2026-1': '2026-12-23', '2026-2': '2027-04-15', '2027-1': '2027-11-15', '2027-2': '2028-04-15', '2028-1': '2028-11-15', '2028-2': '2029-04-15' };
+
+  var state = {
+    roster: [], rosterMeta: { importedAt: null, exportedAt: null, source: '' },
+    sessions: {}, exempt: {}, settings: Q.defaultSettings(),
+    tab: 'roll', term: Q.currentTerm(),
+    rollDate: todayStr(), rollMode: 'pe', rollPeriod: null,
+    logType: 'all',
+    sumCls: 'all', sumFilter: 'all', sumQ: '', sumSort: 'risk'
+  };
+  var sheetState = { key: null, q: '' };
+
+  /* ---------- 小工具 ---------- */
+  function $(s, root) { return (root || document).querySelector(s); }
+  function $all(s, root) { return Array.prototype.slice.call((root || document).querySelectorAll(s)); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function todayStr() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function parseDate(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(); }
+  function fmtYMD(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function addDays(s, n) { var d = parseDate(s); d.setDate(d.getDate() + n); return fmtYMD(d); }
+  function fmtCN(s) { var d = parseDate(s); return (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
+  function weekdayCN(s) { return ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][parseDate(s).getDay()]; }
+  function fmtDT(iso) {
+    if (!iso) return '';
+    var d = new Date(iso); if (isNaN(d.getTime())) return '';
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function stamp() { var d = new Date(); return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes()); }
+  function toast(msg) {
+    var t = $('#toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('on'); clearTimeout(t._h);
+    t._h = setTimeout(function () { t.classList.remove('on'); }, 1900);
+  }
+  function curTerm() { return Q.termByKey(state.term) || TERMS[0]; }
+  function fmtScore(v) { return v == null ? '—' : Number(v).toFixed(1); }
+  function pillText(r) {
+    if (r.display == null) return '暂无';
+    var s = r.display === 1 ? '1' : (r.display === 0.5 ? '0.5' : (r.display === 0 ? '0' : String(r.display)));
+    return s + ' 分' + (r.exempt ? '*' : '');
+  }
+  function fmtStatsBrief(st) {
+    if (!st) return '';
+    if (st.abnormal === 0) return '全到 ' + st.total + ' 人 ✓';
+    var parts = [];
+    if (st.shi) parts.push('事假 ' + st.shi);
+    if (st.bing) parts.push('病假 ' + st.bing);
+    if (st.kuang) parts.push('旷课 ' + st.kuang);
+    if (st.gong) parts.push('因公 ' + st.gong);
+    return '异常 ' + st.abnormal + '（' + parts.join(' · ') + '）';
+  }
+
+  /* ---------- 存储 ---------- */
+  function load() {
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); } catch (e) { raw = null; }
+    if (!raw) return;
+    try {
+      var d = JSON.parse(raw);
+      if (!d || typeof d !== 'object') return;
+      if (Array.isArray(d.roster)) state.roster = Q.normalizeRoster(d.roster);
+      if (d.rosterMeta && typeof d.rosterMeta === 'object') state.rosterMeta = { importedAt: d.rosterMeta.importedAt || null, exportedAt: d.rosterMeta.exportedAt || null, source: d.rosterMeta.source || '' };
+      if (d.sessions && typeof d.sessions === 'object') state.sessions = d.sessions;
+      if (d.exempt && typeof d.exempt === 'object') state.exempt = d.exempt;
+      state.settings = Q.normalizeSettings(d.settings);
+    } catch (e) { /* 损坏的数据忽略，从空白开始 */ }
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        v: 1, roster: state.roster, rosterMeta: state.rosterMeta,
+        sessions: state.sessions, exempt: state.exempt, settings: state.settings
+      }));
+    } catch (e) { toast('保存失败：存储空间不足'); }
+  }
+
+  /* ---------- 顶栏 ---------- */
+  function updateBrand() {
+    var sub = $('#brandSub'), T = curTerm();
+    if (!state.roster.length) sub.textContent = '还没有导入名单';
+    else sub.textContent = state.roster.length + ' 人 · ' + T.label + ' · ' + T.note;
+  }
+  function simpleChips(items, cur, onpick, cls) {
+    var box = el('div', 'chips');
+    items.forEach(function (x) {
+      var b = el('button', 'chip' + (cls ? ' ' + cls : '') + (cur === x[0] ? ' on' : ''), x[1]);
+      b.dataset.v = x[0];
+      b.onclick = function () { onpick(x[0]); };
+      box.appendChild(b);
+    });
+    return box;
+  }
+  function renderSubBar() {
+    var bar = $('#subBar'); bar.innerHTML = '';
+    if (state.tab === 'data') return;
+    var tc = el('div', 'chips');
+    TERMS.forEach(function (t) {
+      var b = el('button', 'chip' + (state.term === t.key ? ' on' : '') + (t.kind !== 'score' ? ' warn' : ''), t.label + '<small>' + t.sub.replace(' · 中考', '') + '</small>');
+      b.dataset.term = t.key;
+      b.onclick = function () {
+        state.term = t.key;
+        if (state.tab === 'roll' && Q.termOfDate(state.rollDate) !== t.key) state.rollDate = TERM_ANCHOR[t.key] || state.rollDate;
+        state.sumCls = 'all'; state.sumFilter = 'all'; state.sumQ = '';
+        render();
+      };
+      tc.appendChild(b);
+    });
+    bar.appendChild(tc);
+    if (state.tab === 'log') {
+      bar.appendChild(simpleChips([['all', '全部'], ['pe', '体育课'], ['recess', '课间操']], state.logType, function (v) { state.logType = v; render(); }, 'cls'));
+    }
+    if (state.tab === 'sum') {
+      var cs = [['all', '全部班级']].concat(Q.classStats(state.roster).map(function (c) { return [String(c.cls), c.cls + '班']; }));
+      bar.appendChild(simpleChips(cs, state.sumCls, function (v) { state.sumCls = v; render(); }, 'cls'));
+      bar.appendChild(simpleChips([['all', '全部'], ['absent', '有缺勤'], ['drop', '未满 1 分'], ['none', '暂无考勤']], state.sumFilter, function (v) { state.sumFilter = v; render(); }, 'cls'));
+    }
+  }
+
+  function emptyRosterCard() {
+    var c = el('div', 'card');
+    c.innerHTML = '<div class="empty"><b>先导入名单</b>签到名单直接用「体测成绩」的名单：<br>体测成绩 → 数据 → 导出 JSON 备份<br>存到「文件」后回到这里导入。</div>';
+    var b = el('button', 'btn primary', '导入体测 JSON 名单');
+    b.onclick = function () { pickFile(handleRosterFile); };
+    c.appendChild(b);
+    c.appendChild(el('div', 'note', '只读取 JSON 里的姓名、班级、学号，不导入体测成绩；之后在体测里新增或转出学生，重新导入会更新名单，已录考勤按学生编号保留。'));
+    return c;
+  }
+
+  /* ---------- 路由 ---------- */
+  function render() {
+    updateBrand();
+    renderSubBar();
+    $all('#nav button').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === state.tab); });
+    if (state.tab === 'roll') renderRoll();
+    else if (state.tab === 'log') renderLog();
+    else if (state.tab === 'sum') renderSum();
+    else renderData();
+  }
+
+  /* ================= 点名页 ================= */
+  function anyRecorded(date, type, slot) {
+    return Object.keys(state.sessions).some(function (k) {
+      var s = state.sessions[k];
+      return s && s.date === date && s.type === type && String(s.slot) === String(slot);
+    });
+  }
+  function sessionsOn(date) {
+    return Object.keys(state.sessions).map(function (k) { return { key: k, s: state.sessions[k] }; })
+      .filter(function (x) { return x.s && x.s.date === date; })
+      .sort(function (a, b) { return (a.s.type === 'pe' ? 0 : 1) - (b.s.type === 'pe' ? 0 : 1) || (Number(a.s.slot) || 0) - (Number(b.s.slot) || 0) || String(a.s.at || '').localeCompare(String(b.s.at || '')); });
+  }
+
+  function renderRoll() {
+    var view = $('#view'); view.innerHTML = '';
+    if (!state.roster.length) { view.appendChild(emptyRosterCard()); return; }
+    var date = state.rollDate;
+    var tkey = Q.termOfDate(date);
+    var T = Q.termByKey(tkey);
+
+    /* 日期卡 */
+    var dc = el('div', 'card datecard');
+    var row = el('div', 'date-row');
+    var prev = el('button', 'arrow', '‹'); prev.setAttribute('aria-label', '前一天'); prev.onclick = function () { state.rollDate = addDays(date, -1); renderRoll(); };
+    var next = el('button', 'arrow', '›'); next.setAttribute('aria-label', '后一天'); next.onclick = function () { state.rollDate = addDays(date, 1); renderRoll(); };
+    var main = el('label', 'date-main');
+    var inp = el('input'); inp.type = 'date'; inp.value = date; inp.id = 'rollDate';
+    inp.onchange = function () { if (inp.value) { state.rollDate = inp.value; renderRoll(); } };
+    main.appendChild(inp);
+    main.appendChild(el('span', null, fmtCN(date) + ' ' + weekdayCN(date) + ' · ' + (T ? T.label + '（' + T.sub + '）· ' + T.note : '不在学期范围内')));
+    row.appendChild(prev); row.appendChild(main); row.appendChild(next);
+    dc.appendChild(row);
+    var quick = el('div', 'date-quick');
+    [['今天', 0], ['昨天', -1]].forEach(function (x) {
+      var d = x[1] === 0 ? todayStr() : addDays(todayStr(), x[1]);
+      var b = el('button', d === date ? 'on' : '', x[0]);
+      b.onclick = function () { state.rollDate = d; renderRoll(); };
+      quick.appendChild(b);
+    });
+    dc.appendChild(quick);
+    view.appendChild(dc);
+
+    if (!T) view.appendChild(el('div', 'notice', '<b>' + date + ' 不在本届学期范围内</b>（2026 秋 至 2029 春）：可以照常记录，但不计入任何学期统计。'));
+    else if (T.kind === 'idle') view.appendChild(el('div', 'notice', '<b>初一上 · 过渡适应期</b>：河北省方案七年级上学期不计成绩，这里录的只作参考；<b>七下（2027 春）开始每学期 1 分</b>，现在正好把流程练熟。'));
+    else if (T.kind === 'end') view.appendChild(el('div', 'notice', '<b>初三下 · 不实施过程性考核</b>：这个学期不再记录日常参与体育锻炼情况，无需点名。'));
+
+    /* 体育课 / 课间操 */
+    var seg = el('div', 'seg');
+    [['pe', '体育课'], ['recess', '课间操']].forEach(function (x) {
+      var b = el('button', state.rollMode === x[0] ? 'on' : '', x[1]);
+      b.dataset.mode = x[0];
+      b.onclick = function () { state.rollMode = x[0]; renderRoll(); };
+      seg.appendChild(b);
+    });
+    view.appendChild(seg);
+
+    if (state.rollMode === 'pe') {
+      var periods = state.settings.periods;
+      if (periods.indexOf(state.rollPeriod) < 0) state.rollPeriod = periods[0];
+      var pc = el('div', 'chips periods');
+      periods.forEach(function (p) {
+        var b = el('button', 'period-chip' + (state.rollPeriod === p ? ' on' : ''), '第' + p + '节' + (anyRecorded(date, 'pe', p) ? '<em>已记</em>' : ''));
+        b.dataset.period = String(p);
+        b.onclick = function () { state.rollPeriod = p; renderRoll(); };
+        pc.appendChild(b);
+      });
+      view.appendChild(pc);
+      view.appendChild(el('div', 'sec-title', '<b>选合班点名</b><small>默认全到，只点异常</small>'));
+
+      Q.groups(state.roster).forEach(function (g) {
+        var members = state.roster.filter(function (s) { return g.classes.indexOf(s.cls) >= 0; });
+        var sk = Q.sessionKey(date, 'pe', state.rollPeriod, g.key);
+        var sess = state.sessions[sk];
+        var st = sess ? Q.sessionStats(sess, members) : null;
+        var b = el('button', 'gcard' + (sess ? ' rec' : ''));
+        b.dataset.group = g.key;
+        var ic = g.classes.join('/');
+        b.innerHTML = '<span class="g-ic">' + esc(ic) + '</span>' +
+          '<span class="g-main"><b>' + esc(g.label) + '</b><span>' + members.length + ' 人 · 体育课合班 · 第' + state.rollPeriod + '节</span></span>' +
+          '<span class="g-st">' + (sess
+            ? '<span class="st done">✓ 已记录</span><span class="g-sub' + (st.abnormal ? ' warn' : '') + '">' + esc(fmtStatsBrief(st)) + '</span>'
+            : '<span class="st none">未记录</span><span class="g-sub">点开点名 ›</span>') + '</span>';
+        b.onclick = function () { openRollSheet(date, 'pe', state.rollPeriod, g.key); };
+        view.appendChild(b);
+      });
+    } else {
+      if (!state.settings.countRecess) view.appendChild(el('div', 'notice', '「课间操计入出勤率」已关闭（数据 → 计分规则 可打开），现在录的课间操不会进入出勤率。'));
+      view.appendChild(el('div', 'sec-title', '<b>课间操 · 全年级一起</b><small>默认全到，只点异常</small>'));
+      Q.RECESS_SLOTS.forEach(function (rs) {
+        var sk = Q.sessionKey(date, 'recess', rs.key, 'all');
+        var sess = state.sessions[sk];
+        var st = sess ? Q.sessionStats(sess, state.roster) : null;
+        var b = el('button', 'gcard' + (sess ? ' rec' : ''));
+        b.dataset.slot = rs.key;
+        b.innerHTML = '<span class="g-ic">操</span>' +
+          '<span class="g-main"><b>' + esc(rs.label) + '</b><span>全年级 ' + state.roster.length + ' 人 · 课间操</span></span>' +
+          '<span class="g-st">' + (sess
+            ? '<span class="st done">✓ 已记录</span><span class="g-sub' + (st.abnormal ? ' warn' : '') + '">' + esc(fmtStatsBrief(st)) + '</span>'
+            : '<span class="st none">未记录</span><span class="g-sub">点开点名 ›</span>') + '</span>';
+        b.onclick = function () { openRollSheet(date, 'recess', rs.key, 'all'); };
+        view.appendChild(b);
+      });
+    }
+
+    /* 当天已记录 */
+    var todays = sessionsOn(date);
+    if (todays.length) {
+      var tc = el('div', 'card today-card');
+      tc.appendChild(el('h3', null, '当天已记录 <small>共 ' + todays.length + ' 场 · 点一行可修改</small>'));
+      todays.forEach(function (x) {
+        var s = x.s, st = Q.sessionStats(s, state.roster);
+        var r = el('button', 'trow');
+        r.dataset.key = x.key;
+        r.innerHTML = '<b>' + esc(Q.sessionTitle(s).replace('体育课 · ', '').replace('课间操 · ', '')) + '</b><span class="tt">' + esc(Q.sessionGroupLabel(s, state.roster)) + ' · 出勤 ' + st.present + ' / ' + (st.total - st.gong) + '</span><span class="ta' + (st.abnormal ? ' warn' : '') + '">' + (st.abnormal ? '异常 ' + st.abnormal : '全到') + ' ›</span>';
+        r.onclick = function () { sheetState.key = x.key; sheetState.q = ''; renderRollSheet(); };
+        tc.appendChild(r);
+      });
+      view.appendChild(tc);
+    }
+  }
+
+  /* ---------- 点名全屏弹层 ---------- */
+  function sheetStudents(s) {
+    if (s.group === 'all') return state.roster.slice();
+    var cls = String(s.group).split('-').map(Number);
+    return state.roster.filter(function (st) { return cls.indexOf(st.cls) >= 0; });
+  }
+  function openRollSheet(date, type, slot, group) {
+    var key = Q.sessionKey(date, type, slot, group);
+    if (!state.sessions[key]) {
+      state.sessions[key] = Q.makeSession(date, type, slot, group);
+      save();
+      toast('已记为全部出勤，点姓名标异常');
+    }
+    sheetState.key = key; sheetState.q = '';
+    renderRollSheet();
+  }
+  function closeSheet() { var l = $('#layer'); if (l) l.innerHTML = ''; }
+  function closeMarkModal() {
+    var m = $('#layer .mmask'); if (m && m.parentNode) m.parentNode.removeChild(m);
+  }
+  function refreshSheet() { fillSheetCounts(); fillSheetBody(); }
+
+  function renderRollSheet() {
+    var key = sheetState.key;
+    var s = state.sessions[key];
+    if (!s) { closeSheet(); return; }
+    var layer = $('#layer'); layer.innerHTML = '';
+    var root = el('div', 'sheet'); root.id = 'rollSheet';
+
+    var hd = el('div', 'hd');
+    var back = el('button', 'back hd-l', '‹ 返回'); back.id = 'sheetBack'; back.onclick = function () { closeSheet(); render(); };
+    var ttl = el('div', 'ttl', esc(Q.sessionTitle(s) + ' · ' + Q.sessionGroupLabel(s, state.roster) + ' · ' + fmtCN(s.date) + ' ' + weekdayCN(s.date)));
+    var allBtn = el('button', 'hd-r', '全到'); allBtn.id = 'sheetAll';
+    allBtn.onclick = function () {
+      if (!s.marks || !Object.keys(s.marks).length) { toast('本来就是全到'); return; }
+      if (!confirm('把本次所有异常恢复为出勤？')) return;
+      s.marks = {}; s.notes = {}; save(); refreshSheet(); toast('已恢复全到');
+    };
+    hd.appendChild(back); hd.appendChild(ttl); hd.appendChild(allBtn);
+    root.appendChild(hd);
+
+    var counts = el('div', 'counts'); counts.id = 'sheetCounts'; root.appendChild(counts);
+
+    var sr = el('div', 'sheet-search');
+    var si = el('input'); si.type = 'search'; si.id = 'sheetQ'; si.placeholder = '搜姓名 / 学号（点姓名改状态）'; si.value = sheetState.q;
+    si.oninput = function () { sheetState.q = si.value; fillSheetBody(); };
+    sr.appendChild(si); root.appendChild(sr);
+
+    var bd = el('div', 'bd'); bd.id = 'sheetBody'; root.appendChild(bd);
+
+    var foot = el('div', 'sheet-foot');
+    var del = el('button', 'danger', '删除本次'); del.id = 'sheetDel';
+    del.onclick = function () {
+      if (!confirm('删除本次考勤记录（' + Q.sessionTitle(s) + ' · ' + Q.sessionGroupLabel(s, state.roster) + ' · ' + fmtCN(s.date) + '）？')) return;
+      delete state.sessions[key]; save(); closeSheet(); render(); toast('已删除本次记录');
+    };
+    var done = el('button', 'primary', '完成'); done.id = 'sheetDone';
+    done.onclick = function () { closeSheet(); render(); };
+    foot.appendChild(del); foot.appendChild(done); root.appendChild(foot);
+
+    layer.appendChild(root);
+    refreshSheet();
+  }
+
+  function fillSheetCounts() {
+    var s = state.sessions[sheetState.key]; if (!s) return;
+    var box = $('#sheetCounts'); if (!box) return; box.innerHTML = '';
+    var st = Q.sessionStats(s, sheetStudents(s));
+    box.appendChild(el('span', 'c', '应到 <b>' + (st.total - st.gong) + '</b>'));
+    box.appendChild(el('span', 'c', '出勤 <b>' + st.present + '</b>'));
+    box.appendChild(el('span', 'c shi', '事假 <b>' + st.shi + '</b>'));
+    box.appendChild(el('span', 'c bing', '病假 <b>' + st.bing + '</b>'));
+    box.appendChild(el('span', 'c kuang', '旷课 <b>' + st.kuang + '</b>'));
+    box.appendChild(el('span', 'c gong', '因公 <b>' + st.gong + '</b>'));
+  }
+
+  function fillSheetBody() {
+    var s = state.sessions[sheetState.key]; if (!s) return;
+    var bd = $('#sheetBody'); if (!bd) return; bd.innerHTML = '';
+    var q = String(sheetState.q || '').trim();
+    var students = sheetStudents(s).filter(function (st) { return !q || st.name.indexOf(q) >= 0 || String(st.no).indexOf(q) >= 0; });
+    if (!students.length) { bd.appendChild(el('div', 'empty', '没有匹配的学生')); return; }
+    var byCls = {};
+    students.forEach(function (st) { (byCls[st.cls] = byCls[st.cls] || []).push(st); });
+    Object.keys(byCls).map(Number).sort(function (a, b) { return a - b; }).forEach(function (cls) {
+      var list = byCls[cls];
+      var sec = el('div', 'csec'); sec.dataset.cls = cls;
+      var ab = list.filter(function (st) { return Q.stateOf(s, st.id) !== ''; }).length;
+      var h = el('div', 'csec-h');
+      h.innerHTML = '<b>' + cls + '班</b><span>' + list.length + ' 人</span>' + (ab ? '<span class="badge">异常 ' + ab + ' 处</span>' : '<span class="badge" style="color:var(--green);background:var(--green-soft)">全到</span>');
+      sec.appendChild(h);
+      var tiles = el('div', 'tiles');
+      list.forEach(function (st) {
+        var v = Q.stateOf(s, st.id);
+        var note = Q.noteOf(s, st.id);
+        var t = el('button', 'tile s-' + v);
+        t.dataset.sid = st.id;
+        t.innerHTML = '<span class="tflag">' + (v ? Q.STATE_SHORT[v] : '') + '</span><b>' + esc(st.name) + '</b><i>' + (v ? esc(Q.STATE_LABEL[v]) + (note ? ' · ' + esc(note) : '') : esc(st.no || '')) + '</i>';
+        t.onclick = function () { openMarkModal(st.id); };
+        tiles.appendChild(t);
+      });
+      sec.appendChild(tiles);
+      bd.appendChild(sec);
+    });
+  }
+
+  function openMarkModal(sid) {
+    var s = state.sessions[sheetState.key]; if (!s) return;
+    var stu = null;
+    for (var i = 0; i < state.roster.length; i++) if (state.roster[i].id === sid) { stu = state.roster[i]; break; }
+    if (!stu) return;
+    closeMarkModal();
+    var cur = Q.stateOf(s, sid);
+    var wrap = el('div', 'mmask');
+    var card = el('div', 'mcard');
+    card.innerHTML = '<div class="mh"><b>' + esc(stu.name) + '</b><span>' + stu.cls + '班' + (stu.no ? ' · 学号 ' + esc(stu.no) : '') + ' · 当前：' + Q.STATE_LABEL[cur] + '</span></div>';
+    var opts = el('div', 'mopts');
+    [['', '出勤'], ['shi', '事假'], ['bing', '病假'], ['kuang', '旷课'], ['gong', '因公']].forEach(function (o) {
+      var b = el('button', cur === o[0] ? 'on' : '', o[1]);
+      b.dataset.v = o[0];
+      b.onclick = function () {
+        if (o[0] === '') delete s.marks[sid]; else s.marks[sid] = o[0];
+        save(); closeMarkModal(); refreshSheet();
+        toast(stu.name + '：' + o[1]);
+      };
+      opts.appendChild(b);
+    });
+    card.appendChild(opts);
+    var nr = el('div', 'mnote');
+    var ni = el('input'); ni.type = 'text'; ni.id = 'markNote'; ni.placeholder = '备注（选填，如：感冒、校队训练）'; ni.value = Q.noteOf(s, sid);
+    var nb = el('button', null, '保存备注'); nb.id = 'markNoteSave';
+    nb.onclick = function () {
+      var v = ni.value.trim();
+      if (v) s.notes[sid] = v; else delete s.notes[sid];
+      save(); closeMarkModal(); refreshSheet(); toast('备注已保存');
+    };
+    nr.appendChild(ni); nr.appendChild(nb); card.appendChild(nr);
+    var cl = el('button', 'mclose', '关闭'); cl.onclick = closeMarkModal; card.appendChild(cl);
+    wrap.appendChild(card);
+    wrap.onclick = function (e) { if (e.target === wrap) closeMarkModal(); };
+    $('#layer').appendChild(wrap);
+  }
+
+  /* ================= 记录页 ================= */
+  function renderLog() {
+    var view = $('#view'); view.innerHTML = '';
+    if (!state.roster.length) { view.appendChild(emptyRosterCard()); return; }
+    var keys = Object.keys(state.sessions).filter(function (k) {
+      var s = state.sessions[k];
+      if (!s || !s.date) return false;
+      if (Q.termOfDate(s.date) !== state.term) return false;
+      if (state.logType !== 'all' && s.type !== state.logType) return false;
+      return true;
+    }).sort(function (a, b) {
+      var A = state.sessions[a], B = state.sessions[b];
+      return String(B.date).localeCompare(String(A.date)) || (A.type === 'pe' ? 0 : 1) - (B.type === 'pe' ? 0 : 1) || (Number(A.slot) || 0) - (Number(B.slot) || 0) || String(A.at || '').localeCompare(String(B.at || ''));
+    });
+    if (!keys.length) { view.appendChild(el('div', 'empty', '<b>这个学期还没有考勤记录</b>到「点名」页选日期和节次，点合班就会记一场。')); return; }
+    var byDate = {};
+    keys.forEach(function (k) { var s = state.sessions[k]; (byDate[s.date] = byDate[s.date] || []).push(k); });
+    Object.keys(byDate).sort(function (a, b) { return b.localeCompare(a); }).forEach(function (date) {
+      var block = el('div', 'dayblock');
+      block.appendChild(el('div', 'dayh', '<b>' + fmtCN(date) + ' ' + weekdayCN(date) + '</b><span>' + byDate[date].length + ' 场</span>'));
+      byDate[date].forEach(function (k) {
+        var s = state.sessions[k];
+        var st = Q.sessionStats(s, state.roster);
+        var row = el('button', 'lrow' + (s.type === 'recess' ? ' recess' : ''));
+        row.dataset.key = k;
+        row.innerHTML = '<span class="lic">' + (s.type === 'recess' ? '操' : '课') + '</span>' +
+          '<span class="lmain"><b>' + esc(Q.sessionTitle(s) + ' · ' + Q.sessionGroupLabel(s, state.roster)) + '</b>' +
+          '<span>出勤 ' + st.present + ' / ' + (st.total - st.gong) + ' · 事假 ' + st.shi + ' · 病假 ' + st.bing + ' · 旷课 ' + st.kuang + (st.gong ? ' · 因公 ' + st.gong : '') + (st.abnormal ? ' <em>异常 ' + st.abnormal + '</em>' : '') + '</span></span>' +
+          '<span class="larrow">›</span>';
+        row.onclick = function () { sheetState.key = k; sheetState.q = ''; renderRollSheet(); };
+        block.appendChild(row);
+      });
+      view.appendChild(block);
+    });
+  }
+
+  /* ================= 汇总页 ================= */
+  function sumList(ov) {
+    var q = String(state.sumQ || '').trim();
+    var list = ov.list.filter(function (x) {
+      var s = x.student, r = x.rec;
+      if (state.sumCls !== 'all' && String(s.cls) !== state.sumCls) return false;
+      if (state.sumFilter === 'absent' && !(r.absence > 0)) return false;
+      if (state.sumFilter === 'drop' && !(r.display != null && r.display < 1)) return false;
+      if (state.sumFilter === 'none' && !(r.owed === 0 && !r.exempt)) return false;
+      if (q && s.name.indexOf(q) < 0 && String(s.no).indexOf(q) < 0) return false;
+      return true;
+    });
+    list.sort(function (a, b) {
+      if (state.sumSort === 'risk') {
+        var ra = a.rec.rate == null ? (a.rec.exempt ? -1 : 2) : a.rec.rate;
+        var rb = b.rec.rate == null ? (b.rec.exempt ? -1 : 2) : b.rec.rate;
+        if (ra !== rb) return ra - rb;
+      }
+      return a.student.cls - b.student.cls || (Number(a.student.no) || 0) - (Number(b.student.no) || 0) || String(a.student.name).localeCompare(String(b.student.name), 'zh');
+    });
+    return list;
+  }
+
+  function renderSum() {
+    var view = $('#view'); view.innerHTML = '';
+    if (!state.roster.length) { view.appendChild(emptyRosterCard()); return; }
+    var tk = state.term, T = curTerm();
+    var ov = Q.termOverview(state.roster, tk, state.sessions, state.settings, state.exempt);
+    var sc = Q.termSessionCounts(tk, state.sessions, state.settings);
+
+    var hero = el('div', 'hero' + (T.kind === 'idle' ? ' idle' : (T.kind === 'end' ? ' end' : '')));
+    hero.innerHTML = '<div class="h-top"><span>' + T.label + ' · ' + T.sub + '</span><span class="tag">' + T.note + '</span></div>' +
+      '<div class="h-main"><div class="big">' + sc.total + '<small>场已录</small></div><div class="h-sub">体育课 ' + sc.pe + ' 场 · 课间操 ' + sc.recess + ' 场<br>' +
+      (T.kind === 'score' ? '每学期满分 1.0 分（过程性 4 分之一）' : (T.kind === 'idle' ? '过渡期不计分，下面是模拟统计' : '该学期不实施过程性考核')) + '</div></div>' +
+      '<div class="h-dist">' +
+      '<div class="d"><b>' + ov.counts.ok + '</b><span>出勤率≥90% · 1 分</span></div>' +
+      '<div class="d"><b>' + ov.counts.mid + '</b><span>80%～90% · 0.5 分</span></div>' +
+      '<div class="d"><b>' + ov.counts.zero + '</b><span>＜80% · 0 分</span></div>' +
+      '</div>' +
+      '<div class="h-note">有缺勤 ' + ov.counts.absence + ' 人 · 暂无考勤 ' + ov.counts.none + ' 人 · 免修 ' + ov.counts.excused + ' 人</div>';
+    view.appendChild(hero);
+
+    var tools = el('div', 'sum-tools');
+    var swrap = el('div', 'search');
+    var si = el('input'); si.type = 'search'; si.id = 'sumQ'; si.placeholder = '搜姓名 / 学号'; si.value = state.sumQ;
+    si.oninput = function () { state.sumQ = si.value; renderSumList(); };
+    swrap.appendChild(si);
+    var sb = el('button', 'sortbtn', state.sumSort === 'risk' ? '按风险排序' : '按班级排序'); sb.id = 'sumSort';
+    sb.onclick = function () { state.sumSort = state.sumSort === 'risk' ? 'cls' : 'risk'; renderSum(); };
+    tools.appendChild(swrap); tools.appendChild(sb);
+    view.appendChild(tools);
+
+    var exp = el('div', 'export-row');
+    var bImg = el('button', null, '公示表图片 · ' + (state.sumCls === 'all' ? '先选班级' : state.sumCls + '班')); bImg.id = 'expImg';
+    bImg.onclick = exportNoticeImage;
+    var bCsv = el('button', null, '公示表 CSV'); bCsv.id = 'expCsv';
+    bCsv.onclick = exportNoticeCSV;
+    exp.appendChild(bImg); exp.appendChild(bCsv);
+    view.appendChild(exp);
+
+    var listBox = el('div'); listBox.id = 'sumList';
+    view.appendChild(listBox);
+    view.appendChild(el('div', 'footnote', '出勤率 =（应到 − 缺勤）÷ 应到；缺勤 = 旷课 + 事假超出 ' + state.settings.quotaShi + ' 课时部分 + 病假超出 ' + state.settings.quotaBing + ' 课时部分。因公不计缺勤、也不进应到。' + (T.kind === 'idle' ? '初一上为过渡期，得分不计入中考。' : '')));
+
+    state._ov = ov;
+    renderSumList();
+  }
+
+  function renderSumList() {
+    var box = $('#sumList'); if (!box) return;
+    box.innerHTML = '';
+    var list = sumList(state._ov || { list: [] });
+    if (!list.length) { box.appendChild(el('div', 'empty', '没有符合条件的学生')); return; }
+    list.forEach(function (x) {
+      var s = x.student, r = x.rec;
+      var row = el('button', 'srow'); row.dataset.sid = s.id;
+      var rateTxt = Q.rateText(r);
+      var rateCls = r.rate == null ? '' : (r.score === 1 ? '' : (r.score === 0.5 ? 'mid' : 'low'));
+      var sub, subCls = '';
+      if (r.exempt) {
+        sub = Q.EXEMPT_LABEL[r.exempt] + (r.owed ? ' · 应到 ' + r.owed + ' · 缺勤 ' + r.absence : '');
+        subCls = ' warn';
+      } else if (r.owed === 0) {
+        sub = '暂无考勤记录';
+      } else {
+        sub = '应到 ' + r.owed + ' · 缺勤 ' + r.absence + '（事' + r.shi + ' 病' + r.bing + ' 旷' + r.kuang + (r.gong ? ' 公' + r.gong : '') + '）';
+        if (r.left1 > 0) sub += ' · 还能缺 ' + r.left1 + ' 次保住 1 分';
+        else if (r.score !== 1) { sub += ' · 已无余量'; subCls = ' warn'; }
+        else { sub += ' · 余量已用完'; subCls = ' warn'; }
+      }
+      row.innerHTML = '<span class="who"><b>' + esc(s.name) + '<em>' + s.cls + '班 · ' + esc(s.no || '—') + '</em></b><span class="' + subCls + '">' + esc(sub) + '</span></span>' +
+        '<span class="sc"><b class="' + rateCls + '">' + rateTxt + '</b><span class="spill ' + r.status + '">' + esc(pillText(r)) + '</span></span>';
+      row.onclick = function () { openStudent(s.id); };
+      box.appendChild(row);
+    });
+  }
+
+  /* ---------- 学生详情 ---------- */
+  function openStudent(sid) {
+    var stu = null;
+    for (var i = 0; i < state.roster.length; i++) if (state.roster[i].id === sid) { stu = state.roster[i]; break; }
+    if (!stu) return;
+    var tk = state.term, T = curTerm();
+    var exMap = state.exempt[tk] || {};
+    var r = Q.studentTerm(stu, tk, state.sessions, state.settings, exMap);
+
+    var layer = $('#layer'); layer.innerHTML = '';
+    var root = el('div', 'sheet'); root.id = 'detailSheet';
+    var hd = el('div', 'hd');
+    var back = el('button', 'back hd-l', '‹ 返回'); back.id = 'detailBack'; back.onclick = function () { closeSheet(); render(); };
+    var ttl = el('div', 'ttl', esc(stu.name + ' · ' + T.label));
+    var sp = el('span', 'hd-r', '');
+    hd.appendChild(back); hd.appendChild(ttl); hd.appendChild(sp); root.appendChild(hd);
+
+    var bd = el('div', 'bd');
+    var lvl = r.exempt ? Q.EXEMPT_LABEL[r.exempt] : (r.owed === 0 ? '本学期暂无考勤' : (r.score === 1 ? '预计 1.0 分' : (r.score === 0.5 ? '预计 0.5 分' : '预计 0 分')));
+    var dcls = r.status === 'mid' ? ' mid' : (r.status === 'zero' ? ' zero' : '');
+    var dh = el('div', 'detail-hero');
+    dh.innerHTML = '<div class="dn">' + esc(stu.name) + '</div>' +
+      '<div class="ds">' + stu.cls + '班' + (stu.no ? ' · 学号 ' + esc(stu.no) : '') + ' · ' + T.label + '（' + T.sub + '）</div>' +
+      '<div class="dbig' + dcls + '">' + fmtScore(r.display) + '<small>' + (r.exempt ? '免修得分' : '出勤折算分') + ' / 满分 1.0</small></div>' +
+      '<div class="dlv ' + r.status + '">' + esc(lvl) + (T.kind === 'idle' ? ' · 过渡期不计分' : '') + '</div>';
+    bd.appendChild(dh);
+
+    var kg = el('div', 'kgrid');
+    [['应到', r.owed, ''], ['出勤', r.present, ''], ['缺勤', r.absence, r.absence > 0 ? 'warn' : ''], ['出勤率', Q.rateText(r), ''],
+     ['事假', r.shi, ''], ['病假', r.bing, ''], ['旷课', r.kuang, r.kuang > 0 ? 'bad' : ''], ['因公', r.gong, '']].forEach(function (k) {
+      kg.appendChild(el('div', 'k ' + k[2], '<b>' + k[1] + '</b><span>' + k[0] + '</span>'));
+    });
+    bd.appendChild(kg);
+
+    var mn;
+    if (r.exempt) {
+      mn = el('div', 'margin-note', '已标记 <b>' + esc(Q.EXEMPT_LABEL[r.exempt]) + '</b>。按河北省方案：因伤、病不能参加过程性考核的，能参加的内容按实际得分，不能参加的按该项满分 60% 记入；残疾学生从提供残疾证学期起按满分记入。');
+    } else if (r.owed === 0) {
+      var g = Q.groupOfClass(state.roster, stu.cls);
+      mn = el('div', 'margin-note warn', '本学期还没有覆盖该生的考勤记录。在「点名」里录一场' + (g ? '「' + g.label + '」的体育课' : '体育课') + '或全年级课间操后，这里会自动算出出勤率。');
+    } else {
+      var cls = r.score === 1 ? '' : (r.score === 0.5 ? 'warn' : 'bad');
+      var html = '按已录的 ' + r.owed + ' 场算，出勤率 <b>' + Q.rateText(r) + '</b> → <b>' + (r.score === 1 ? '1.0 分' : (r.score === 0.5 ? '0.5 分' : '0 分')) + '</b>。';
+      if (r.score === 1) {
+        html += r.left1 > 0
+          ? '还能再缺 <b>' + r.left1 + '</b> 次仍保住 1 分（应到 ' + r.owed + ' 场，最多可缺 ' + r.maxD1 + ' 次）；缺超过 ' + r.maxD05 + ' 次才会掉到 0 分。'
+          : '已用完 1 分的缺勤余量（最多可缺 ' + r.maxD1 + ' 次），再缺 1 次就会掉到 0.5 分。';
+      } else if (r.score === 0.5) {
+        html += r.left05 > 0
+          ? '还能再缺 <b>' + r.left05 + '</b> 次仍保住 0.5 分（最多可缺 ' + r.maxD05 + ' 次）；<b>已经无法回到 1 分</b>。'
+          : '已用完 0.5 分的缺勤余量（最多可缺 ' + r.maxD05 + ' 次），再缺 1 次就是 0 分。';
+      } else {
+        html += '缺勤已超过应到的 20%（最多可缺 ' + r.maxD05 + ' 次），本学期为 0 分。';
+      }
+      html += '<br>事假 ' + r.shi + ' / ' + state.settings.quotaShi + ' 课时' + (r.shiExcess ? '（超出 ' + r.shiExcess + ' 课时计缺勤）' : '') +
+        '；病假 ' + r.bing + ' / ' + state.settings.quotaBing + ' 课时' + (r.bingExcess ? '（超出 ' + r.bingExcess + ' 课时计缺勤）' : '') +
+        '；旷课 ' + r.kuang + ' 课时（直接计缺勤）。';
+      mn = el('div', 'margin-note ' + cls, html);
+    }
+    bd.appendChild(mn);
+
+    var er = el('div', 'exempt-row');
+    [['', '正常'], ['injury', '伤病免修 0.6'], ['disability', '残疾免修 1.0']].forEach(function (x) {
+      var b = el('button', r.exempt === x[0] ? 'on' : '', x[1]);
+      b.dataset.ex = x[0];
+      b.onclick = function () {
+        if (x[0] && !confirm('把 ' + stu.name + ' 的「' + T.label + '」标记为' + x[1] + '？\n（按河北省方案，该项直接按此分数记入，不再按出勤率算）')) return;
+        if (x[0]) { state.exempt[tk] = state.exempt[tk] || {}; state.exempt[tk][stu.id] = x[0]; }
+        else if (state.exempt[tk]) { delete state.exempt[tk][stu.id]; if (!Object.keys(state.exempt[tk]).length) delete state.exempt[tk]; }
+        save(); openStudent(sid); renderSum();
+        toast(x[0] ? '已标记：' + x[1] : '已恢复按出勤率计分');
+      };
+      er.appendChild(b);
+    });
+    bd.appendChild(er);
+
+    var sess = Object.keys(state.sessions).map(function (k) { return state.sessions[k]; })
+      .filter(function (s) { return s && s.date && Q.termOfDate(s.date) === tk && Q.sessionCovers(s, stu.cls) && (s.type !== 'recess' || state.settings.countRecess) && (s.type === 'pe' || s.type === 'recess'); })
+      .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)) || (a.type === 'pe' ? 0 : 1) - (b.type === 'pe' ? 0 : 1) || (Number(a.slot) || 0) - (Number(b.slot) || 0); });
+    bd.appendChild(el('div', 'sec-title', '<b>本学期明细</b><small>共 ' + sess.length + ' 场</small>'));
+    if (!sess.length) bd.appendChild(el('div', 'empty', '还没有覆盖该生的考勤记录'));
+    else {
+      var list = el('div', 'rlist');
+      sess.forEach(function (s) {
+        var v = Q.stateOf(s, stu.id), note = Q.noteOf(s, stu.id);
+        var row = el('div', 'rrow');
+        row.innerHTML = '<span class="rd">' + String(s.date).slice(5) + ' ' + weekdayCN(s.date) + '</span>' +
+          '<span class="rt">' + esc(Q.sessionTitle(s)) + (note ? '<em>备注：' + esc(note) + '</em>' : '') + '</span>' +
+          '<span class="rs ' + v + '">' + esc(Q.STATE_LABEL[v]) + '</span>';
+        list.appendChild(row);
+      });
+      bd.appendChild(list);
+    }
+    bd.appendChild(el('div', 'footnote', '因公：不计缺勤（也不计入应到）；出勤率 =（应到 − 缺勤）÷ 应到；缺勤 = 旷课 + 事假超出 ' + state.settings.quotaShi + ' 课时部分 + 病假超出 ' + state.settings.quotaBing + ' 课时部分。' + (T.kind === 'idle' ? '初一上为过渡期，上面的得分不计入中考。' : '')));
+    root.appendChild(bd);
+    layer.appendChild(root);
+  }
+
+  /* ---------- 导出：公示表 CSV ---------- */
+  function download(name, text, type) {
+    var blob = new Blob([text], { type: type || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 2000);
+  }
+  function csvCell(v) {
+    v = v == null ? '' : String(v);
+    return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }
+  function exportNoticeCSV() {
+    if (!state._ov) return;
+    var T = curTerm();
+    var list = sumList(state._ov);
+    var head = ['学期', '班级', '学号', '姓名', '应到', '出勤', '事假', '事假超额', '病假', '病假超额', '旷课', '因公', '缺勤合计', '出勤率', '得分', '备注'];
+    var lines = [head.join(',')];
+    list.forEach(function (x) {
+      var s = x.student, r = x.rec;
+      var note = [];
+      if (r.exempt === 'injury') note.push('伤病免修·按满分60%记0.6分');
+      if (r.exempt === 'disability') note.push('残疾免修·按满分记1.0分');
+      if (T.kind === 'idle') note.push('初一上过渡期·不计分');
+      if (T.kind === 'end') note.push('初三下不实施过程性考核');
+      lines.push([T.label, s.cls + '班', s.no, s.name, r.owed, r.present, r.shi, r.shiExcess, r.bing, r.bingExcess, r.kuang, r.gong, r.absence, Q.rateText(r), Q.scoreText(r), note.join('；')].map(csvCell).join(','));
+    });
+    download('日常参与体育锻炼公示表_' + T.label + '_' + stamp() + '.csv', '\ufeff' + lines.join('\r\n'), 'text/csv;charset=utf-8');
+    toast('已导出公示表 CSV（' + list.length + ' 人）');
+  }
+
+  /* ---------- 导出：公示表图片 ---------- */
+  function canvasShare(canvas, filename) {
+    return new Promise(function (resolve) {
+      canvas.toBlob(function (blob) {
+        if (!blob) { toast('生成失败'); resolve(); return; }
+        var file = (typeof File !== 'undefined') ? new File([blob], filename, { type: 'image/png' }) : null;
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: '出勤公示表' }).then(resolve).catch(function () { fallbackSave(blob, filename).then(resolve); });
+        } else {
+          fallbackSave(blob, filename).then(resolve);
+        }
+      }, 'image/png');
+    });
+  }
+  function fallbackSave(blob, filename) {
+    return new Promise(function (resolve) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a'); a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); resolve(); }, 1500);
+    });
+  }
+  function setFont(ctx, size, weight) { ctx.font = (weight || '400') + ' ' + size + 'px -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif'; }
+
+  function noticeCanvas(tk, cls) {
+    var T = Q.termByKey(tk);
+    var stus = state.roster.filter(function (s) { return s.cls === Number(cls); }).sort(function (a, b) { return (Number(a.no) || 0) - (Number(b.no) || 0) || String(a.name).localeCompare(String(b.name), 'zh'); });
+    var ov = Q.termOverview(stus, tk, state.sessions, state.settings, state.exempt);
+    var rows = ov.list;
+    var anyExempt = rows.some(function (x) { return !!x.rec.exempt; });
+    var w = 1080, headH = 196, thH = 62, rowH = 52;
+    var footLines = [
+      '评定依据：体育课、课间操出勤率（河北省初中学业水平体育与健康科目考试方案 2024 年修订）。',
+      '出勤率≥90% 记 1.0 分；80%≤出勤率＜90% 记 0.5 分；出勤率＜80% 记 0 分。',
+      '事假、病假须履行请假手续，同一学期内分别累计，超过 3 课时部分按缺勤记录；因公活动不计缺勤。'
+    ];
+    if (anyExempt) footLines.push('* 免修：因伤、病按满分 60% 记 0.6 分；残疾学生从提供残疾证学期起按满分记 1.0 分。');
+    footLines.push('公示时间：______年____月____日起，不少于 5 个工作日              制表：' + todayStr() + ' · 体育组');
+    var footH = 70 + footLines.length * 42 + 30;
+    var h = headH + thH + rows.length * rowH + footH;
+    var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = '#fffdf8'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#17513b'; ctx.fillRect(0, 0, w, headH);
+    setFont(ctx, 50, '700'); ctx.fillStyle = '#fff';
+    ctx.fillText('日常参与体育锻炼情况公示表', 56, 88);
+    setFont(ctx, 27, '400'); ctx.fillStyle = 'rgba(255,255,255,.86)';
+    ctx.fillText(T.label + '（' + T.sub + '）· 初一' + cls + '班 · 共 ' + rows.length + ' 人 · ' + T.note, 56, 146);
+
+    var cols = [['序号', 56, 'l'], ['姓名', 122, 'l'], ['应到', 266, 'c'], ['事假', 350, 'c'], ['病假', 440, 'c'], ['旷课', 530, 'c'], ['因公', 620, 'c'], ['缺勤', 710, 'c'], ['出勤率', 800, 'c'], ['得分', 942, 'c']];
+    var y = headH;
+    ctx.fillStyle = '#f0ece1'; ctx.fillRect(0, y, w, thH);
+    setFont(ctx, 26, '600'); ctx.fillStyle = '#5d6a62';
+    cols.forEach(function (c) {
+      if (c[2] === 'l') { ctx.textAlign = 'left'; ctx.fillText(c[0], c[1], y + 41); }
+      else { ctx.textAlign = 'center'; ctx.fillText(c[0], c[1] + 42, y + 41); }
+    });
+    ctx.textAlign = 'left';
+    y += thH;
+    rows.forEach(function (x, i) {
+      var r = x.rec;
+      if (i % 2 === 1) { ctx.fillStyle = '#faf7ef'; ctx.fillRect(0, y, w, rowH); }
+      var ty = y + 35;
+      setFont(ctx, 27, '400'); ctx.fillStyle = '#1b2a24';
+      ctx.textAlign = 'left'; ctx.fillText(String(i + 1), 56, ty);
+      setFont(ctx, 27, '600'); ctx.fillText(String(x.student.name), 122, ty);
+      setFont(ctx, 27, '400'); ctx.fillStyle = '#33443c';
+      var vals = [r.owed, r.shi, r.bing, r.kuang, r.gong, r.absence];
+      for (var k = 0; k < 6; k++) { ctx.textAlign = 'center'; ctx.fillText(String(vals[k]), cols[k + 2][1] + 42, ty); }
+      ctx.fillText(Q.rateText(r), cols[8][1] + 42, ty);
+      var scTxt = r.exempt ? (r.exempt === 'injury' ? '0.6*' : '1.0*') : (r.owed === 0 ? '—' : (r.score === 1 ? '1.0' : (r.score === 0.5 ? '0.5' : '0')));
+      setFont(ctx, 28, '700');
+      ctx.fillStyle = r.exempt ? '#2f5d7c' : (r.owed === 0 ? '#99a29b' : (r.score === 1 ? '#17513b' : (r.score === 0.5 ? '#a56a17' : '#b94b3c')));
+      ctx.fillText(scTxt, cols[9][1] + 42, ty);
+      ctx.textAlign = 'left';
+      ctx.strokeStyle = '#ece7da'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, y + rowH + .5); ctx.lineTo(w, y + rowH + .5); ctx.stroke();
+      y += rowH;
+    });
+    y += 44;
+    ctx.strokeStyle = '#d6cfbf'; ctx.beginPath(); ctx.moveTo(56, y - 16); ctx.lineTo(w - 56, y - 16); ctx.stroke();
+    footLines.forEach(function (line) {
+      setFont(ctx, 23, '400'); ctx.fillStyle = '#748077';
+      ctx.fillText(line, 56, y + 26);
+      y += 42;
+    });
+    return cv;
+  }
+
+  function exportNoticeImage() {
+    if (state.sumCls === 'all') { toast('请先在上方选一个班级（如 1班），再导出该班公示表图片'); return; }
+    var T = curTerm();
+    var cv = noticeCanvas(state.term, state.sumCls);
+    var fn = '出勤公示表_' + T.label + '_' + state.sumCls + '班_' + stamp() + '.png';
+    canvasShare(cv, fn).then(function () { toast('公示表图片已生成'); });
+  }
+
+  /* ================= 数据页 ================= */
+  function setStepper(title, sub, val, onchange) {
+    var r = el('div', 'setrow');
+    r.appendChild(el('div', 'sl', '<b>' + title + '</b><span>' + sub + '</span>'));
+    var sp = el('div', 'stepper');
+    var minus = el('button', null, '−'); minus.dataset.step = '-1'; minus.onclick = function () { if (val > 0) onchange(val - 1); };
+    var v = el('b', null, String(val));
+    var plus = el('button', null, '+'); plus.dataset.step = '1'; plus.onclick = function () { if (val < 10) onchange(val + 1); };
+    sp.appendChild(minus); sp.appendChild(v); sp.appendChild(plus);
+    r.appendChild(sp);
+    return r;
+  }
+  function daysSinceBackup() {
+    if (!state.settings.lastBackup) return null;
+    var t = new Date(state.settings.lastBackup).getTime();
+    if (isNaN(t)) return null;
+    return Math.max(0, Math.floor((Date.now() - t) / 86400000));
+  }
+  function exportBackup() {
+    state.settings.lastBackup = new Date().toISOString(); save();
+    var data = { app: 'qiandao', v: 1, exportedAt: new Date().toISOString(), roster: state.roster, rosterMeta: state.rosterMeta, sessions: state.sessions, exempt: state.exempt, settings: state.settings };
+    download('签到备份_' + stamp() + '.json', JSON.stringify(data, null, 1), 'application/json');
+    renderData();
+    toast('已导出签到备份');
+  }
+  function pickFile(handler) {
+    var inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
+    inp.onchange = function () {
+      var f = inp.files && inp.files[0]; if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function () { handler(String(fr.result)); };
+      fr.onerror = function () { toast('读取文件失败'); };
+      fr.readAsText(f);
+    };
+    inp.click();
+  }
+  function applyRoster(res) {
+    if (state.roster.length && !confirm('用文件里的 ' + res.students.length + ' 人更新名单？已录的考勤记录按学生编号保留。')) return false;
+    state.roster = res.students;
+    state.rosterMeta = { importedAt: new Date().toISOString(), exportedAt: res.exportedAt || null, source: '体测成绩备份' };
+    state.sumCls = 'all'; state.sumFilter = 'all'; state.sumQ = '';
+    save();
+    var cs = Q.classStats(state.roster);
+    toast('已导入名单：' + state.roster.length + ' 人 · ' + cs.length + ' 个班');
+    render();
+    return true;
+  }
+  function handleRosterFile(text) {
+    var raw;
+    try { raw = JSON.parse(text); } catch (e) { toast('文件不是有效的 JSON'); return; }
+    if (raw && raw.app === 'qiandao') { toast('这是签到备份，请到「备份与恢复 → 导入签到备份」'); return; }
+    var res = Q.parseRoster(raw);
+    if (!res.ok) { toast(res.error); return; }
+    applyRoster(res);
+  }
+  function handleBackupFile(text) {
+    var raw;
+    try { raw = JSON.parse(text); } catch (e) { toast('文件不是有效的 JSON'); return; }
+    if (raw && raw.app === 'qiandao') {
+      if (!confirm('用备份覆盖当前的名单、考勤和设置？')) return;
+      state.roster = Q.normalizeRoster(raw.roster || []);
+      state.rosterMeta = { importedAt: (raw.rosterMeta && raw.rosterMeta.importedAt) || null, exportedAt: (raw.rosterMeta && raw.rosterMeta.exportedAt) || null, source: (raw.rosterMeta && raw.rosterMeta.source) || '' };
+      state.sessions = (raw.sessions && typeof raw.sessions === 'object') ? raw.sessions : {};
+      state.exempt = (raw.exempt && typeof raw.exempt === 'object') ? raw.exempt : {};
+      state.settings = Q.normalizeSettings(raw.settings);
+      state.sumCls = 'all'; state.sumFilter = 'all'; state.sumQ = '';
+      save(); render();
+      toast('已恢复签到备份：' + state.roster.length + ' 人 · ' + Object.keys(state.sessions).length + ' 场考勤');
+      return;
+    }
+    if (raw && Array.isArray(raw.students)) {
+      var res = Q.parseRoster(raw);
+      if (!res.ok) { toast(res.error); return; }
+      if (!confirm('这是体测成绩备份，可以只把名单（' + res.students.length + ' 人）导入签到，不会覆盖已有考勤。继续？')) return;
+      applyRoster(res);
+      return;
+    }
+    toast('不认识的文件格式');
+  }
+
+  function renderData() {
+    var view = $('#view'); view.innerHTML = '';
+    var back = el('a', 'btn', '← 返回首页'); back.href = '../'; back.style.cssText = 'text-decoration:none;text-align:center;margin-bottom:10px;display:block'; view.appendChild(back);
+
+    /* 名单 */
+    var c1 = el('div', 'card', '<h3>名单 <small>来自「体测成绩」JSON 备份</small></h3>');
+    if (state.roster.length) {
+      var cs = Q.classStats(state.roster);
+      c1.appendChild(el('div', 'note', '<b style="color:var(--ink);font-size:14px">已导入 ' + state.roster.length + ' 人</b> · ' + cs.length + ' 个班（' + cs.map(function (c) { return c.cls + '班 ' + c.count; }).join('、') + '）<br>合班：' + Q.groups(state.roster).map(function (g) { return g.short; }).join(' / ') + '<br>导入于 ' + fmtDT(state.rosterMeta.importedAt || '') + (state.rosterMeta.exportedAt ? ' · 体测备份导出时间 ' + fmtDT(state.rosterMeta.exportedAt) : '')));
+    } else {
+      c1.appendChild(el('div', 'empty', '<b>还没有名单</b>打开「体测成绩」→ 数据 → 导出 JSON 备份，存到「文件」；<br>回到这里点下面按钮，选择那个 JSON 文件即可。'));
+    }
+    var b1 = el('button', 'btn primary', state.roster.length ? '重新导入体测 JSON（更新名单）' : '导入体测 JSON 名单'); b1.id = 'importRoster';
+    b1.onclick = function () { pickFile(handleRosterFile); };
+    c1.appendChild(b1);
+    c1.appendChild(el('div', 'note', '只读取文件里的姓名、班级、学号，体测成绩不会被导入；已经录好的考勤按学生编号保留。'));
+    view.appendChild(c1);
+
+    /* 计分规则 */
+    var c2 = el('div', 'card', '<h3>计分规则 <small>学校口径不同可在这里改</small></h3>');
+    c2.appendChild(setStepper('事假免计额度', '同一学期内事假累计超过 ' + state.settings.quotaShi + ' 课时的部分按缺勤记录（省方案默认 3）', state.settings.quotaShi, function (v) { state.settings.quotaShi = v; save(); renderData(); }));
+    c2.appendChild(setStepper('病假免计额度', '同一学期内病假累计超过 ' + state.settings.quotaBing + ' 课时的部分按缺勤记录（省方案默认 3）', state.settings.quotaBing, function (v) { state.settings.quotaBing = v; save(); renderData(); }));
+    var r3 = el('div', 'setrow');
+    r3.appendChild(el('div', 'sl', '<b>课间操计入出勤率</b><span>关闭后课间操记录仍保存，但不参与出勤率计算</span>'));
+    var sw = el('button', 'sw' + (state.settings.countRecess ? ' on' : '')); sw.id = 'swRecess'; sw.setAttribute('aria-label', '课间操计入出勤率');
+    sw.onclick = function () { state.settings.countRecess = !state.settings.countRecess; save(); renderData(); };
+    r3.appendChild(sw); c2.appendChild(r3);
+    var r4 = el('div', 'setrow'); r4.style.flexDirection = 'column'; r4.style.alignItems = 'stretch';
+    r4.appendChild(el('div', 'sl', '<b>体育课节次</b><span>点名页显示哪些节次，用逗号或空格分隔，例如 2,3,4,5,6,7</span>'));
+    var pi = el('div', 'periods-input');
+    var pin = el('input'); pin.type = 'text'; pin.id = 'periodsInput'; pin.inputMode = 'numeric'; pin.value = state.settings.periods.join(',');
+    var pb = el('button', null, '保存'); pb.id = 'periodsSave';
+    pb.onclick = function () {
+      var ps = Q.parsePeriods(pin.value);
+      if (!ps.length) { toast('至少填一个 1–12 的节次'); return; }
+      state.settings.periods = ps; if (ps.indexOf(state.rollPeriod) < 0) state.rollPeriod = ps[0];
+      save(); renderData(); toast('节次已保存：' + ps.join('、'));
+    };
+    pi.appendChild(pin); pi.appendChild(pb); r4.appendChild(pi); c2.appendChild(r4);
+    c2.appendChild(el('div', 'note', '出勤率 ≥90% → 1.0 分；80% ≤ 出勤率 ＜90% → 0.5 分；＜80% → 0 分。因公不计缺勤、也不进应到；伤病免修按 0.6 分、残疾免修按 1.0 分（在汇总页点学生详情里标记）。'));
+    view.appendChild(c2);
+
+    /* 备份 */
+    var c3 = el('div', 'card', '<h3>备份与恢复</h3>');
+    var bb1 = el('button', 'btn primary', '导出签到备份（名单 + 考勤 + 设置）'); bb1.id = 'expBackup'; bb1.onclick = exportBackup;
+    var bb2 = el('button', 'btn', '导入签到备份（覆盖当前数据）'); bb2.id = 'impBackup'; bb2.onclick = function () { pickFile(handleBackupFile); };
+    c3.appendChild(bb1); c3.appendChild(bb2);
+    var dbak = daysSinceBackup();
+    c3.appendChild(el('div', 'note', '上次备份：' + (state.settings.lastBackup ? fmtDT(state.settings.lastBackup) : '还没有导出过') + (dbak != null ? '（' + dbak + ' 天前）' : '') + '。考勤只保存在这台手机，换手机或清理 Safari 数据前请先导出备份；这里也可以直接选体测成绩的 JSON 备份来导入名单。'));
+    view.appendChild(c3);
+
+    /* 清空 */
+    var c4 = el('div', 'card', '<h3>清空</h3>');
+    var bc1 = el('button', 'btn danger', '清空全部考勤记录（保留名单和设置）'); bc1.id = 'clearSessions';
+    bc1.onclick = function () {
+      var n = Object.keys(state.sessions).length;
+      if (!n) { toast('还没有考勤记录'); return; }
+      if (!confirm('将删除全部 ' + n + ' 场考勤记录（含事假 / 病假 / 备注 / 免修标记），不可恢复。确定？')) return;
+      state.sessions = {}; state.exempt = {}; save(); render(); toast('已清空考勤记录');
+    };
+    var bc2 = el('button', 'btn danger', '清空名单（连同考勤一起清空）'); bc2.id = 'clearRoster';
+    bc2.onclick = function () {
+      if (!confirm('将清空名单、全部考勤和免修标记，不可恢复。确定？')) return;
+      state.roster = []; state.rosterMeta = { importedAt: null, exportedAt: null, source: '' }; state.sessions = {}; state.exempt = {}; save(); render(); toast('已清空名单和考勤');
+    };
+    c4.appendChild(bc1); c4.appendChild(bc2); view.appendChild(c4);
+
+    /* 关于 */
+    var c5 = el('div', 'card', '<h3>规则依据</h3>');
+    c5.appendChild(el('div', 'note',
+      '《河北省初中学业水平体育与健康科目考试方案（2024 年修订）》：过程性考核 20 分，其中「日常参与体育锻炼情况」每学期 1.0 分，七下、八上、八下、九上共 4 分（七上不计，九下不实施）。<br>' +
+      '按体育课、课间操出勤率评定：出勤率≥90% 记 1.0 分；80%≤出勤率＜90% 记 0.5 分；出勤率＜80% 记 0 分。<br>' +
+      '事假、病假须履行请假手续；同一学期内分别累计，超过 3 课时的部分按缺勤记录；因参加上级部门规定活动的不计缺勤；教师如实记录，学校定期公示不少于 5 个工作日。<br>' +
+      '因伤、病不能参加过程性考核的，该项按满分 60% 记入（每学期 0.6 分）；残疾学生从提供残疾证学期起按满分记入。<br>' +
+      '石家庄市执行省级统一方案；市级 / 学校如有更细的考勤口径，请以学校通知为准，并在上面「计分规则」里调整额度。'));
+    c5.appendChild(el('div', 'footnote', '构建时间 ' + (window.BUILD || '') + ' · 版本 1.0'));
+    view.appendChild(c5);
+  }
+
+  /* ---------- 离线缓存状态 ---------- */
+  function setCacheTag(ok, text) {
+    var t = $('#cacheTag'); if (!t) return;
+    t.textContent = text;
+    t.classList.toggle('ok', ok);
+    t.title = ok ? '整页已存到手机，断网也能打开' : '还没缓存好：保持这个页面打开几秒，或重新连一次';
+  }
+  function checkCache() {
+    if (!('caches' in window)) { setCacheTag(false, '不能离线'); return; }
+    caches.keys().then(function (keys) {
+      if (!keys.length) { setCacheTag(false, '未缓存'); return; }
+      return Promise.all(keys.map(function (k) {
+        return caches.open(k).then(function (c) { return c.match('./index.html').then(function (hit) { return !!hit; }); });
+      })).then(function (arr) {
+        setCacheTag(arr.some(Boolean), arr.some(Boolean) ? '✓ 已离线可用' : '未缓存');
+      });
+    }).catch(function () { setCacheTag(false, '未缓存'); });
+  }
+
+  /* ---------- 应用切换 ---------- */
+  function initSwitch() {
+    var modal = $('#swModal'); if (!modal) return;
+    var inSite = /\/qiandao\//.test(location.pathname);
+    if (!inSite) { ['#swTicheng', '#swPao', '#swHome'].forEach(function (sel) { var a = $(sel); if (a) a.style.display = 'none'; }); }
+    function close() { modal.classList.remove('on'); modal.setAttribute('aria-hidden', 'true'); }
+    var btn = $('#appSwitch'); if (btn) btn.onclick = function () { modal.classList.add('on'); modal.setAttribute('aria-hidden', 'false'); };
+    var c = $('#swCancel'); if (c) c.onclick = close;
+    var mask = modal.querySelector('.sw-mask'); if (mask) mask.onclick = close;
+  }
+
+  /* ---------- 启动 ---------- */
+  function boot() {
+    load();
+    if (state.settings.periods.indexOf(state.rollPeriod) < 0) state.rollPeriod = state.settings.periods[0];
+    $all('#nav button').forEach(function (b) {
+      b.onclick = function () {
+        var t = b.dataset.tab;
+        if (state.tab !== t) { state.tab = t; render(); }
+        window.scrollTo(0, 0);
+      };
+    });
+    initSwitch();
+    render();
+    checkCache();
+    if (false) {
+      window.addEventListener("load", function () {
+        if (location.protocol.indexOf("http") === 0) navigator.serviceWorker.register("./sw.js?b=" + (window.BUILD || "")).catch(function () {});
+        setTimeout(checkCache, 1200);
+      });
+    } else setCacheTag(false, '本地文件');
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
