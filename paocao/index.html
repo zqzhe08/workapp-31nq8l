@@ -12,8 +12,8 @@
 <meta name="format-detection" content="telephone=no">
 <title>跑操计分 · 初一体育部</title>
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icon-180.png?202612231735">
-<link rel="icon" type="image/png" href="./icon-192.png?202612231735">
+<link rel="apple-touch-icon" href="./icon-180.png?202612231743">
+<link rel="icon" type="image/png" href="./icon-192.png?202612231743">
 <style>
 :root {
   --green: #1b5e46;
@@ -412,6 +412,10 @@ svg {
   background: #f0f2f0;
   color: var(--muted);
 }
+.pill.both {
+  background: linear-gradient(135deg, #1b5e46, #2c7a5b);
+  color: #fff;
+}
 
 .dot-sep {
   color: var(--line);
@@ -518,6 +522,26 @@ svg {
 
 .rc-bottom .muted {
   font-size: 11.5px;
+}
+
+.rc-alt {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-soft);
+  font-size: 12px;
+}
+
+.rc-alt a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 2px 0;
+}
+
+.rc-alt a:active {
+  color: var(--green);
 }
 
 .board {
@@ -848,6 +872,19 @@ svg {
   font-weight: 500;
 }
 
+.class-row.part {
+  border-color: rgba(185, 122, 31, 0.28);
+}
+
+.class-row.part .class-no {
+  background: var(--amber-soft);
+  color: #9a6414;
+}
+
+.class-score.part {
+  color: var(--amber);
+}
+
 .chevron {
   color: #c3ccc5;
   font-size: 18px;
@@ -1137,6 +1174,140 @@ svg {
 
 .sheet-actions .btn.plain {
   height: 44px;
+}
+
+/* ---------------- 上午+下午 合并记分弹层 ---------------- */
+.bsheet {
+  margin-top: 14px;
+  padding: 12px 12px 12px;
+  border-radius: 16px;
+  background: #f8faf8;
+  border: 1px solid var(--line-soft);
+}
+
+.bsheet.pm {
+  background: #f6f9fb;
+}
+
+.bsheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.bsheet-total {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+
+.bsheet-total.low {
+  color: var(--amber);
+}
+
+.bitem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.bitem:first-child {
+  border-top: 0;
+}
+
+.bitem-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.bitem-name em {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+.bitem-name span {
+  display: block;
+  margin-top: 2px;
+  font-size: 9.5px;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.bopts {
+  flex: none;
+  display: grid;
+  gap: 5px;
+  width: 138px;
+}
+
+.bopts.two {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.bopts.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.bopt {
+  height: 38px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bopt small {
+  font-size: 9px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.bopt.on {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(27, 94, 70, 0.2);
+}
+
+.bopt.on.loss {
+  background: var(--amber);
+  border-color: var(--amber);
+  box-shadow: 0 4px 12px rgba(185, 122, 31, 0.2);
+}
+
+.bnote {
+  width: 100%;
+  height: 38px;
+  margin-top: 8px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  outline: none;
+  font-size: 13px;
+}
+
+.bnote:focus {
+  border-color: rgba(27, 94, 70, 0.4);
+  box-shadow: 0 0 0 3px rgba(27, 94, 70, 0.08);
 }
 
 /* ---------------- segmented ---------------- */
@@ -1789,29 +1960,6 @@ a.tab {
   }
 }
 
-
-/* ---- 应用切换 ---- */
-.hero-title{display:block;width:100%;background:none;border:0;padding:0;margin:0;text-align:left;
-  color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hero-title:active{opacity:.75}
-.hero-title h1{margin-top:20px}
-.hero-caret{font-size:16px;font-weight:400;opacity:.55;margin-left:2px}
-.sw-card{position:relative;width:min(100% - 32px, 400px);background:#fff;border-radius:22px;
-  padding:16px 16px 14px;box-shadow:0 20px 60px rgba(0,0,0,.28)}
-.sw-title{font-size:12.5px;color:var(--muted,#6f7c74);font-weight:600;margin:2px 4px 10px}
-.sw-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;border:1px solid #e4dfd2;
-  margin-bottom:8px;text-decoration:none;color:#1f2a24;background:#fff}
-.sw-item:active{background:#f2f1ec}
-.sw-item.current{border-color:#17513b;background:#f0f6f1}
-.sw-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:17px;color:#fff;flex:none}
-.sw-ic-t{background:linear-gradient(150deg,#c08a3e,#8a5a1c)}
-.sw-ic-p{background:linear-gradient(150deg,#2c7a5b,#17513b)}
-.sw-ic-h{background:linear-gradient(150deg,#5a6b80,#3d4a5a)}
-.sw-tx{flex:1;min-width:0}
-.sw-tx b{display:block;font-size:15.5px}
-.sw-tx em{display:block;font-style:normal;font-size:11.5px;color:#6f7c74;margin-top:2px}
-.sw-cancel{width:100%;padding:11px;border-radius:13px;border:1px solid #d6cfbf;background:#fff;
-  color:#33443c;font-size:15px;font-family:inherit}
 </style>
 </head>
 <body>
@@ -1819,7 +1967,7 @@ a.tab {
 <div id="layer"></div>
 <noscript><p style="padding:24px;font-family:sans-serif">请开启 Safari 的 JavaScript 后再使用。</p></noscript>
 <script>
-window.__DATA__ = {"meta":{"appName":"跑操计分","title":"2026级体育部跑操计分表","grade":"初一","department":"体育部","termStart":"2026-09-01","termEnd":"2027-01-31","version":"1.9.0"},"runs":[{"key":"am","name":"上午","label":"上午跑操","short":"上午"},{"key":"pm","name":"下午","label":"下午跑操","short":"下午"}],"classes":[{"id":"c01","no":1,"name":"初一1班"},{"id":"c02","no":2,"name":"初一2班"},{"id":"c03","no":3,"name":"初一3班"},{"id":"c04","no":4,"name":"初一4班"},{"id":"c05","no":5,"name":"初一5班"},{"id":"c06","no":6,"name":"初一6班"},{"id":"c07","no":7,"name":"初一7班"},{"id":"c08","no":8,"name":"初一8班"},{"id":"c09","no":9,"name":"初一9班"},{"id":"c10","no":10,"name":"初一10班"},{"id":"c11","no":11,"name":"初一11班"},{"id":"c12","no":12,"name":"初一12班"},{"id":"c13","no":13,"name":"初一13班"}],"items":[{"key":"assemble","name":"集合整队","short":"整队","max":2,"options":[2,0],"hint":"按时完成 2；超时 0（42 分前）"},{"key":"discipline","name":"跑操纪律","short":"纪律","max":2,"options":[2,1,0],"hint":"无嬉笑打闹 2；偶有说笑 1；打闹乱队 0"},{"key":"slogan","name":"跑操口号","short":"口号","max":2,"options":[2,0],"hint":"洪亮整齐 2；声音偏小 0"},{"key":"straggle","name":"掉队情况","short":"掉队","max":2,"options":[2,1,0],"hint":"无人掉队 2；1—3 人 1；3 人以上 0"}],"holidays":[{"date":"2026-09-25","name":"中秋节"},{"date":"2026-09-26","name":"中秋节"},{"date":"2026-09-27","name":"中秋节"},{"date":"2026-10-01","name":"国庆节"},{"date":"2026-10-02","name":"国庆节"},{"date":"2026-10-03","name":"国庆节"},{"date":"2026-10-04","name":"国庆节"},{"date":"2026-10-05","name":"国庆节"},{"date":"2026-10-06","name":"国庆节"},{"date":"2026-10-07","name":"国庆节"},{"date":"2027-01-01","name":"元旦"},{"date":"2027-01-02","name":"元旦"},{"date":"2027-01-03","name":"元旦"}],"runsByWeekday":{"0":[],"1":["pm"],"2":["am","pm"],"3":["am","pm"],"4":["am","pm"],"5":["am","pm"],"6":[]}};
+window.__DATA__ = {"meta":{"appName":"跑操计分","title":"2026级体育部跑操计分表","grade":"初一","department":"体育部","termStart":"2026-09-01","termEnd":"2027-01-31","version":"1.10.0"},"runs":[{"key":"am","name":"上午","label":"上午跑操","short":"上午"},{"key":"pm","name":"下午","label":"下午跑操","short":"下午"}],"classes":[{"id":"c01","no":1,"name":"初一1班"},{"id":"c02","no":2,"name":"初一2班"},{"id":"c03","no":3,"name":"初一3班"},{"id":"c04","no":4,"name":"初一4班"},{"id":"c05","no":5,"name":"初一5班"},{"id":"c06","no":6,"name":"初一6班"},{"id":"c07","no":7,"name":"初一7班"},{"id":"c08","no":8,"name":"初一8班"},{"id":"c09","no":9,"name":"初一9班"},{"id":"c10","no":10,"name":"初一10班"},{"id":"c11","no":11,"name":"初一11班"},{"id":"c12","no":12,"name":"初一12班"},{"id":"c13","no":13,"name":"初一13班"}],"items":[{"key":"assemble","name":"集合整队","short":"整队","max":2,"options":[2,0],"hint":"按时完成 2；超时 0（42 分前）"},{"key":"discipline","name":"跑操纪律","short":"纪律","max":2,"options":[2,1,0],"hint":"无嬉笑打闹 2；偶有说笑 1；打闹乱队 0"},{"key":"slogan","name":"跑操口号","short":"口号","max":2,"options":[2,0],"hint":"洪亮整齐 2；声音偏小 0"},{"key":"straggle","name":"掉队情况","short":"掉队","max":2,"options":[2,1,0],"hint":"无人掉队 2；1—3 人 1；3 人以上 0"}],"holidays":[{"date":"2026-09-25","name":"中秋节"},{"date":"2026-09-26","name":"中秋节"},{"date":"2026-09-27","name":"中秋节"},{"date":"2026-10-01","name":"国庆节"},{"date":"2026-10-02","name":"国庆节"},{"date":"2026-10-03","name":"国庆节"},{"date":"2026-10-04","name":"国庆节"},{"date":"2026-10-05","name":"国庆节"},{"date":"2026-10-06","name":"国庆节"},{"date":"2026-10-07","name":"国庆节"},{"date":"2027-01-01","name":"元旦"},{"date":"2027-01-02","name":"元旦"},{"date":"2027-01-03","name":"元旦"}],"runsByWeekday":{"0":[],"1":["pm"],"2":["am","pm"],"3":["am","pm"],"4":["am","pm"],"5":["am","pm"],"6":[]}};
 </script>
 <script>
 /*!
@@ -3580,7 +3728,7 @@ ${wbRels}
 
     if (head === "run") {
       const date = validDate(parts[1]) ? parts[1] : ui.date;
-      const run = RUNS.some((r) => r.key === parts[2]) ? parts[2] : "am";
+      const run = parts[2] === "all" ? "all" : (RUNS.some((r) => r.key === parts[2]) ? parts[2] : "am");
       ui.date = date;
       return { view: "run", date, run };
     }
@@ -3661,10 +3809,8 @@ ${wbRels}
           <div class="brand"><span class="brand-dot"></span>2026级 · 初一体育部</div>
           <button class="avatar" data-act="goto-settings" aria-label="设置">${esc(avatarChar())}</button>
         </div>
-        <button class="hero-title" data-act="app-switch" aria-label="切换小程序" title="点这里切换小程序">
-          <h1>跑操计分 <span class="hero-caret">▾</span></h1>
-          <div class="hero-sub">${dayTag(date)} · ${dayRuns.length ? `当日满分 ${dayRuns.length * Core.RUN_MAX} 分` : "每次 8 分"}</div>
-        </button>
+        <h1>跑操计分</h1>
+        <div class="hero-sub">${dayTag(date)} · ${dayRuns.length ? `当日满分 ${dayRuns.length * Core.RUN_MAX} 分` : "每次 8 分"}</div>
         <div class="datebar">
           <button class="date-arrow" data-act="prev-date" aria-label="上一个跑操日" ${prev ? "" : "disabled"}>‹</button>
           <button class="date-main" data-act="open-calendar">
@@ -3677,7 +3823,7 @@ ${wbRels}
       <div class="content">
         ${backupNag()}
         ${active
-          ? dayRuns.map((run) => runCard(date, run)).join("")
+          ? (dayRuns.length === 2 ? bothCard(date, dayRuns) : dayRuns.map((run) => runCard(date, run)).join(""))
           : inactiveCard(date, type, norun)}
         ${day.stats.recordedRuns ? boardCard(day, ranked) : (active ? emptyCard() : "")}
         <p class="tip">数据只保存在这台 iPhone，不上传网络。<br>每周五或周末记得导出一次备份。</p>
@@ -3706,6 +3852,54 @@ ${wbRels}
       <div class="rc-bottom">
         <span class="muted">${complete ? "可查看或修改" : "默认 8 分，只改扣分项"}</span>
         <button class="btn small ${complete ? "ghost" : ""}" data-act="open-run" data-date="${date}" data-run="${run.key}">${stats.recorded ? "继续记分" : "开始记分"}</button>
+      </div>
+    </section>`;
+  }
+
+  function bothStats(date, dayRuns) {
+    let total = 0;
+    let recordedRuns = 0;
+    let complete = 0;
+    let partial = 0;
+    for (const cls of CLASSES) {
+      let c = 0;
+      for (const run of dayRuns) {
+        const score = Core.runScore(Core.getRecord(state, date, run.key, cls.id));
+        if (score !== null) { total += score; recordedRuns += 1; c += 1; }
+      }
+      if (c === dayRuns.length) complete += 1;
+      else if (c > 0) partial += 1;
+    }
+    return { total, recordedRuns, complete, partial, max: CLASSES.length * RUN_MAX * dayRuns.length };
+  }
+
+  function bothCard(date, dayRuns) {
+    const st = bothStats(date, dayRuns);
+    const am = runStats(date, "am");
+    const pm = runStats(date, "pm");
+    const pct = Math.round((st.complete / CLASSES.length) * 100);
+    const complete = st.complete === CLASSES.length;
+    const stateText = complete ? "13 个班上午、下午都记完了"
+      : st.recordedRuns ? `已记齐 ${st.complete}/13 个班` : "还没开始";
+    return `<section class="run-card ${complete ? "done" : ""}">
+      <div class="rc-top">
+        <span class="pill both">全天 · 上午 + 下午</span>
+        <span class="rc-state ${complete ? "ok" : ""}">${stateText}</span>
+      </div>
+      <div class="rc-main">
+        ${st.recordedRuns
+          ? `<div class="rc-big">${st.total}<small>/ ${st.max}</small></div>`
+          : `<div class="rc-big is-empty">还没记分</div>`}
+        <div class="rc-avg">上午 ${am.recorded}/13<br>下午 ${pm.recorded}/13</div>
+      </div>
+      <div class="progress"><i style="width:${pct}%"></i></div>
+      <div class="rc-bottom">
+        <span class="muted">${complete ? "可查看或修改" : "一次填完上午、下午"}</span>
+        <button class="btn small ${complete ? "ghost" : ""}" data-act="open-run" data-date="${date}" data-run="all">${st.recordedRuns ? "继续记分" : "一起记分"}</button>
+      </div>
+      <div class="rc-alt">
+        <a href="#/run/${date}/am">只记上午 ${am.recorded}/13 ›</a>
+        <a href="#/run/${date}/pm">只记下午 ${pm.recorded}/13 ›</a>
       </div>
     </section>`;
   }
@@ -3778,7 +3972,8 @@ ${wbRels}
   function viewRun(route) {
     const date = route.date;
     const dayRuns = Core.runsForDate(date);
-    const run = dayRuns.find((r) => r.key === route.run);
+    if (route.run === "all" && dayRuns.length === 2) return viewRunBoth(date, dayRuns);
+    const run = dayRuns.find((r) => r.key === route.run) || (route.run === "all" ? dayRuns[0] : null);
     if (!run) {
       const fallback = dayRuns[0];
       return `<div class="shell detail">
@@ -3827,6 +4022,64 @@ ${wbRels}
       </div>
       <div class="sticky-actions"><div class="inner">
         <button class="btn ghost" data-act="fill-all" data-date="${date}" data-run="${run.key}">全部满分</button>
+        <button class="btn" data-act="back">完成</button>
+      </div></div>
+    </div>`;
+  }
+
+  /* ---------------- 全天记分页（上午 + 下午一起） ---------------- */
+  function viewRunBoth(date, dayRuns) {
+    const st = bothStats(date, dayRuns);
+    const pct = Math.round((st.complete / CLASSES.length) * 100);
+    const perClass = RUN_MAX * dayRuns.length;
+    return `<div class="shell detail">
+      ${detailHead("全天记分", `${Core.fmtCN(date)} ${Core.weekdayCN(date)} · 上午 + 下午 · 每班 ${perClass} 分`, `<span class="pill both">${st.complete}/13</span>`)}
+      <div class="page">
+        <section class="card card-pad run-summary">
+          <div class="ring" style="--p:${pct}"><span>${pct}%</span></div>
+          <div>
+            <h2>已记齐 ${st.complete} / 13 个班</h2>
+            <p>共 ${st.total} 分${st.partial ? ` · ${st.partial} 个班只记了一个时段` : ""}</p>
+          </div>
+        </section>
+        <p class="tip" style="text-align:left;padding:0 4px">点班级：同一屏里把上午、下午一起填完。每项默认 2 分，只改被扣的项目。</p>
+        <div class="class-list">
+          ${CLASSES.map((cls) => {
+            const recs = {};
+            let count = 0;
+            let total = 0;
+            for (const run of dayRuns) {
+              const rec = Core.getRecord(state, date, run.key, cls.id);
+              recs[run.key] = rec;
+              if (rec) { count += 1; total += Core.runScore(rec); }
+            }
+            const parts = dayRuns.map((run) => {
+              const rec = recs[run.key];
+              return `${run.short} ${rec ? Core.runScore(rec) : "未记"}`;
+            });
+            const notes = dayRuns.filter((run) => recs[run.key] && recs[run.key].note)
+              .map((run) => `${run.short}：${recs[run.key].note}`);
+            const sub = count === 0
+              ? "未记 · 点击填写上午、下午"
+              : `${parts.join(" · ")}${notes.length ? `（${esc(notes.join("；"))}）` : ""}`;
+            const rowCls = count === dayRuns.length ? "recorded" : (count ? "part" : "");
+            const scoreHtml = count === dayRuns.length
+              ? `${total}<small>分</small>`
+              : count ? `${total}<small>/${perClass}</small>` : "未记";
+            return `<button class="class-row ${rowCls}" data-act="open-sheet" data-date="${date}" data-run="all" data-class="${cls.id}">
+              <span class="class-no">${cls.no}</span>
+              <span class="class-meta">
+                <b>${esc(cls.name)}</b>
+                <span>${sub}</span>
+              </span>
+              <span class="class-score ${count ? (count < dayRuns.length ? "part" : "") : "none"}">${scoreHtml}</span>
+              <span class="chevron">›</span>
+            </button>`;
+          }).join("")}
+        </div>
+      </div>
+      <div class="sticky-actions"><div class="inner">
+        <button class="btn ghost" data-act="fill-all" data-date="${date}" data-run="all">全部满分</button>
         <button class="btn" data-act="back">完成</button>
       </div></div>
     </div>`;
@@ -4125,7 +4378,7 @@ ${wbRels}
       : "设置 · 跑操计分";
   }
 
-  const ROUTES_LABEL = { am: "上午", pm: "下午" };
+  const ROUTES_LABEL = { am: "上午", pm: "下午", all: "全天" };
 
   /* ---------------- 滚动位置 ---------------- */
   function moveDate(direction) {
@@ -4203,14 +4456,76 @@ ${wbRels}
     </div>`;
   }
 
+  function sheetBothHtml(date, dayRuns, cls, draft) {
+    const totals = dayRuns.map((run) => draft[run.key].s.reduce((a, b) => a + b, 0));
+    const total = totals.reduce((a, b) => a + b, 0);
+    const maxAll = RUN_MAX * dayRuns.length;
+    const subText = totals.every((t) => t === RUN_MAX)
+      ? `上午 ${totals[0]} 分 · 下午 ${totals[1]} 分 · 满分`
+      : `上午 ${totals[0]} 分 · 下午 ${totals[1]} 分${total < maxAll ? `（已扣 ${maxAll - total} 分）` : ""}`;
+    return `<div class="overlay" data-close="1">
+      <div class="sheet" role="dialog" aria-modal="true">
+        <div class="grab"></div>
+        <div class="sheet-scroll">
+          <div class="sheet-head">
+            <div style="flex:1;min-width:0">
+              <h2>${esc(cls.name)}</h2>
+              <p>${Core.fmtCN(date)} ${Core.weekdayCN(date)} · 上午 + 下午 · 每项 2 分</p>
+            </div>
+            <button class="sheet-close" data-act="close-sheet" aria-label="关闭">✕</button>
+          </div>
+          <div class="sheet-total"><b id="sheet-total" class="${total < maxAll ? "low" : ""}">${total}</b><span>/ ${maxAll}</span></div>
+          <div class="sheet-sub" id="sheet-sub">${subText}</div>
+          ${dayRuns.map((run) => {
+            const t = draft[run.key].s.reduce((a, b) => a + b, 0);
+            return `<div class="bsheet ${run.key}">
+              <div class="bsheet-head">
+                <span class="pill ${run.key}">${run.name}跑操</span>
+                <span class="bsheet-total ${t < RUN_MAX ? "low" : ""}" data-total="${run.key}">${t} / ${RUN_MAX}</span>
+              </div>
+              <div class="bitems">
+                ${ITEMS.map((item, i) => `<div class="bitem">
+                  <div class="bitem-name">${item.name}<em>${item.max} 分</em><span>${esc(item.hint)}</span></div>
+                  <div class="bopts ${item.options.length === 3 ? "three" : "two"}">
+                    ${item.options.map((value) => `<button class="bopt ${draft[run.key].s[i] === value ? "on" : ""} ${value < item.max ? "loss" : ""}" data-act="bopt" data-run="${run.key}" data-i="${i}" data-v="${value}">${value}<small>分</small></button>`).join("")}
+                  </div>
+                </div>`).join("")}
+              </div>
+              <input class="bnote" id="sheet-note-${run.key}" maxlength="80" value="${esc(draft[run.key].note)}" placeholder="${run.name}备注（可选，会写进日报）">
+            </div>`;
+          }).join("")}
+        </div>
+        <div class="sheet-actions">
+          <button class="btn" data-act="save-next">保存并记下一班</button>
+          <button class="btn plain" data-act="save">仅保存</button>
+        </div>
+      </div>
+    </div>`;
+  }
+
   function openSheet(date, runKey, classId) {
-    if (!Core.runsForDate(date).some((run) => run.key === runKey)) {
+    const dayRuns = Core.runsForDate(date);
+    if (runKey === "all" && dayRuns.length !== 2) {
+      runKey = dayRuns[0] ? dayRuns[0].key : runKey;
+    }
+    if (runKey !== "all" && !dayRuns.some((run) => run.key === runKey)) {
       toast("这个时段没有跑操");
       return;
     }
     const cls = CLASSES.find((c) => c.id === classId);
-    const run = RUNS.find((r) => r.key === runKey) || RUNS[0];
     if (!cls) return;
+    if (runKey === "all") {
+      const draft = {};
+      for (const r of dayRuns) {
+        const rec = Core.getRecord(state, date, r.key, classId);
+        draft[r.key] = { s: rec ? rec.s.slice() : Core.defaultScores(), note: rec ? rec.note : "" };
+      }
+      ui.sheet = { date, run: "all", classId, draft };
+      layer.innerHTML = sheetBothHtml(date, dayRuns, cls, draft);
+      document.body.classList.add("modal-open");
+      return;
+    }
+    const run = RUNS.find((r) => r.key === runKey) || RUNS[0];
     const rec = Core.getRecord(state, date, runKey, classId);
     const draft = {
       s: rec ? rec.s.slice() : Core.defaultScores(),
@@ -4230,6 +4545,35 @@ ${wbRels}
 
   function refreshSheet() {
     if (!ui.sheet) return;
+    if (ui.sheet.run === "all") {
+      const dayRuns = Core.runsForDate(ui.sheet.date);
+      const totals = dayRuns.map((r) => ui.sheet.draft[r.key].s.reduce((a, b) => a + b, 0));
+      const total = totals.reduce((a, b) => a + b, 0);
+      const maxAll = RUN_MAX * dayRuns.length;
+      const totalEl = document.getElementById("sheet-total");
+      const subEl = document.getElementById("sheet-sub");
+      if (totalEl) {
+        totalEl.textContent = total;
+        totalEl.classList.toggle("low", total < maxAll);
+      }
+      if (subEl) {
+        subEl.textContent = totals.every((t) => t === RUN_MAX)
+          ? `上午 ${totals[0]} 分 · 下午 ${totals[1]} 分 · 满分`
+          : `上午 ${totals[0]} 分 · 下午 ${totals[1]} 分${total < maxAll ? `（已扣 ${maxAll - total} 分）` : ""}`;
+      }
+      dayRuns.forEach((r, idx) => {
+        const el = layer.querySelector(`[data-total="${r.key}"]`);
+        if (el) {
+          el.textContent = `${totals[idx]} / ${RUN_MAX}`;
+          el.classList.toggle("low", totals[idx] < RUN_MAX);
+        }
+      });
+      layer.querySelectorAll(".bopt").forEach((btn) => {
+        const on = ui.sheet.draft[btn.dataset.run].s[Number(btn.dataset.i)] === Number(btn.dataset.v);
+        btn.classList.toggle("on", on);
+      });
+      return;
+    }
     const total = ui.sheet.draft.s.reduce((a, b) => a + b, 0);
     const totalEl = document.getElementById("sheet-total");
     const subEl = document.getElementById("sheet-sub");
@@ -4253,9 +4597,44 @@ ${wbRels}
     return null;
   }
 
+  function nextUnrecordedBoth(date, currentId) {
+    const dayRuns = Core.runsForDate(date);
+    const index = CLASSES.findIndex((c) => c.id === currentId);
+    for (let step = 1; step <= CLASSES.length; step += 1) {
+      const cls = CLASSES[(index + step) % CLASSES.length];
+      const done = dayRuns.every((run) => Core.getRecord(state, date, run.key, cls.id));
+      if (!done) return cls;
+    }
+    return null;
+  }
+
   function saveSheet(andNext) {
     if (!ui.sheet) return;
     const current = ui.sheet;
+    if (current.run === "all") {
+      const dayRuns = Core.runsForDate(current.date);
+      for (const r of dayRuns) {
+        if (current.draft[r.key]) Core.setRecord(state, current.date, r.key, current.classId, current.draft[r.key]);
+      }
+      persist();
+      if (andNext) {
+        const next = nextUnrecordedBoth(current.date, current.classId);
+        if (next) {
+          render(true);
+          openSheet(current.date, "all", next.id);
+          toast("已保存，继续下一个班");
+          return;
+        }
+        closeLayer();
+        render(true);
+        toast("已保存，13 个班的上午、下午都记完了");
+        return;
+      }
+      closeLayer();
+      render(true);
+      toast("已保存（上午、下午）");
+      return;
+    }
     Core.setRecord(state, current.date, current.run, current.classId, current.draft);
     persist();
     if (andNext) {
@@ -4277,7 +4656,30 @@ ${wbRels}
   }
 
   function fillAll(date, runKey) {
-    if (!Core.runsForDate(date).some((run) => run.key === runKey)) {
+    const fillDayRuns = Core.runsForDate(date);
+    if (runKey === "all" && fillDayRuns.length !== 2) {
+      runKey = fillDayRuns[0] ? fillDayRuns[0].key : runKey;
+    }
+    if (runKey === "all") {
+      let n = 0;
+      for (const cls of CLASSES) {
+        for (const run of fillDayRuns) {
+          if (!Core.getRecord(state, date, run.key, cls.id)) {
+            Core.setRecord(state, date, run.key, cls.id, { s: Core.defaultScores(), note: "" });
+            n += 1;
+          }
+        }
+      }
+      if (!n) {
+        toast("13 个班的上午、下午都已经记过了");
+        return;
+      }
+      persist();
+      render();
+      toast(`已补记 ${n} 次，每次满分 8 分`);
+      return;
+    }
+    if (!fillDayRuns.some((run) => run.key === runKey)) {
       toast("这个时段没有跑操");
       return;
     }
@@ -4528,21 +4930,6 @@ ${wbRels}
   }
 
   /* ---------------- 事件 ---------------- */
-  function openAppSwitch() {
-    const inSite = /\/paocao\//.test(location.pathname);
-    ui.sheet = null;
-    layer.innerHTML = `<div class="overlay center" data-close="1">
-      <div class="sw-card" role="dialog" aria-modal="true" aria-label="切换小程序">
-        <div class="sw-title">切换小程序</div>
-        <a class="sw-item current" href="./"><span class="sw-ic sw-ic-p">跑</span><span class="sw-tx"><b>跑操计分</b><em>当前</em></span></a>
-        ${inSite ? `<a class="sw-item" href="../ticheng/"><span class="sw-ic sw-ic-t">体</span><span class="sw-tx"><b>体测成绩</b><em>初一男生体测录入与评分</em></span></a>
-        <a class="sw-item" href="../"><span class="sw-ic sw-ic-h">⌂</span><span class="sw-tx"><b>工作小程序首页</b><em>两个入口 · 数据状态</em></span></a>` : ""}
-        <button class="sw-cancel" data-act="close-sheet">取消</button>
-      </div>
-    </div>`;
-    document.body.classList.add("modal-open");
-  }
-
   function onAppClick(event) {
     const el = event.target.closest("[data-act]");
     if (!el) return;
@@ -4550,7 +4937,6 @@ ${wbRels}
     const date = el.dataset.date || ui.date;
 
     switch (act) {
-      case "app-switch": openAppSwitch(); break;
       case "prev-date": moveDate(-1); break;
       case "next-date": moveDate(1); break;
       case "open-calendar": {
@@ -4609,6 +4995,14 @@ ${wbRels}
       refreshSheet();
       return;
     }
+    if (act === "bopt") {
+      if (!ui.sheet || ui.sheet.run !== "all") return;
+      const runKey = el.dataset.run;
+      if (!ui.sheet.draft[runKey]) return;
+      ui.sheet.draft[runKey].s[Number(el.dataset.i)] = Number(el.dataset.v);
+      refreshSheet();
+      return;
+    }
     if (act === "save") { saveSheet(false); return; }
     if (act === "save-next") { saveSheet(true); return; }
   }
@@ -4617,6 +5011,11 @@ ${wbRels}
     if (!ui.sheet) return;
     if (event.target.id === "sheet-note") {
       ui.sheet.draft.note = event.target.value.slice(0, 80);
+      return;
+    }
+    const m = /^sheet-note-(am|pm)$/.exec(event.target.id || "");
+    if (m && ui.sheet.run === "all" && ui.sheet.draft[m[1]]) {
+      ui.sheet.draft[m[1]].note = event.target.value.slice(0, 80);
     }
   }
 
