@@ -9,10 +9,12 @@
 <meta name="apple-mobile-web-app-title" content="签到">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#f4f1e9">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f1e9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1412" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png?202612231829">
-<link rel="icon" type="image/png" href="icon-192.png?202612231829">
+<link rel="apple-touch-icon" href="icon-180.png?202612231836">
+<link rel="icon" type="image/png" href="icon-192.png?202612231836">
 <title>签到 · 体育课与课间操出勤</title>
 <style>
 :root{
@@ -380,6 +382,58 @@ nav button.on{color:var(--green)}
   background:rgba(27,42,36,.94);color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;
   z-index:400;transition:.22s;pointer-events:none;max-width:86vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ---------- 夜间模式（跟随系统 外观） ---------- */
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0f1412;--paper-deep:#1a211e;--card:#171d1a;--ink:#e6ede8;--ink-soft:#c2cdc6;
+    --muted:#8c9a92;--muted-2:#6a7872;--line:#27312c;--line-strong:#37433d;
+    --green:#2f8f6d;--green-2:#3ba07c;--green-soft:#172a22;--green-pale:#14211b;
+    --blue:#5b9cc4;--blue-soft:#15242e;--amber:#d39b47;--amber-soft:#2b2316;
+    --red:#df7a6c;--red-soft:#2f1e1b;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.35),0 4px 12px rgba(0,0,0,.22);
+    --shadow-md:0 12px 32px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+  body{background:var(--paper);color:var(--ink)}
+  header{background:rgba(15,20,18,.92)}
+  .brand .pill{border-color:#4a3c1f}
+  .brand .pill.ok{border-color:#264436}
+  .chip.cls.on{background:#2b3732;border-color:#3c4a44;color:var(--ink)}
+  .chip.on.warn,.chip.warn.on{color:#1d1608}
+  .chip.warn:not(.on){background:var(--amber-soft);border-color:#4a3c1f;color:#e2c27e}
+  .btn.danger,.sheet-foot button.danger{border-color:#54332d}
+  .tip{border-color:#29445a;color:#9cc4de}
+  .notice{background:#282114;border-color:#4a3c1f;color:#e2c27e}
+  .notice b{color:#f0d79f}
+  nav{background:rgba(15,20,18,.94)}
+  .date-quick button.on{border-color:#2c4d3f}
+  .period-grid .period-chip em{color:#1d1608}
+  .tile.s-shi{border-color:#55451f}
+  .tile.s-bing{border-color:#29445a}
+  .tile.s-kuang{border-color:#54332d}
+  .tile.s-gong{border-color:#264436}
+  .tile .tflag{color:#101412}
+  .sheet-foot{background:rgba(15,20,18,.96)}
+  .mmask,.sw-mask{background:rgba(0,0,0,.62)}
+  .mopts button[data-v=""]{border-color:#264436}
+  .mopts button[data-v="shi"]{border-color:#55451f}
+  .mopts button[data-v="bing"]{border-color:#29445a}
+  .mopts button[data-v="kuang"]{border-color:#54332d}
+  .mopts button[data-v="gong"]{border-color:#264436}
+  .mopts button.on,.period-chip.on,.chip.on,.btn.primary,.btn.blue,.sheet-foot button.primary,.periods-input button,.exempt-row button.on{color:#fff}
+  .margin-note{border-color:#264436}
+  .margin-note.warn{border-color:#55451f;color:#e2c27e}
+  .margin-note.bad{border-color:#54332d}
+  .sw{background:#3a463f}
+  .sw::after{background:#eef2ef}
+  .sw-item{background:var(--card)}
+  .sw-item.current{background:var(--green-pale);border-color:var(--green)}
+  .hero{box-shadow:0 10px 26px rgba(0,0,0,.4)}
+  .toast{background:rgba(42,56,50,.96);color:#eef3ef}
+  input,select{color-scheme:dark}
+  input::placeholder{color:var(--muted-2)}
+}
+
 </style>
 </head>
 <body>
@@ -420,7 +474,7 @@ nav button.on{color:var(--green)}
 
 <div class="toast" id="toast"></div>
 <script>
-window.BUILD = "2026-12-23 18:29";
+window.BUILD = "2026-12-23 18:36";
 </script>
 <script>
 /* 签到 · 核心逻辑（纯函数，可在 node / 浏览器里直接跑）
