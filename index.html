@@ -41,6 +41,8 @@ main{padding:18px 16px 0;display:flex;flex-direction:column;gap:12px;}
 .tool-main b{display:block;font-size:17px;}
 .tool-main span{display:block;font-size:12px;color:var(--muted);margin-top:3px;}
 .tool-main em{display:block;font-style:normal;font-size:11px;color:var(--green2);margin-top:6px;}
+.tool-main em.bak{margin-top:2px;}
+.tool-main em.bak.warn{color:#b37a1c;font-weight:600;}
 .arrow{color:#c3cec7;font-size:22px;flex:none;}
 .note{margin:18px 6px 0;font-size:11px;line-height:1.7;color:var(--muted);text-align:center;}
 .foot{margin-top:6px;text-align:center;font-size:10.5px;color:#a3afa7;}
@@ -52,6 +54,7 @@ main{padding:18px 16px 0;display:flex;flex-direction:column;gap:12px;}
   .arrow{color:#3d4a44;}
   .foot{color:#5d6b64;}
   .tool-main em{color:#4fb08a;}
+  .tool-main em.bak.warn{color:#e2b25a;}
 }
 </style>
 </head>
@@ -62,50 +65,82 @@ main{padding:18px 16px 0;display:flex;flex-direction:column;gap:12px;}
   <div class="sub">跑操 · 体测 · 签到</div>
 </div>
 <main>
-  <a class="tool" href="./paocao/">
+  <a class="tool" href="./paocao/#/settings">
     <span class="ic run">跑</span>
-    <span class="tool-main"><b>跑操计分</b><span>每日记分（上午+下午一起填）· 日报 / 周报 / 排名</span><em id="statRun">读取中…</em></span>
+    <span class="tool-main"><b>跑操计分</b><span>每日记分（上午+下午一起填）· 日报 / 周报 / 排名</span><em id="statRun">读取中…</em><em class="bak" id="bakRun"></em></span>
     <span class="arrow">›</span>
   </a>
-  <a class="tool" href="./ticheng/">
+  <a class="tool" href="./ticheng/#data">
     <span class="ic test">体</span>
-    <span class="tool-main"><b>体测成绩</b><span>三年六学期 · 国标体测 + 体育中考（必考/抽考/选考）</span><em id="statTest">读取中…</em></span>
+    <span class="tool-main"><b>体测成绩</b><span>三年六学期 · 国标体测 + 体育中考（必考/抽考/选考）</span><em id="statTest">读取中…</em><em class="bak" id="bakTest"></em></span>
     <span class="arrow">›</span>
   </a>
-  <a class="tool" href="./qiandao/">
+  <a class="tool" href="./qiandao/#data">
     <span class="ic sign">签</span>
-    <span class="tool-main"><b>签到</b><span>体育课 / 课间操出勤 · 按中考过程性考核自动折算 1 分 · 公示表</span><em id="statSign">读取中…</em></span>
+    <span class="tool-main"><b>签到</b><span>体育课 / 课间操出勤 · 按中考过程性考核自动折算 1 分 · 公示表</span><em id="statSign">读取中…</em><em class="bak" id="bakSign"></em></span>
     <span class="arrow">›</span>
   </a>
   <p class="note">成绩只保存在这台手机，不上传网络。<br>请定期在各自页面里「设置 / 数据 → 导出备份」，存到 iCloud 或微信收藏。</p>
-  <p class="foot">工作小程序 · v2026-12-23 18:41</p>
+  <p class="foot">工作小程序 · v2026-12-24 08:05</p>
 </main>
 <script>
 (function () {
   function read(key) { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; } }
+  function raw(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function daysSince(ts) {
+    if (ts == null || ts === "") return null;
+    var d = new Date(typeof ts === "number" ? ts : String(ts));
+    if (isNaN(d.getTime())) return null;
+    var a = new Date(); a.setHours(0,0,0,0);
+    var b = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    return Math.max(0, Math.round((a - b) / 86400000));
+  }
+  function setBackup(id, ts, hasData) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (!hasData) { el.textContent = ""; el.className = "bak"; return; }
+    var n = daysSince(ts);
+    if (n === null) {
+      el.textContent = "⚠ 尚未备份 · 建议立刻导出一次";
+      el.className = "bak warn";
+    } else if (n > 14) {
+      el.textContent = "⚠ 上次备份 " + n + " 天前 · 记得更新";
+      el.className = "bak warn";
+    } else if (n === 0) {
+      el.textContent = "✓ 今天已备份";
+      el.className = "bak";
+    } else {
+      el.textContent = "✓ 上次备份 " + n + " 天前";
+      el.className = "bak";
+    }
+  }
 
   var runEl = document.getElementById("statRun");
   var run = read("paocao.state.v1");
-  if (run && run.runs) {
+  var hasRun = !!(run && run.runs && Object.keys(run.runs).length);
+  var hasRunDay = !!(run && run.days && Object.keys(run.days).length);
+  if (hasRun) {
     var keys = Object.keys(run.runs);
-    if (keys.length) {
-      var dates = keys.map(function (k) { return k.split("|")[0]; }).sort();
-      runEl.textContent = "已记录 " + keys.length + " 次 · 最近 " + dates[dates.length - 1].slice(5);
-    } else runEl.textContent = "还没有记录";
+    var dates = keys.map(function (k) { return k.split("|")[0]; }).sort();
+    runEl.textContent = "已记录 " + keys.length + " 次 · 最近 " + dates[dates.length - 1].slice(5);
   } else runEl.textContent = "还没有记录";
+  var bat = raw("paocao.backup.at");
+  setBackup("bakRun", bat === null ? null : Number(bat), hasRun || hasRunDay);
 
   var testEl = document.getElementById("statTest");
   var test = read("ticheng-v1");
-  if (test && test.students) {
-    testEl.textContent = test.students.length ? "已录入 " + test.students.length + " 人" : "还没有数据";
-  } else testEl.textContent = "还没有数据";
+  var hasTest = !!(test && test.students && test.students.length);
+  testEl.textContent = hasTest ? "已录入 " + test.students.length + " 人" : "还没有数据";
+  setBackup("bakTest", test && test.settings ? test.settings.lastBackup : null, hasTest);
 
   var signEl = document.getElementById("statSign");
   var sign = read("qiandao-v1");
-  if (sign && sign.roster && sign.roster.length) {
+  var hasSign = !!(sign && sign.roster && sign.roster.length);
+  if (hasSign) {
     var ns = sign.sessions ? Object.keys(sign.sessions).length : 0;
     signEl.textContent = sign.roster.length + " 人 · 已录 " + ns + " 场考勤";
   } else signEl.textContent = "还没有名单（从体测 JSON 导入）";
+  setBackup("bakSign", sign && sign.settings ? sign.settings.lastBackup : null, hasSign);
 })();
 
 if ("serviceWorker" in navigator) {
