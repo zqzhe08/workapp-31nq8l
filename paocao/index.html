@@ -14,8 +14,8 @@
 <meta name="format-detection" content="telephone=no">
 <title>跑操计分 · 初一体育部</title>
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icon-180.png?202612240805">
-<link rel="icon" type="image/png" href="./icon-192.png?202612240805">
+<link rel="apple-touch-icon" href="./icon-180.png?202612240819">
+<link rel="icon" type="image/png" href="./icon-192.png?202612240819">
 <style>
 :root {
   --green: #1b5e46;
@@ -111,11 +111,52 @@ svg {
   padding-bottom: calc(30px + env(safe-area-inset-bottom));
 }
 
+/* ---------------- 统一顶栏（与签到 / 体测完全一致） ---------------- */
+.topbar{position:sticky;top:0;z-index:25;background:rgba(244,241,233,.94);backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);padding:calc(8px + env(safe-area-inset-top)) 16px 8px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;height:40px}
+.brand .pills{margin-left:auto;display:flex;gap:5px;flex:none}
+.brand .pill{font-size:10px;padding:3px 7px;border-radius:999px;white-space:nowrap;
+  background:var(--amber-soft);color:var(--amber);border:1px solid #eeddb8}
+.brand .pill.ok{background:var(--green-soft);color:var(--green);border-color:#cfe0d6}
+.app-switch{display:flex;align-items:center;gap:8px;min-width:0;height:40px;padding:0 9px 0 7px;border-radius:14px;
+  border:1px solid var(--line);background:var(--card);font:inherit;color:inherit;text-align:left;cursor:pointer;
+  box-shadow:0 2px 8px rgba(20,50,35,.05)}
+.app-switch:active{opacity:.7}
+.app-switch .app-ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;flex:none}
+.app-ic-q{background:linear-gradient(150deg,#3d7ca3,#2a5573)}
+.app-ic-t{background:linear-gradient(150deg,#c08a3e,#8a5a1c)}
+.app-ic-p{background:linear-gradient(150deg,#2c7a5b,#17513b)}
+.app-tx{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+.app-tx b{font-size:16px;font-weight:700;letter-spacing:.3px;white-space:nowrap}
+.app-tx .sub2{display:block;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px;margin-top:1px}
+.app-switch .caret{font-size:9px;color:var(--muted);margin-top:1px;flex:none}
+.sw-modal{position:fixed;inset:0;z-index:300;display:none;align-items:flex-end;justify-content:center}
+.sw-modal.on{display:flex}
+.sw-mask{position:absolute;inset:0;background:rgba(15,25,20,.45);backdrop-filter:blur(2px)}
+.sw-card{position:relative;width:min(100%,430px);background:var(--card);border-radius:22px 22px 0 0;
+  padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+.sw-title{font-size:12.5px;color:var(--muted);font-weight:600;margin:2px 4px 10px}
+.sw-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;border:1px solid var(--line);
+  margin-bottom:8px;text-decoration:none;color:inherit;background:var(--card)}
+.sw-item:active{background:var(--line-soft)}
+.sw-item.current{border-color:var(--green);background:var(--green-soft)}
+.sw-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:17px;color:#fff;flex:none}
+.sw-ic-q{background:linear-gradient(150deg,#3d7ca3,#2a5573)}
+.sw-ic-t{background:linear-gradient(150deg,#c08a3e,#8a5a1c)}
+.sw-ic-p{background:linear-gradient(150deg,#2c7a5b,#17513b)}
+.sw-ic-h{background:linear-gradient(150deg,#5a6b80,#3d4a5a)}
+.sw-tx{flex:1;min-width:0}
+.sw-tx b{display:block;font-size:15.5px}
+.sw-tx em{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:2px}
+.sw-cancel{width:100%;padding:12px;border-radius:13px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);font-size:15px}
+
 /* ---------------- hero ---------------- */
 .hero {
   position: relative;
   overflow: hidden;
-  padding: calc(env(safe-area-inset-top) + 16px) 22px 48px;
+  padding: 20px 22px 34px;
   background: linear-gradient(150deg, #14493a 0%, #1b5e46 52%, #2f7d5d 100%);
   border-radius: 0 0 32px 32px;
   color: #fff;
@@ -143,41 +184,10 @@ svg {
   gap: 12px;
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12.5px;
-  letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.brand-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #d4e8a8;
-  box-shadow: 0 0 0 4px rgba(212, 232, 168, 0.16);
-}
-
-.avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 600;
-  backdrop-filter: blur(6px);
-}
-
 .hero h1 {
   position: relative;
   z-index: 1;
-  margin-top: 20px;
+  margin-top: 0;
   font-size: 31px;
   line-height: 1.1;
   letter-spacing: -0.01em;
@@ -701,12 +711,12 @@ svg {
 /* ---------------- detail head ---------------- */
 .detail-head {
   position: sticky;
-  top: 0;
+  top: calc(57px + env(safe-area-inset-top));
   z-index: 20;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: calc(env(safe-area-inset-top) + 8px) 14px 8px;
+  padding: 8px 14px;
   background: rgba(242, 245, 241, 0.9);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -2068,11 +2078,42 @@ a.tab {
   input, select { color-scheme: dark; }
 }
 
+@media (prefers-color-scheme: dark) {
+  .topbar{background:rgba(15,20,18,.92);border-bottom-color:var(--line)}
+  .app-switch{box-shadow:none}
+  .brand .pill{border-color:#4a3c1f}
+  .brand .pill.ok{border-color:#264436}
+  .sw-cancel{background:var(--card);color:var(--ink)}
+}
+
 </style>
 </head>
 <body>
+<header class="topbar">
+  <div class="brand">
+    <button class="app-switch" id="appSwitch" aria-label="切换小程序" title="点这里切换小程序">
+      <span class="app-ic app-ic-p">跑</span>
+      <span class="app-tx"><b>跑操计分</b><span class="sub2" id="brandSub">2026级 · 初一体育部</span></span>
+      <span class="caret">▾</span>
+    </button>
+    <span class="pills">
+      <span class="pill" id="cacheTag" title="页面已存到手机，可离线打开">检测缓存…</span>
+    </span>
+  </div>
+</header>
 <div id="app"></div>
 <div id="layer"></div>
+<div class="sw-modal" id="swModal" aria-hidden="true">
+  <div class="sw-mask" data-close="1"></div>
+  <div class="sw-card" role="dialog" aria-modal="true" aria-label="切换小程序">
+    <div class="sw-title">切换小程序</div>
+    <a class="sw-item current" href="./"><span class="sw-ic sw-ic-p">跑</span><span class="sw-tx"><b>跑操计分</b><em>当前 · 每日跑操记分</em></span></a>
+    <a class="sw-item" id="swTicheng" href="../ticheng/"><span class="sw-ic sw-ic-t">体</span><span class="sw-tx"><b>体测成绩</b><em>国标体测 + 体育中考</em></span></a>
+    <a class="sw-item" id="swQian" href="../qiandao/"><span class="sw-ic sw-ic-q">签</span><span class="sw-tx"><b>签到</b><em>体育课 / 课间操出勤</em></span></a>
+    <a class="sw-item" id="swHome" href="../"><span class="sw-ic sw-ic-h">⌂</span><span class="sw-tx"><b>工作小程序首页</b><em>三个入口 · 数据状态</em></span></a>
+    <button class="sw-cancel" id="swCancel">取消</button>
+  </div>
+</div>
 <noscript><p style="padding:24px;font-family:sans-serif">请开启 Safari 的 JavaScript 后再使用。</p></noscript>
 <script>
 window.__DATA__ = {"meta":{"appName":"跑操计分","title":"2026级体育部跑操计分表","grade":"初一","department":"体育部","termStart":"2026-09-01","termEnd":"2027-01-31","version":"1.10.0"},"runs":[{"key":"am","name":"上午","label":"上午跑操","short":"上午"},{"key":"pm","name":"下午","label":"下午跑操","short":"下午"}],"classes":[{"id":"c01","no":1,"name":"初一1班"},{"id":"c02","no":2,"name":"初一2班"},{"id":"c03","no":3,"name":"初一3班"},{"id":"c04","no":4,"name":"初一4班"},{"id":"c05","no":5,"name":"初一5班"},{"id":"c06","no":6,"name":"初一6班"},{"id":"c07","no":7,"name":"初一7班"},{"id":"c08","no":8,"name":"初一8班"},{"id":"c09","no":9,"name":"初一9班"},{"id":"c10","no":10,"name":"初一10班"},{"id":"c11","no":11,"name":"初一11班"},{"id":"c12","no":12,"name":"初一12班"},{"id":"c13","no":13,"name":"初一13班"}],"items":[{"key":"assemble","name":"集合整队","short":"整队","max":2,"options":[2,0],"hint":"按时完成 2；超时 0（42 分前）"},{"key":"discipline","name":"跑操纪律","short":"纪律","max":2,"options":[2,1,0],"hint":"无嬉笑打闹 2；偶有说笑 1；打闹乱队 0"},{"key":"slogan","name":"跑操口号","short":"口号","max":2,"options":[2,0],"hint":"洪亮整齐 2；声音偏小 0"},{"key":"straggle","name":"掉队情况","short":"掉队","max":2,"options":[2,1,0],"hint":"无人掉队 2；1—3 人 1；3 人以上 0"}],"holidays":[{"date":"2026-09-25","name":"中秋节"},{"date":"2026-09-26","name":"中秋节"},{"date":"2026-09-27","name":"中秋节"},{"date":"2026-10-01","name":"国庆节"},{"date":"2026-10-02","name":"国庆节"},{"date":"2026-10-03","name":"国庆节"},{"date":"2026-10-04","name":"国庆节"},{"date":"2026-10-05","name":"国庆节"},{"date":"2026-10-06","name":"国庆节"},{"date":"2026-10-07","name":"国庆节"},{"date":"2027-01-01","name":"元旦"},{"date":"2027-01-02","name":"元旦"},{"date":"2027-01-03","name":"元旦"}],"runsByWeekday":{"0":[],"1":["pm"],"2":["am","pm"],"3":["am","pm"],"4":["am","pm"],"5":["am","pm"],"6":[]}};
@@ -3946,11 +3987,7 @@ ${wbRels}
 
     return `<div class="shell">
       <header class="hero">
-        <div class="hero-top">
-          <div class="brand"><span class="brand-dot"></span>2026级 · 初一体育部</div>
-          <button class="avatar" data-act="goto-settings" aria-label="设置">${esc(avatarChar())}</button>
-        </div>
-        <h1>跑操计分</h1>
+        <h1>今日跑操</h1>
         <div class="hero-sub">${dayTag(date)} · ${dayRuns.length ? `当日满分 ${dayRuns.length * Core.RUN_MAX} 分` : "每次 8 分"}</div>
         <div class="datebar">
           <button class="date-arrow" data-act="prev-date" aria-label="上一个跑操日" ${prev ? "" : "disabled"}>‹</button>
@@ -4287,7 +4324,7 @@ ${wbRels}
   function viewSummary(route) {
     const isTerm = route.mode === "term";
     return `<div class="shell">
-      ${pageHead("汇总", isTerm ? "本学期累计与排名" : "周报与排名", `<button class="avatar" style="background:var(--green-soft);color:var(--green);border:0" data-act="goto-settings">${esc(avatarChar())}</button>`)}
+      ${pageHead("汇总", isTerm ? "本学期累计与排名" : "周报与排名", "")}
       <div class="page">
         <div class="seg">
           <button class="${isTerm ? "" : "on"}" data-act="summary-mode" data-mode="week">周报</button>
@@ -5180,12 +5217,49 @@ ${wbRels}
     window.addEventListener("hashchange", () => render());
   }
 
+  /* ---------------- 统一顶栏：离线缓存状态 / 切换小程序 ---------------- */
+  function setCacheTag(ok, text) {
+    const t = document.getElementById("cacheTag"); if (!t) return;
+    t.textContent = text;
+    t.classList.toggle("ok", ok);
+    t.title = ok ? "整页已存到手机，断网也能打开" : "还没缓存好：保持这个页面打开几秒，或重新连一次";
+  }
+  function checkCache() {
+    if (!("caches" in window)) { setCacheTag(false, "不能离线"); return; }
+    caches.keys().then((keys) => {
+      if (!keys.length) { setCacheTag(false, "未缓存"); return; }
+      return Promise.all(keys.map((k) => caches.open(k).then((c) => c.match("./index.html").then((hit) => !!hit))));
+    }).then((arr) => setCacheTag(arr.some(Boolean), arr.some(Boolean) ? "✓ 已离线可用" : "未缓存"))
+      .catch(() => setCacheTag(false, "未缓存"));
+  }
+  function initTopbar() {
+    const modal = document.getElementById("swModal");
+    const inSite = /\/paocao\//.test(location.pathname);
+    if (modal) {
+      if (!inSite) {
+        ["swTicheng", "swQian", "swHome"].forEach((id) => { const a = document.getElementById(id); if (a) a.style.display = "none"; });
+      }
+      const close = () => { modal.classList.remove("on"); modal.setAttribute("aria-hidden", "true"); };
+      const open = () => { modal.classList.add("on"); modal.setAttribute("aria-hidden", "false"); };
+      const btn = document.getElementById("appSwitch"); if (btn) btn.onclick = open;
+      const c = document.getElementById("swCancel"); if (c) c.onclick = close;
+      const mask = modal.querySelector(".sw-mask"); if (mask) mask.onclick = close;
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+    }
+    checkCache();
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.ready.then(() => setTimeout(checkCache, 600)).catch(() => {});
+      navigator.serviceWorker.addEventListener("controllerchange", () => setTimeout(checkCache, 600));
+    }
+  }
+
   /* ---------------- 启动 ---------------- */
   if (!location.hash) {
     history.replaceState(null, "", `#/today/${ui.date}`);
   }
   bind();
   render();
+  initTopbar();
 
   /* 离线缓存由工具箱统一处理 */
 })();
