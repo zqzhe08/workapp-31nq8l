@@ -14,8 +14,8 @@
 <meta name="format-detection" content="telephone=no">
 <title>跑操计分 · 初一体育部</title>
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icon-180.png?202612231841">
-<link rel="icon" type="image/png" href="./icon-192.png?202612231841">
+<link rel="apple-touch-icon" href="./icon-180.png?202612240805">
+<link rel="icon" type="image/png" href="./icon-192.png?202612240805">
 <style>
 :root {
   --green: #1b5e46;
@@ -1962,6 +1962,10 @@ a.tab {
   }
 }
 
+
+.toast.has-act { display: flex; align-items: center; gap: 10px; pointer-events: auto; padding: 10px 12px 10px 16px; border-radius: 16px; }
+.toast.has-act .undo-btn { border: 0; background: var(--green); color: #fff; font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+
 /* ---------------- 夜间模式（跟随系统 外观） ---------------- */
 @media (prefers-color-scheme: dark) {
   :root {
@@ -3751,6 +3755,39 @@ ${wbRels}
     toastTimer = setTimeout(() => el.remove(), 2400);
   }
 
+  /* ---------- 撤销上一步（保存 / 补记满分 / 不跑操） ---------- */
+  let undoSnap = null;
+  function pushUndo() {
+    try { undoSnap = JSON.parse(JSON.stringify(state)); } catch (e) { undoSnap = null; }
+  }
+  function showUndoToast(message) {
+    const old = document.querySelector(".toast");
+    if (old) old.remove();
+    const el = document.createElement("div");
+    el.className = "toast has-act";
+    const span = document.createElement("span");
+    span.textContent = message;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "undo-btn";
+    btn.textContent = "撤销";
+    btn.onclick = undoLast;
+    el.appendChild(span);
+    el.appendChild(btn);
+    document.body.appendChild(el);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.remove(), 7000);
+  }
+  function undoLast() {
+    if (!undoSnap) return;
+    state = JSON.parse(JSON.stringify(undoSnap));
+    undoSnap = null;
+    closeLayer();
+    persist();
+    render(true);
+    toast("已撤销上一步");
+  }
+
   function dayTag(date) {
     if (date === TODAY) return "今天";
     if (date < TODAY) return "补录";
@@ -4720,6 +4757,7 @@ ${wbRels}
   function saveSheet(andNext) {
     if (!ui.sheet) return;
     const current = ui.sheet;
+    pushUndo();
     if (current.run === "all") {
       const dayRuns = Core.runsForDate(current.date);
       for (const r of dayRuns) {
@@ -4731,17 +4769,17 @@ ${wbRels}
         if (next) {
           render(true);
           openSheet(current.date, "all", next.id);
-          toast("已保存，继续下一个班");
+          showUndoToast("已保存，继续下一个班");
           return;
         }
         closeLayer();
         render(true);
-        toast("已保存，13 个班的上午、下午都记完了");
+        showUndoToast("已保存，13 个班的上午、下午都记完了");
         return;
       }
       closeLayer();
       render(true);
-      toast("已保存（上午、下午）");
+      showUndoToast("已保存（上午、下午）");
       return;
     }
     Core.setRecord(state, current.date, current.run, current.classId, current.draft);
@@ -4751,17 +4789,17 @@ ${wbRels}
       if (next) {
         render(true);
         openSheet(current.date, current.run, next.id);
-        toast("已保存，继续下一个班");
+        showUndoToast("已保存，继续下一个班");
         return;
       }
       closeLayer();
       render(true);
-      toast("已保存，本时段 13 个班都记完了");
+      showUndoToast("已保存，本时段 13 个班都记完了");
       return;
     }
     closeLayer();
     render(true);
-    toast("已保存");
+    showUndoToast("已保存");
   }
 
   function fillAll(date, runKey) {
@@ -4771,6 +4809,7 @@ ${wbRels}
     }
     if (runKey === "all") {
       let n = 0;
+      pushUndo();
       for (const cls of CLASSES) {
         for (const run of fillDayRuns) {
           if (!Core.getRecord(state, date, run.key, cls.id)) {
@@ -4785,7 +4824,7 @@ ${wbRels}
       }
       persist();
       render();
-      toast(`已补记 ${n} 次，每次满分 8 分`);
+      showUndoToast(`已补记 ${n} 次，每次满分 8 分`);
       return;
     }
     if (!fillDayRuns.some((run) => run.key === runKey)) {
@@ -4797,6 +4836,7 @@ ${wbRels}
       toast("13 个班都已经记过了");
       return;
     }
+    pushUndo();
     for (const cls of missing) {
       Core.setRecord(state, date, runKey, cls.id, {
         s: Core.defaultScores(),
@@ -4805,22 +4845,24 @@ ${wbRels}
     }
     persist();
     render();
-    toast(`已补记 ${missing.length} 个班，均为满分 8 分`);
+    showUndoToast(`已补记 ${missing.length} 个班，均为满分 8 分`);
   }
 
   function requestNoRun(date, noRun) {
     if (!noRun) {
+      pushUndo();
       Core.setNoRun(state, date, false);
       persist();
       render();
-      toast("已恢复跑操");
+      showUndoToast("已恢复跑操");
       return;
     }
     const apply = () => {
+      pushUndo();
       Core.setNoRun(state, date, true);
       persist();
       render();
-      toast("已标记今天不跑操");
+      showUndoToast("已标记今天不跑操");
     };
     if (hasSchoolRecords(date)) {
       confirmDialog({
