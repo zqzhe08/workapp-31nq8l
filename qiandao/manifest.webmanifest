@@ -11,22 +11,22 @@
  "lang": "zh-CN",
  "icons": [
   {
-   "src": "icon-180.png?202612240825",
+   "src": "icon-180.png?202612240836",
    "sizes": "180x180",
    "type": "image/png"
   },
   {
-   "src": "icon-192.png?202612240825",
+   "src": "icon-192.png?202612240836",
    "sizes": "192x192",
    "type": "image/png"
   },
   {
-   "src": "icon-512.png?202612240825",
+   "src": "icon-512.png?202612240836",
    "sizes": "512x512",
    "type": "image/png"
   },
   {
-   "src": "icon-maskable-512.png?202612240825",
+   "src": "icon-maskable-512.png?202612240836",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
