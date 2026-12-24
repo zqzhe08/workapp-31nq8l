@@ -13,8 +13,8 @@
 <meta name="theme-color" content="#f4f1e9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1412" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png?202612240825">
-<link rel="icon" type="image/png" href="icon-192.png?202612240825">
+<link rel="apple-touch-icon" href="icon-180.png?202612240836">
+<link rel="icon" type="image/png" href="icon-192.png?202612240836">
 <title>签到 · 体育课与课间操出勤</title>
 <style>
 :root{
@@ -537,11 +537,73 @@ nav button.on{color:var(--green)}
   .sw-item{background:var(--card)}
   .sw-item.current{background:var(--green-pale);border-color:var(--green)}
   .app-switch{box-shadow:none}
+  .btag.pos{border-color:#264436}
+  .btag.neg{border-color:#54332d}
   .hero{box-shadow:0 10px 26px rgba(0,0,0,.4)}
   .toast{background:rgba(42,56,50,.96);color:#eef3ef}
   input,select{color-scheme:dark}
   input::placeholder{color:var(--muted-2)}
 }
+
+/* ---------- 课堂表现 ---------- */
+.mcard{max-height:88vh;overflow-y:auto}
+.tbeh{position:absolute;top:0;left:0;display:flex;gap:2px;padding:2px 3px;font-size:9px;line-height:1;pointer-events:none}
+.tbeh em{font-style:normal;font-weight:700;padding:1px 3px;border-radius:5px}
+.tbeh .bp{background:var(--green-soft);color:var(--green)}
+.tbeh .bn{background:var(--red-soft);color:var(--red)}
+.batch-bar button.beh{color:var(--red);background:var(--red-soft);border-color:transparent;flex:1.15}
+.beh-sec{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
+.beh-hd{display:flex;align-items:baseline;gap:8px;margin-bottom:7px}
+.beh-hd b{font-size:14.5px}
+.beh-hd small{font-size:10.5px;color:var(--muted)}
+.beh-lv{display:flex;align-items:center;gap:5px;margin-bottom:7px;flex-wrap:wrap}
+.beh-lv>span{font-size:11px;color:var(--muted);margin-right:2px}
+.beh-lv button{padding:4px 9px;border-radius:999px;border:1px solid var(--line-strong);background:var(--card);color:var(--muted);font-size:11.5px;font-weight:500}
+.beh-lv button.on{background:var(--amber-soft);border-color:var(--amber);color:var(--amber);font-weight:700}
+.beh-groups{display:flex;flex-direction:column;gap:8px}
+.beh-gh{display:flex;align-items:baseline;gap:6px;margin-bottom:4px}
+.beh-gh span{font-size:11.5px;font-weight:700;color:var(--ink-soft)}
+.beh-gh small{font-size:10px;color:var(--muted-2)}
+.beh-chips{display:flex;flex-wrap:wrap;gap:5px}
+.btag{padding:6px 10px;border-radius:999px;border:1px solid transparent;font-size:12.5px;font-weight:600;line-height:1.2}
+.btag:active{transform:scale(.97);opacity:.8}
+.btag.pos{background:var(--green-soft);color:var(--green);border-color:#cfe0d6}
+.btag.neg{background:var(--red-soft);color:var(--red);border-color:#e8c4bc}
+.beh-today{font-size:11px;color:var(--muted);margin:9px 2px 4px;font-weight:600}
+.beh-rows{display:flex;flex-direction:column;gap:4px}
+.beh-row{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.beh-row .bslot{font-size:10.5px;color:var(--muted);flex:none;min-width:32px}
+.beh-row .bmain{flex:1;min-width:0;display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px}
+.beh-row .bmain i,.beh-row .bmain small{font-style:normal;font-size:10.5px;color:var(--muted)}
+.beh-row .bmain i{color:var(--amber)}
+.bmini{border:0;background:none;color:var(--muted);font-size:11px;padding:4px 3px;flex:none}
+.bmini.del{color:var(--red);font-size:16px;padding:0 4px;line-height:1}
+.behtag{display:inline-block;font-style:normal;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;line-height:1.5;vertical-align:1px}
+.behtag.pos{background:var(--green-soft);color:var(--green)}
+.behtag.neg{background:var(--red-soft);color:var(--red)}
+.beh-sum{display:flex;gap:8px;margin-bottom:8px}
+.beh-sum .bs{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;box-shadow:var(--shadow-sm)}
+.beh-sum .bs b{display:block;font-size:21px;line-height:1.15;font-variant-numeric:tabular-nums}
+.beh-sum .bs span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.beh-note{margin:-2px 2px 9px}
+.brow{display:flex;align-items:stretch;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:6px;box-shadow:var(--shadow-sm);overflow:hidden}
+.bclick{flex:1;min-width:0;display:flex;align-items:center;gap:9px;padding:9px 10px;border:0;background:none;text-align:left;color:inherit}
+.bclick:active{background:var(--paper-deep)}
+.bic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.bic.pos{background:var(--green-soft);color:var(--green)}
+.bic.neg{background:var(--red-soft);color:var(--red)}
+.bmain{min-width:0;flex:1}
+.bclick .bmain>b{display:block;font-size:14px;font-weight:650}
+.bclick .bmain>b em{font-style:normal;font-weight:400;font-size:11px;color:var(--muted);margin-left:5px}
+.bclick .bmain>span{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:3px;font-size:11px;color:var(--muted)}
+.bclick .bmain small{font-size:11px;color:var(--muted)}
+.blv{font-style:normal;font-size:10px;padding:1px 5px;border-radius:999px;background:var(--amber-soft);color:var(--amber);font-weight:600}
+.blv.l3{background:var(--red-soft);color:var(--red)}
+.bdel{flex:none;border:0;border-left:1px solid var(--line);background:none;color:var(--muted-2);width:34px;font-size:18px;line-height:1;padding:0}
+.bdel:active{background:var(--red-soft);color:var(--red)}
+.rrow .rt .behtag{margin-right:2px}
+.rrow .rs.bpos{background:var(--green-soft);color:var(--green)}
+.rrow .rs.bneg{background:var(--red-soft);color:var(--red)}
 
 </style>
 </head>
@@ -586,7 +648,7 @@ nav button.on{color:var(--green)}
 
 <div class="toast" id="toast"></div>
 <script>
-window.BUILD = "2026-12-24 08:19";
+window.BUILD = "2026-12-24 08:36";
 </script>
 <script>
 /* 签到 · 核心逻辑（纯函数，可在 node / 浏览器里直接跑）
@@ -1125,19 +1187,35 @@ window.BUILD = "2026-12-24 08:19";
   var KEY = 'qiandao-v1';
   var TERMS = Q.TERMS;
   var TERM_ANCHOR = { '2026-1': '2026-12-23', '2026-2': '2027-04-15', '2027-1': '2027-11-15', '2027-2': '2028-04-15', '2028-1': '2028-11-15', '2028-2': '2029-04-15' };
+  /* 课堂表现标签：正向 + 需提醒（不计入考勤 / 中考过程性考核） */
+  var BEH_TAGS = [
+    { id: 'focus', label: '认真投入', kind: 'pos' },
+    { id: 'help', label: '帮助同学', kind: 'pos' },
+    { id: 'brave', label: '勇敢尝试', kind: 'pos' },
+    { id: 'progress', label: '进步明显', kind: 'pos' },
+    { id: 'talk', label: '讲话打闹', kind: 'neg' },
+    { id: 'ignore', label: '不听指令', kind: 'neg' },
+    { id: 'danger', label: '危险动作', kind: 'neg' },
+    { id: 'lazy', label: '不参与/拖延', kind: 'neg' },
+    { id: 'gear', label: '器材不当', kind: 'neg' },
+    { id: 'other', label: '其他', kind: 'neg' }
+  ];
+  var BEH_LEVEL = { 1: '轻微提醒', 2: '需要关注', 3: '涉及安全' };
 
   var state = {
     roster: [], rosterMeta: { importedAt: null, exportedAt: null, source: '' },
     sessions: {}, exempt: {}, settings: Q.defaultSettings(),
     timetables: Q.normalizeTimetables({}), calCustom: [],
+    behaviors: [],
     tab: 'roll', term: Q.currentTerm(),
     rollDate: todayStr(), rollMode: 'pe', rollPeriod: null,
-    logType: 'all',
+    logType: 'all', logView: 'att',
+    behKind: 'all', behCls: 'all',
     sumCls: 'all', sumFilter: 'all', sumQ: '', sumSort: 'risk',
     schedDate: todayStr(), schedMonth: todayStr().slice(0, 7),
     ttEditGroup: null, ttEditTerm: null
   };
-  var sheetState = { key: null, q: '', selMode: false, sel: {} };
+  var sheetState = { key: null, q: '', selMode: false, sel: {}, behLevel: 1 };
   function esc2(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
   /* ---------- 小工具 ---------- */
@@ -1179,7 +1257,7 @@ window.BUILD = "2026-12-24 08:19";
   function deepCopy(o) { return JSON.parse(JSON.stringify(o)); }
   /* 可撤销的整态快照（撤销上一次删除 / 批量修改等） */
   function snapshot() {
-    return { sessions: deepCopy(state.sessions), exempt: deepCopy(state.exempt), roster: deepCopy(state.roster), rosterMeta: deepCopy(state.rosterMeta) };
+    return { sessions: deepCopy(state.sessions), exempt: deepCopy(state.exempt), roster: deepCopy(state.roster), rosterMeta: deepCopy(state.rosterMeta), behaviors: deepCopy(state.behaviors) };
   }
   function restoreSnap(snap, after) {
     if (!snap) return;
@@ -1187,6 +1265,7 @@ window.BUILD = "2026-12-24 08:19";
     if (snap.exempt !== undefined) state.exempt = deepCopy(snap.exempt);
     if (snap.roster !== undefined) state.roster = deepCopy(snap.roster);
     if (snap.rosterMeta !== undefined) state.rosterMeta = deepCopy(snap.rosterMeta);
+    if (snap.behaviors !== undefined) state.behaviors = deepCopy(snap.behaviors);
     save(); render();
     if (after) after();
     toast('已撤销');
@@ -1209,6 +1288,103 @@ window.BUILD = "2026-12-24 08:19";
     return '异常 ' + st.abnormal + '（' + parts.join(' · ') + '）';
   }
 
+  /* ---------- 课堂表现（独立记录，不计入出勤率） ---------- */
+  function behTagDef(id) {
+    for (var i = 0; i < BEH_TAGS.length; i++) if (BEH_TAGS[i].id === id) return BEH_TAGS[i];
+    return null;
+  }
+  function behTagLabel(id) { var t = behTagDef(id); return t ? t.label : String(id || ''); }
+  function normalizeBehaviors(list) {
+    if (!Array.isArray(list)) return [];
+    var out = [], seen = {};
+    list.forEach(function (r) {
+      if (!r || typeof r !== 'object' || !r.date || !r.sid) return;
+      var td = behTagDef(r.tag) || behTagDef('other');
+      var id = String(r.id || ('b' + r.date + '-' + r.sid + '-' + Math.random().toString(36).slice(2, 6)));
+      if (seen[id]) id = id + '-' + Math.random().toString(36).slice(2, 5);
+      seen[id] = 1;
+      var lv = Number(r.level);
+      out.push({
+        id: id, date: String(r.date), type: r.type === 'recess' ? 'recess' : 'pe',
+        slot: r.slot == null ? '' : r.slot, group: String(r.group || ''),
+        sid: String(r.sid), name: String(r.name || ''), cls: Number(r.cls) || 0,
+        tag: td.id, kind: td.kind,
+        level: td.kind === 'neg' ? (lv === 2 || lv === 3 ? lv : 1) : 0,
+        note: String(r.note || '').slice(0, 120), at: String(r.at || '')
+      });
+    });
+    return out;
+  }
+  function stuById(sid) {
+    for (var i = 0; i < state.roster.length; i++) if (state.roster[i].id === sid) return state.roster[i];
+    return null;
+  }
+  function behaviorCountsOn(date, sid) {
+    var pos = 0, neg = 0;
+    state.behaviors.forEach(function (r) { if (r.date === date && r.sid === sid) { if (r.kind === 'pos') pos++; else neg++; } });
+    return { pos: pos, neg: neg };
+  }
+  function behaviorCountBySid(termKey) {
+    var map = {};
+    state.behaviors.forEach(function (r) {
+      if (termKey && Q.termOfDate(r.date) !== termKey) return;
+      if (!map[r.sid]) map[r.sid] = { pos: 0, neg: 0 };
+      if (r.kind === 'pos') map[r.sid].pos++; else map[r.sid].neg++;
+    });
+    return map;
+  }
+  function refreshBehUI(sid) {
+    if ($('#behSection') && sid) renderBehSection(sid);
+    if ($('#sheetBody')) fillSheetBody();
+  }
+  function deleteBehavior(id, sid) {
+    var rec = null;
+    for (var i = 0; i < state.behaviors.length; i++) if (state.behaviors[i].id === id) { rec = state.behaviors[i]; break; }
+    if (!rec) return;
+    var snap = snapshot();
+    state.behaviors = state.behaviors.filter(function (x) { return x.id !== id; });
+    save(); refreshBehUI(sid);
+    if (!$('#behSection') && state.tab === 'log') render();
+    toast('已删除「' + behTagLabel(rec.tag) + '」', { label: '撤销', fn: function () {
+      restoreSnap(snap, function () { refreshBehUI(sid); });
+    } });
+  }
+  function editBehaviorNote(id, sid) {
+    var rec = null;
+    for (var i = 0; i < state.behaviors.length; i++) if (state.behaviors[i].id === id) { rec = state.behaviors[i]; break; }
+    if (!rec) return;
+    var v = prompt('备注（选填，最多 120 字）', rec.note || '');
+    if (v === null) return;
+    var snap = snapshot();
+    rec.note = String(v).trim().slice(0, 120);
+    save(); refreshBehUI(sid);
+    toast('备注已保存', { label: '撤销', fn: function () {
+      restoreSnap(snap, function () { refreshBehUI(sid); });
+    } });
+  }
+  function recordBehaviors(ids, tagId, meta, level, note, after) {
+    var td = behTagDef(tagId); if (!td || !ids || !ids.length) return;
+    var snap = snapshot();
+    var now = new Date().toISOString();
+    ids.forEach(function (sid) {
+      var stu = stuById(sid);
+      state.behaviors.push({
+        id: 'b' + Date.now().toString(36) + '-' + sid + '-' + Math.random().toString(36).slice(2, 6),
+        date: meta.date, type: meta.type || 'pe', slot: meta.slot == null ? '' : meta.slot, group: meta.group || '',
+        sid: sid, name: stu ? stu.name : '', cls: stu ? stu.cls : 0,
+        tag: td.id, kind: td.kind, level: td.kind === 'neg' ? (Number(level) || 1) : 0,
+        note: String(note || '').slice(0, 120), at: now
+      });
+    });
+    save();
+    if (after) after();
+    var msg = ids.length === 1 ? (ids[0] && stuById(ids[0]) ? stuById(ids[0]).name + '：' : '') + td.label : '已给 ' + ids.length + ' 人记「' + td.label + '」';
+    var sid0 = ids.length === 1 ? ids[0] : null;
+    toast(msg, { label: '撤销', fn: function () {
+      restoreSnap(snap, function () { refreshBehUI(sid0); });
+    } });
+  }
+
   /* ---------- 存储 ---------- */
   function load() {
     var raw = null;
@@ -1226,6 +1402,7 @@ window.BUILD = "2026-12-24 08:19";
       if (state.settings.periods.join(',') === '2,3,4,5,6,7') state.settings.periods = [1, 2, 3, 4, 5, 6, 7];
       state.timetables = Q.normalizeTimetables(d.timetables);
       state.calCustom = Q.normalizeCustom(d.calCustom);
+      state.behaviors = normalizeBehaviors(d.behaviors);
     } catch (e) { /* 损坏的数据忽略，从空白开始 */ }
   }
   function save() {
@@ -1233,7 +1410,7 @@ window.BUILD = "2026-12-24 08:19";
       localStorage.setItem(KEY, JSON.stringify({
         v: 1, roster: state.roster, rosterMeta: state.rosterMeta,
         sessions: state.sessions, exempt: state.exempt, settings: state.settings,
-        timetables: state.timetables, calCustom: state.calCustom
+        timetables: state.timetables, calCustom: state.calCustom, behaviors: state.behaviors
       }));
     } catch (e) { toast('保存失败：存储空间不足'); }
   }
@@ -1270,7 +1447,7 @@ window.BUILD = "2026-12-24 08:19";
       tc.appendChild(b);
     });
     bar.appendChild(tc);
-    if (state.tab === 'log') {
+    if (state.tab === 'log' && state.logView === 'att') {
       bar.appendChild(simpleChips([['all', '全部'], ['pe', '体育课'], ['recess', '课间操']], state.logType, function (v) { state.logType = v; render(); }, 'cls'));
     }
     if (state.tab === 'sum') {
@@ -1537,7 +1714,9 @@ window.BUILD = "2026-12-24 08:19";
     var note = Q.noteOf(s, st.id);
     var sel = !!sheetState.sel[st.id];
     t.className = 'tile s-' + v + (sel ? ' sel' : '') + (sheetState.selMode ? ' selmode' : '');
-    t.innerHTML = '<span class="tflag">' + (sel ? '✓' : (v ? Q.STATE_SHORT[v] : '')) + '</span><b>' + esc(st.name) + '</b><i>' +
+    var bc = s && s.date ? behaviorCountsOn(s.date, st.id) : { pos: 0, neg: 0 };
+    var bh = (bc.pos || bc.neg) ? '<span class="tbeh">' + (bc.pos ? '<em class="bp">＋' + bc.pos + '</em>' : '') + (bc.neg ? '<em class="bn">！' + bc.neg + '</em>' : '') + '</span>' : '';
+    t.innerHTML = '<span class="tflag">' + (sel ? '✓' : (v ? Q.STATE_SHORT[v] : '')) + '</span>' + bh + '<b>' + esc(st.name) + '</b><i>' +
       (v ? esc(Q.STATE_LABEL[v]) + (note ? ' · ' + esc(note) : '') : esc(st.no || '')) + '</i>';
   }
   function refreshSheetTools() {
@@ -1647,6 +1826,9 @@ window.BUILD = "2026-12-24 08:19";
       b.onclick = function () { applyBatch(x[0]); };
       bar.appendChild(b);
     });
+    var bb = el('button', 'beh', '记表现'); bb.id = 'batchBeh';
+    bb.onclick = function () { openBehPicker(); };
+    bar.appendChild(bb);
     root.appendChild(bar);
 
     var foot = el('div', 'sheet-foot');
@@ -1725,6 +1907,103 @@ window.BUILD = "2026-12-24 08:19";
     });
   }
 
+  /* 点名弹层里单个学生的「课堂表现」区 */
+  function buildBehTagButtons(ids, meta, getLevel, onDone) {
+    var wrap = el('div', 'beh-groups');
+    [['pos', '正向表现', '点一下记一条好的表现'], ['neg', '需提醒', '点标签直接记录']].forEach(function (g) {
+      var box = el('div', 'beh-group');
+      box.appendChild(el('div', 'beh-gh', '<span>' + g[1] + '</span><small>' + g[2] + '</small>'));
+      var chips = el('div', 'beh-chips');
+      BEH_TAGS.filter(function (t) { return t.kind === g[0]; }).forEach(function (td) {
+        var b = el('button', 'btag ' + td.kind, td.label);
+        b.dataset.tag = td.id;
+        b.onclick = function () {
+          var lv = td.kind === 'neg' ? getLevel() : 0;
+          recordBehaviors(ids, td.id, meta, lv, '', onDone);
+        };
+        chips.appendChild(b);
+      });
+      box.appendChild(chips);
+      wrap.appendChild(box);
+    });
+    return wrap;
+  }
+  function renderBehSection(sid) {
+    var box = $('#behSection'); if (!box) return;
+    var s = state.sessions[sheetState.key]; if (!s) return;
+    box.innerHTML = '';
+    var hd = el('div', 'beh-hd', '<b>课堂表现</b><small>不计入考勤 · 点标签直接记录</small>');
+    box.appendChild(hd);
+    var lvRow = el('div', 'beh-lv');
+    lvRow.appendChild(el('span', null, '需提醒程度'));
+    [1, 2, 3].forEach(function (n) {
+      var b = el('button', sheetState.behLevel === n ? 'on' : '', BEH_LEVEL[n]);
+      b.dataset.lv = String(n);
+      b.onclick = function () { sheetState.behLevel = n; renderBehSection(sid); };
+      lvRow.appendChild(b);
+    });
+    box.appendChild(lvRow);
+    box.appendChild(buildBehTagButtons([sid], { date: s.date, type: s.type, slot: s.slot, group: s.group }, function () { return sheetState.behLevel; }, function () {
+      renderBehSection(sid); fillSheetBody();
+    }));
+    var list = state.behaviors.filter(function (r) { return r.sid === sid && r.date === s.date; })
+      .sort(function (a, b) { return String(a.at).localeCompare(String(b.at)); });
+    if (list.length) {
+      box.appendChild(el('div', 'beh-today', '今天已记 ' + list.length + ' 条'));
+      var rows = el('div', 'beh-rows');
+      list.forEach(function (r) {
+        var row = el('div', 'beh-row');
+        var slotTxt = r.slot !== '' && r.slot != null ? '第' + r.slot + '节' : '';
+        row.innerHTML = '<span class="bslot">' + esc(slotTxt) + '</span><span class="bmain"><em class="behtag ' + r.kind + '">' + esc(behTagLabel(r.tag)) + '</em>' +
+          (r.kind === 'neg' ? '<i>' + esc(BEH_LEVEL[r.level] || '') + '</i>' : '') +
+          (r.note ? '<small>' + esc(r.note) + '</small>' : '') + '</span>';
+        var nb = el('button', 'bmini', r.note ? '改备注' : '+备注');
+        nb.onclick = function () { editBehaviorNote(r.id, sid); };
+        var db = el('button', 'bmini del', '×');
+        db.setAttribute('aria-label', '删除这条');
+        db.onclick = function () { deleteBehavior(r.id, sid); };
+        row.appendChild(nb); row.appendChild(db);
+        rows.appendChild(row);
+      });
+      box.appendChild(rows);
+    }
+  }
+  function closeBehPicker() {
+    var p = $('#behPicker'); if (p && p.parentNode) p.parentNode.removeChild(p);
+  }
+  function openBehPicker() {
+    var ids = Object.keys(sheetState.sel);
+    if (!ids.length) { toast('先点选要记表现的学生'); return; }
+    var s = state.sessions[sheetState.key]; if (!s) return;
+    if (s.type !== 'pe') { toast('课间操不记课堂表现，请切到体育课'); return; }
+    closeBehPicker();
+    var lv = 1;
+    var wrap = el('div', 'mmask'); wrap.id = 'behPicker';
+    var card = el('div', 'mcard');
+    card.innerHTML = '<div class="mh"><b>记课堂表现</b><span>' + ids.length + ' 人 · 第' + s.slot + '节 · 不计入考勤</span></div>';
+    var lvRow = el('div', 'beh-lv');
+    lvRow.appendChild(el('span', null, '需提醒程度'));
+    [1, 2, 3].forEach(function (n) {
+      var b = el('button', n === lv ? 'on' : '', BEH_LEVEL[n]);
+      b.dataset.lv = String(n);
+      b.onclick = function () {
+        lv = n;
+        $all('.beh-lv button', card).forEach(function (x) { x.classList.toggle('on', x === b); });
+      };
+      lvRow.appendChild(b);
+    });
+    card.appendChild(lvRow);
+    card.appendChild(buildBehTagButtons(ids, { date: s.date, type: s.type, slot: s.slot, group: s.group }, function () { return lv; }, function () {
+      closeBehPicker();
+      sheetState.selMode = false; sheetState.sel = {};
+      fillSheetBody(); refreshSheetTools();
+    }));
+    var cl = el('button', 'mclose', '取消'); cl.onclick = closeBehPicker; card.appendChild(cl);
+    wrap.appendChild(card);
+    wrap.onclick = function (e) { if (e.target === wrap) closeBehPicker(); };
+    $('#layer').appendChild(wrap);
+  }
+
   function openMarkModal(sid) {
     var s = state.sessions[sheetState.key]; if (!s) return;
     var stu = null;
@@ -1756,16 +2035,33 @@ window.BUILD = "2026-12-24 08:19";
       save(); closeMarkModal(); refreshSheet(); toast('备注已保存');
     };
     nr.appendChild(ni); nr.appendChild(nb); card.appendChild(nr);
+    var hasBeh = false;
+    if (s.type === 'pe') {
+      sheetState.behLevel = 1;
+      var bsec = el('div', 'beh-sec'); bsec.id = 'behSection'; bsec.dataset.sid = sid;
+      card.appendChild(bsec);
+      hasBeh = true;
+    }
     var cl = el('button', 'mclose', '关闭'); cl.onclick = closeMarkModal; card.appendChild(cl);
     wrap.appendChild(card);
     wrap.onclick = function (e) { if (e.target === wrap) closeMarkModal(); };
     $('#layer').appendChild(wrap);
+    if (hasBeh) renderBehSection(sid);
   }
 
   /* ================= 记录页 ================= */
   function renderLog() {
     var view = $('#view'); view.innerHTML = '';
     if (!state.roster.length) { view.appendChild(emptyRosterCard()); return; }
+    var seg = el('div', 'seg');
+    [['att', '考勤记录'], ['beh', '课堂表现']].forEach(function (x) {
+      var b = el('button', state.logView === x[0] ? 'on' : '', x[1]);
+      b.dataset.logView = x[0];
+      b.onclick = function () { state.logView = x[0]; render(); };
+      seg.appendChild(b);
+    });
+    view.appendChild(seg);
+    if (state.logView === 'beh') { renderBehLog(view); return; }
     var keys = Object.keys(state.sessions).filter(function (k) {
       var s = state.sessions[k];
       if (!s || !s.date) return false;
@@ -1792,6 +2088,59 @@ window.BUILD = "2026-12-24 08:19";
           '<span>出勤 ' + st.present + ' / ' + (st.total - st.gong) + ' · 事假 ' + st.shi + ' · 病假 ' + st.bing + ' · 旷课 ' + st.kuang + (st.gong ? ' · 因公 ' + st.gong : '') + (st.abnormal ? ' <em>异常 ' + st.abnormal + '</em>' : '') + '</span></span>' +
           '<span class="larrow">›</span>';
         row.onclick = function () { sheetState.key = k; sheetState.q = ''; renderRollSheet(); };
+        block.appendChild(row);
+      });
+      view.appendChild(block);
+    });
+  }
+
+  /* ---------- 记录页：课堂表现 ---------- */
+  function renderBehLog(view) {
+    var tk = state.term;
+    var all = state.behaviors.filter(function (r) { return Q.termOfDate(r.date) === tk; });
+    var posAll = all.filter(function (r) { return r.kind === 'pos'; }).length;
+    var negAll = all.length - posAll;
+    var sumCard = el('div', 'beh-sum');
+    sumCard.innerHTML = '<div class="bs"><b style="color:var(--green)">' + posAll + '</b><span>正向表现</span></div>' +
+      '<div class="bs"><b style="color:var(--amber)">' + negAll + '</b><span>需提醒</span></div>' +
+      '<div class="bs"><b>' + all.length + '</b><span>本学期合计</span></div>';
+    view.appendChild(sumCard);
+    view.appendChild(el('div', 'note beh-note', '课堂表现只做记录，<b>不计入出勤率和中考过程性考核</b>。在点名页点学生名字即可快速记录（正向 / 需提醒），多选后可批量记表现。'));
+
+    var clsItems = [['all', '全部班级']].concat(Q.classStats(state.roster).map(function (c) { return [String(c.cls), c.cls + '班']; }));
+    view.appendChild(simpleChips(clsItems, state.behCls, function (v) { state.behCls = v; renderLog(); }, 'cls'));
+    view.appendChild(simpleChips([['all', '全部'], ['pos', '正向'], ['neg', '需提醒']], state.behKind, function (v) { state.behKind = v; renderLog(); }, 'cls'));
+
+    var list = all.filter(function (r) {
+      if (state.behKind !== 'all' && r.kind !== state.behKind) return false;
+      if (state.behCls !== 'all' && String(r.cls) !== state.behCls) return false;
+      return true;
+    }).sort(function (a, b) {
+      return String(b.date).localeCompare(String(a.date)) || String(b.at).localeCompare(String(a.at));
+    });
+    if (!list.length) {
+      view.appendChild(el('div', 'empty', '<b>这个学期还没有课堂表现记录</b>到「点名」页点开一个合班，再点学生名字，在弹层里点一下标签即可记录。'));
+      return;
+    }
+    var byDate = {};
+    list.forEach(function (r) { (byDate[r.date] = byDate[r.date] || []).push(r); });
+    Object.keys(byDate).sort(function (a, b) { return b.localeCompare(a); }).forEach(function (date) {
+      var block = el('div', 'dayblock');
+      block.appendChild(el('div', 'dayh', '<b>' + fmtCN(date) + ' ' + weekdayCN(date) + '</b><span>' + byDate[date].length + ' 条</span>'));
+      byDate[date].forEach(function (r) {
+        var stu = stuById(r.sid);
+        var row = el('div', 'brow');
+        var main = el('button', 'bclick');
+        var slotTxt = r.slot !== '' && r.slot != null ? '第' + r.slot + '节 · ' : '';
+        main.innerHTML = '<span class="bic ' + r.kind + '">' + (r.kind === 'pos' ? '＋' : '！') + '</span>' +
+          '<span class="bmain"><b>' + esc(stu ? stu.name : (r.name || '学生')) + '<em>' + (stu ? stu.cls : r.cls) + '班</em></b>' +
+          '<span>' + esc(slotTxt) + '<em class="behtag ' + r.kind + '">' + esc(behTagLabel(r.tag)) + '</em>' +
+          (r.kind === 'neg' ? '<i class="blv l' + r.level + '">' + esc(BEH_LEVEL[r.level] || '') + '</i>' : '') +
+          (r.note ? '<small>' + esc(r.note) + '</small>' : '') + '</span></span>';
+        main.onclick = function () { if (stu) openStudent(r.sid); };
+        var del = el('button', 'bdel', '×'); del.setAttribute('aria-label', '删除这条记录');
+        del.onclick = function () { deleteBehavior(r.id, null); };
+        row.appendChild(main); row.appendChild(del);
         block.appendChild(row);
       });
       view.appendChild(block);
@@ -1988,7 +2337,24 @@ window.BUILD = "2026-12-24 08:19";
       });
       bd.appendChild(list);
     }
-    bd.appendChild(el('div', 'footnote', '因公：不计缺勤（也不计入应到）；出勤率 =（应到 − 缺勤）÷ 应到；缺勤 = 旷课 + 事假超出 ' + state.settings.quotaShi + ' 课时部分 + 病假超出 ' + state.settings.quotaBing + ' 课时部分。' + (T.kind === 'idle' ? '初一上为过渡期，上面的得分不计入中考。' : '')));
+    var behs = state.behaviors.filter(function (r) { return r.sid === stu.id && Q.termOfDate(r.date) === tk; })
+      .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)) || String(b.at).localeCompare(String(a.at)); });
+    var bp = behs.filter(function (r) { return r.kind === 'pos'; }).length, bn = behs.length - bp;
+    bd.appendChild(el('div', 'sec-title', '<b>课堂表现</b><small>正向 ' + bp + ' · 需提醒 ' + bn + ' · 不计入考勤</small>'));
+    if (!behs.length) bd.appendChild(el('div', 'empty', '本学期还没有课堂表现记录'));
+    else {
+      var blist = el('div', 'rlist');
+      behs.forEach(function (r) {
+        var row = el('div', 'rrow');
+        row.innerHTML = '<span class="rd">' + String(r.date).slice(5) + ' ' + weekdayCN(r.date) + (r.slot !== '' && r.slot != null ? ' 第' + r.slot + '节' : '') + '</span>' +
+          '<span class="rt"><em class="behtag ' + r.kind + '">' + esc(behTagLabel(r.tag)) + '</em>' +
+          (r.kind === 'neg' ? ' ' + esc(BEH_LEVEL[r.level] || '') : '') + (r.note ? '<em>备注：' + esc(r.note) + '</em>' : '') + '</span>' +
+          '<span class="rs ' + (r.kind === 'pos' ? 'bpos' : 'bneg') + '">' + (r.kind === 'pos' ? '正向' : '需提醒') + '</span>';
+        blist.appendChild(row);
+      });
+      bd.appendChild(blist);
+    }
+    bd.appendChild(el('div', 'footnote', '因公：不计缺勤（也不计入应到）；出勤率 =（应到 − 缺勤）÷ 应到；缺勤 = 旷课 + 事假超出 ' + state.settings.quotaShi + ' 课时部分 + 病假超出 ' + state.settings.quotaBing + ' 课时部分。课堂表现只做记录，不参与考勤和得分计算。' + (T.kind === 'idle' ? '初一上为过渡期，上面的得分不计入中考。' : '')));
     root.appendChild(bd);
     layer.appendChild(root);
   }
@@ -2141,7 +2507,7 @@ window.BUILD = "2026-12-24 08:19";
   }
   function exportBackup() {
     state.settings.lastBackup = new Date().toISOString(); save();
-    var data = { app: 'qiandao', v: 1, exportedAt: new Date().toISOString(), roster: state.roster, rosterMeta: state.rosterMeta, sessions: state.sessions, exempt: state.exempt, settings: state.settings, timetables: state.timetables, calCustom: state.calCustom };
+    var data = { app: 'qiandao', v: 1, exportedAt: new Date().toISOString(), roster: state.roster, rosterMeta: state.rosterMeta, sessions: state.sessions, exempt: state.exempt, behaviors: state.behaviors, settings: state.settings, timetables: state.timetables, calCustom: state.calCustom };
     download('签到备份_' + stamp() + '.json', JSON.stringify(data, null, 1), 'application/json');
     renderData();
     toast('已导出签到备份');
@@ -2218,6 +2584,7 @@ window.BUILD = "2026-12-24 08:19";
       state.rosterMeta = { importedAt: (raw.rosterMeta && raw.rosterMeta.importedAt) || null, exportedAt: (raw.rosterMeta && raw.rosterMeta.exportedAt) || null, source: (raw.rosterMeta && raw.rosterMeta.source) || '' };
       state.sessions = (raw.sessions && typeof raw.sessions === 'object') ? raw.sessions : {};
       state.exempt = (raw.exempt && typeof raw.exempt === 'object') ? raw.exempt : {};
+      state.behaviors = normalizeBehaviors(raw.behaviors);
       state.settings = Q.normalizeSettings(raw.settings);
       if (raw.timetables) state.timetables = Q.normalizeTimetables(raw.timetables);
       if (raw.calCustom) state.calCustom = Q.normalizeCustom(raw.calCustom);
@@ -2291,6 +2658,7 @@ window.BUILD = "2026-12-24 08:19";
     var bakNote = '上次备份：' + (state.settings.lastBackup ? fmtDT(state.settings.lastBackup) : '还没有导出过') + (dbak != null ? '（' + dbak + ' 天前）' : '') + '。考勤、课表只保存在这台手机，换手机或清理 Safari 数据前请先导出备份；这里也可以直接选体测成绩的 JSON 备份来导入名单。';
     var bakEl = el('div', 'note' + (dbak != null && dbak >= 14 ? ' warn-text' : ''), bakNote);
     c3.appendChild(bakEl);
+    c3.appendChild(el('div', 'note', '课堂表现记录共 <b style="color:var(--ink)">' + state.behaviors.length + '</b> 条，也会随签到备份一起导出和恢复。'));
     view.appendChild(c3);
 
     /* 清空 */
