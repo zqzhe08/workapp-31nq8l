@@ -13,8 +13,8 @@
 <meta name="theme-color" content="#f4f1e9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1412" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png?202612240805">
-<link rel="icon" type="image/png" href="icon-192.png?202612240805">
+<link rel="apple-touch-icon" href="icon-180.png?202612240819">
+<link rel="icon" type="image/png" href="icon-192.png?202612240819">
 <title>签到 · 体育课与课间操出勤</title>
 <style>
 :root{
@@ -39,19 +39,26 @@ button{cursor:pointer}
 
 /* 顶部 */
 header{position:sticky;top:0;z-index:20;background:rgba(244,241,233,.94);backdrop-filter:blur(12px);
-  padding:calc(10px + env(safe-area-inset-top)) 16px 6px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:8px;min-width:0}
-.brand b{white-space:nowrap;font-size:20px;letter-spacing:.5px}
-.brand .sub2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;color:var(--muted)}
+  padding:calc(8px + env(safe-area-inset-top)) 16px 8px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;height:40px}
 .brand .pills{margin-left:auto;display:flex;gap:5px;flex:none}
 .brand .pill{font-size:10px;padding:3px 7px;border-radius:999px;white-space:nowrap;
   background:var(--amber-soft);color:var(--amber);border:1px solid #eeddb8}
 .brand .pill.ok{background:var(--green-pale);color:var(--green);border-color:#cfe0d6}
 
-.app-switch{display:flex;align-items:center;gap:6px;min-width:0;background:none;border:0;padding:0;margin:0;
-  font:inherit;color:inherit;text-align:left}
-.app-switch:active{opacity:.65}
-.app-switch .caret{font-size:10px;color:var(--muted);margin-top:2px;flex:none}
+/* 统一顶栏按钮：三个小程序完全一致（高 40、圆角胶囊） */
+.app-switch{display:flex;align-items:center;gap:8px;min-width:0;height:40px;padding:0 9px 0 7px;border-radius:14px;
+  border:1px solid var(--line);background:var(--card);font:inherit;color:inherit;text-align:left;cursor:pointer;
+  box-shadow:0 2px 8px rgba(20,50,35,.05)}
+.app-switch:active{opacity:.7}
+.app-switch .app-ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;flex:none}
+.app-ic-q{background:linear-gradient(150deg,#3d7ca3,#2a5573)}
+.app-ic-t{background:linear-gradient(150deg,#c08a3e,#8a5a1c)}
+.app-ic-p{background:linear-gradient(150deg,#2c7a5b,#17513b)}
+.app-tx{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+.app-tx b{font-size:16px;font-weight:700;letter-spacing:.3px;white-space:nowrap}
+.app-tx .sub2{display:block;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px;margin-top:1px}
+.app-switch .caret{font-size:9px;color:var(--muted);margin-top:1px;flex:none}
 
 /* 顶部学期 / 筛选条 */
 .subbar{padding:6px 0 2px;display:flex;flex-direction:column;gap:0}
@@ -529,6 +536,7 @@ nav button.on{color:var(--green)}
   .sw::after{background:#eef2ef}
   .sw-item{background:var(--card)}
   .sw-item.current{background:var(--green-pale);border-color:var(--green)}
+  .app-switch{box-shadow:none}
   .hero{box-shadow:0 10px 26px rgba(0,0,0,.4)}
   .toast{background:rgba(42,56,50,.96);color:#eef3ef}
   input,select{color-scheme:dark}
@@ -541,7 +549,9 @@ nav button.on{color:var(--green)}
 <header>
   <div class="brand">
     <button class="app-switch" id="appSwitch" aria-label="切换小程序" title="点这里切换小程序">
-      <b>签到</b><span class="sub2" id="brandSub">体育课 · 课间操出勤</span><span class="caret">▾</span>
+      <span class="app-ic app-ic-q">签</span>
+      <span class="app-tx"><b>签到</b><span class="sub2" id="brandSub">体育课 · 课间操出勤</span></span>
+      <span class="caret">▾</span>
     </button>
     <span class="pills">
       <span class="pill" id="cacheTag" title="页面已存到手机，可离线打开">检测缓存…</span>
@@ -576,7 +586,7 @@ nav button.on{color:var(--green)}
 
 <div class="toast" id="toast"></div>
 <script>
-window.BUILD = "2026-12-24 08:00";
+window.BUILD = "2026-12-24 08:19";
 </script>
 <script>
 /* 签到 · 核心逻辑（纯函数，可在 node / 浏览器里直接跑）
