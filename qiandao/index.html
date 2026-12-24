@@ -13,8 +13,8 @@
 <meta name="theme-color" content="#f4f1e9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1412" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png?202612231841">
-<link rel="icon" type="image/png" href="icon-192.png?202612231841">
+<link rel="apple-touch-icon" href="icon-180.png?202612240805">
+<link rel="icon" type="image/png" href="icon-192.png?202612240805">
 <title>签到 · 体育课与课间操出勤</title>
 <style>
 :root{
@@ -382,6 +382,107 @@ nav button.on{color:var(--green)}
   background:rgba(27,42,36,.94);color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;
   z-index:400;transition:.22s;pointer-events:none;max-width:86vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- 课表 / 校历 ---------- */
+.sched-card h3{font-size:15px;margin:0;line-height:1.35}
+.sched-card h3 small{font-weight:500;font-size:11px;color:var(--muted);margin-left:5px}
+.sched-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.sched-nav{display:flex;gap:5px;align-items:center;flex:0 0 auto}
+.sched-nav button{height:28px;min-width:28px;padding:0 8px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);font-size:12.5px}
+.sday{display:flex;width:100%;align-items:flex-start;gap:8px;padding:9px 2px;border:0;border-top:1px solid var(--line-soft);background:none;text-align:left;color:var(--ink);border-radius:0}
+.sday.cur{background:var(--green-soft);border-radius:10px;padding:9px 6px}
+.sd-date{width:52px;flex:0 0 52px;display:flex;flex-direction:column;line-height:1.3}
+.sd-date b{font-size:13px}
+.sd-date i{font-style:normal;font-size:10px;color:var(--muted)}
+.sd-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.sd-off{font-size:12px;color:var(--muted);line-height:1.4}
+.larrow{color:var(--muted-2);font-size:17px;line-height:1.2}
+.d-tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px}
+.d-tag.hol{background:var(--amber-soft);color:var(--amber)}
+.d-tag.vac{background:var(--blue-soft);color:var(--blue)}
+.d-tag.mk{background:var(--green-pale);color:var(--green)}
+.d-tag.wk{background:var(--paper-deep);color:var(--muted)}
+.d-tag.sch{background:var(--green-soft);color:var(--green)}
+.d-tag.sch.none{background:var(--paper-deep);color:var(--muted)}
+.slot-list{display:flex;flex-wrap:wrap;gap:5px}
+.slot-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:9px;background:var(--paper);border:1px solid var(--line);font-size:11.5px;line-height:1.45;white-space:nowrap}
+.slot-chip b{font-weight:650;color:var(--ink)}
+.slot-chip i{font-style:normal;color:var(--green);font-weight:600}
+.slot-chip em{font-style:normal;font-size:10px;color:var(--muted)}
+.sd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.sd-big{font-size:13px;line-height:1.65}
+.sd-big small{color:var(--muted);font-size:11.5px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:4px}
+.cal-wd{text-align:center;font-size:10.5px;color:var(--muted);padding:2px 0}
+.cal-d{position:relative;height:46px;border-radius:10px;border:1px solid transparent;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);padding:0}
+.cal-d b{font-size:12.5px;font-weight:600}
+.cal-d small{font-size:9px;line-height:1.15;opacity:.95}
+.cal-d.out{opacity:.3}
+.cal-d.st-weekend{color:var(--muted-2)}
+.cal-d.st-vacation{background:var(--blue-soft);color:var(--blue)}
+.cal-d.st-holiday{background:var(--amber-soft);color:var(--amber)}
+.cal-d.st-makeup{background:var(--green-pale);color:var(--green)}
+.cal-d.today{box-shadow:inset 0 0 0 2px var(--green-2)}
+.cal-d.cur{background:var(--green);color:#fff}
+.cal-legend{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:9px;font-size:10.5px;color:var(--muted)}
+.cal-legend span{display:inline-flex;align-items:center;gap:4px}
+.cal-legend .lg{width:9px;height:9px;border-radius:3px;display:inline-block}
+.lg.hol{background:var(--amber)}.lg.vac{background:var(--blue)}.lg.mk{background:var(--green-2)}.lg.sch{background:var(--green);opacity:.55}
+.tt-row{display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--line-soft);align-items:flex-start}
+.tt-day{flex:0 0 34px;font-size:12px;color:var(--muted);font-weight:600;padding-top:3px}
+.tt-chips{display:flex;flex-wrap:wrap;gap:5px;flex:1}
+.tt-none{font-size:12px;color:var(--muted-2);padding-top:2px}
+.sched-edit{flex:0 0 auto;padding:5px 10px;border-radius:9px;border:1px solid var(--green);color:var(--green);background:var(--green-soft);font-size:12px;font-weight:600}
+.cal-list{display:flex;flex-direction:column}
+.cal-item{display:flex;flex-direction:column;gap:1px;padding:7px 0;border-top:1px solid var(--line-soft);font-size:12.5px}
+.cal-item:first-child{border-top:0}
+.cal-item .ci-n{font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cal-item .ci-n em{font-style:normal;font-size:10px;font-weight:600;padding:1px 6px;border-radius:999px;background:var(--paper-deep);color:var(--muted)}
+.cal-item .ci-d{font-size:11px;color:var(--muted);line-height:1.5}
+.cal-item.mk .ci-n em{background:var(--green-soft);color:var(--green)}
+.cal-custom-item{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;padding:6px 0;border-top:1px solid var(--line-soft)}
+.cal-custom-item button{border:0;background:none;color:var(--red);font-size:12px}
+.cal-form h3{font-size:13px;margin:12px 0 6px}
+.cal-form h3 small{font-size:11px;font-weight:500;color:var(--muted)}
+.cf-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.cf-row select,.cf-row input{flex:1 1 120px;min-width:0;padding:8px 9px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:13px}
+.cf-row button{padding:8px 14px;border-radius:10px;background:var(--green);color:#fff;border:0;font-weight:600;font-size:13px}
+.tt-grid{display:grid;grid-template-columns:46px repeat(5,1fr);gap:5px;margin-top:10px}
+.tt-h,.tt-p{font-size:11px;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.tt-cell{height:42px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);font-size:14px;font-weight:700}
+.tt-cell.on{background:var(--green);border-color:var(--green);color:#fff}
+.tt-count{margin:8px 0 2px}
+.tt-acts{display:flex;gap:8px;margin-top:14px}
+.tt-acts .btn{flex:1;font-size:13px;padding:10px 6px}
+#ttInherit{width:100%;margin-top:8px;font-size:13px;padding:10px 6px}
+.prog-line{margin:8px 2px 0;padding:8px 10px;border-radius:11px;background:var(--paper-deep);font-size:11.5px;color:var(--muted);line-height:1.6;display:flex;flex-direction:column;gap:2px}
+.prog-line b{color:var(--ink-soft);font-weight:600}
+.prog-line .warn{color:var(--amber);font-weight:600}
+.prog-line .ok{color:var(--green);font-weight:600}
+.gcard .tt-tag{font-style:normal;font-size:9.5px;font-weight:700;color:var(--green);background:var(--green-soft);padding:1px 5px;border-radius:6px;margin-left:5px;vertical-align:1px}
+.gcard.sched{border-color:var(--green-2)}
+.period-chip em.todo{background:var(--red);color:#fff}
+.sheet-search{display:flex;gap:6px;align-items:center}
+.sheet-search input{flex:1;min-width:0;width:auto}
+.sheet-tool{flex:0 0 auto;padding:8px 11px;border-radius:11px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink-soft);font-size:12.5px;font-weight:600;white-space:nowrap}
+.tile.sel{border-color:var(--green);box-shadow:0 0 0 2px var(--green-2)}
+.tile.sel .tflag{display:block!important;background:var(--green)!important;font-size:11px;padding:2px 6px}
+.csec-h .csel{margin-left:auto;border:1px solid var(--line);background:var(--paper);color:var(--green);font-size:11px;padding:3px 8px;border-radius:8px;font-weight:600}
+.batch-bar{display:none;flex-wrap:wrap;gap:6px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
+.batch-bar.on{display:flex}
+.batch-bar .bcnt{flex:1 0 100%;font-size:12px;color:var(--muted);margin-bottom:2px}
+.batch-bar .bcnt b{color:var(--ink)}
+.batch-bar button{flex:1;min-width:0;padding:10px 2px;border-radius:11px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);font-size:12.5px;font-weight:600}
+.batch-bar button.bing{color:var(--blue);background:var(--blue-soft);border-color:transparent}
+.batch-bar button.shi{color:var(--amber);background:var(--amber-soft);border-color:transparent}
+.batch-bar button.kuang{color:var(--red);background:var(--red-soft);border-color:transparent}
+.batch-bar button.gong{color:var(--green);background:var(--green-soft);border-color:transparent}
+.batch-bar button.ok{color:var(--green);background:var(--green-pale);border-color:transparent}
+.toast.has-act{pointer-events:auto;display:flex;align-items:center;gap:10px;border-radius:16px;padding:10px 12px 10px 16px;max-width:90vw}
+.toast.has-act #toastAct{border:0;background:var(--green);color:#fff;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.counts .c.act{border:0;font-weight:600;color:var(--green);background:var(--green-soft)}
+.warn-text{color:var(--amber)!important;font-weight:600}
+
 /* ---------- 夜间模式（跟随系统 外观） ---------- */
 @media (prefers-color-scheme: dark){
   :root{
@@ -455,6 +556,7 @@ nav button.on{color:var(--green)}
   <button data-tab="roll" class="on"><i>☑</i>点名</button>
   <button data-tab="log"><i>▤</i>记录</button>
   <button data-tab="sum"><i>◔</i>汇总</button>
+  <button data-tab="sched"><i>▦</i>课表</button>
   <button data-tab="data"><i>⚙</i>数据</button>
 </nav>
 
@@ -474,7 +576,7 @@ nav button.on{color:var(--green)}
 
 <div class="toast" id="toast"></div>
 <script>
-window.BUILD = "2026-12-23 18:41";
+window.BUILD = "2026-12-24 08:00";
 </script>
 <script>
 /* 签到 · 核心逻辑（纯函数，可在 node / 浏览器里直接跑）
@@ -664,6 +766,183 @@ window.BUILD = "2026-12-23 18:41";
     return null;
   }
 
+  /* ---------- 石家庄初中校历（2026 级三年） ----------
+   * 官方来源：
+   *  · 2026 秋开学 2026-09-01（石家庄市教育局 2026-06-08 暑假安排）
+   *  · 2027 寒假：义务教育 2027-01-23（周六）起，2027-02-22（周一）开学（石家庄市教育局 2026-12-16 公布）
+   *  · 2026、2027 年法定节假日及调休：国务院办公厅通知（国办发明电〔2025〕7 号、〔2026〕10 号）
+   * 2027 暑假及 2028、2029 年校历 / 节假日尚未公布，按历年惯例推算并标注「预计」，可在课表页改。 */
+  var SCHOOL_CAL = {
+    semesters: [
+      { key: '2026-1', start: '2026-09-01', end: '2027-01-22', official: true,  note: '初一上 · 2026-09-01 开学（官方）' },
+      { key: '2026-2', start: '2027-02-22', end: '2027-07-02', official: true,  note: '初一下 · 2027-02-22 开学（官方）；暑假起始待公布，暂按 7 月 3 日起' },
+      { key: '2027-1', start: '2027-09-01', end: '2028-01-21', official: false, note: '初二上 · 暂按 9 月 1 日开学推算' },
+      { key: '2027-2', start: '2028-02-21', end: '2028-06-30', official: false, note: '初二下 · 推算' },
+      { key: '2028-1', start: '2028-09-01', end: '2029-01-26', official: false, note: '初三上 · 推算' },
+      { key: '2028-2', start: '2029-02-26', end: '2029-06-20', official: false, note: '初三下 · 推算（中考）' }
+    ],
+    vacations: [
+      { start: '2027-01-23', end: '2027-02-21', name: '寒假', official: true,  note: '石家庄市教育局 2026-12-16 公布：义务教育 1/23 放寒假，2/22 开学' },
+      { start: '2027-07-03', end: '2027-08-31', name: '暑假', official: false, note: '参考 2026 年（7/4 放假）推算，待 2027 年通知' },
+      { start: '2028-01-22', end: '2028-02-20', name: '寒假', official: false, note: '按历年推算，待公布' },
+      { start: '2028-07-01', end: '2028-08-31', name: '暑假', official: false, note: '按历年推算，待公布' },
+      { start: '2029-01-27', end: '2029-02-25', name: '寒假', official: false, note: '按历年推算，待公布' }
+    ],
+    holidays: [
+      { start: '2026-09-25', end: '2026-09-27', name: '中秋节', official: true },
+      { start: '2026-10-01', end: '2026-10-07', name: '国庆节', official: true },
+      { start: '2027-01-01', end: '2027-01-03', name: '元旦', official: true },
+      { start: '2027-02-05', end: '2027-02-13', name: '春节', official: true },
+      { start: '2027-04-03', end: '2027-04-05', name: '清明节', official: true },
+      { start: '2027-05-01', end: '2027-05-05', name: '劳动节', official: true },
+      { start: '2027-06-09', end: '2027-06-09', name: '端午节', official: true },
+      { start: '2027-09-15', end: '2027-09-15', name: '中秋节', official: true },
+      { start: '2027-10-01', end: '2027-10-07', name: '国庆节', official: true }
+    ],
+    makeups: [
+      { date: '2026-09-20', name: '调休补课', follow: 2, note: '2026 国庆调休上班；学校一般上周二的课，以学校通知为准' },
+      { date: '2026-10-10', name: '调休补课', follow: 3, note: '2026 国庆调休上班；学校一般上周三的课，以学校通知为准' },
+      { date: '2027-01-31', name: '调休补班', follow: 0, note: '2027 春节调休上班，在寒假内，学校不上课' },
+      { date: '2027-02-14', name: '调休补班', follow: 0, note: '2027 春节调休上班，在寒假内，学校不上课' },
+      { date: '2027-05-08', name: '调休补课', follow: 3, note: '2027 劳动节调休上班；一般上周三的课，以学校通知为准' },
+      { date: '2027-09-26', name: '调休补课', follow: 2, note: '2027 国庆调休上班；一般上周二的课，以学校通知为准' },
+      { date: '2027-10-09', name: '调休补课', follow: 3, note: '2027 国庆调休上班；一般上周三的课，以学校通知为准' }
+    ],
+    pendingYears: [2028, 2029]
+  };
+
+  /* 课程表：按「合班」配置，每学期一份；未配置的学期默认沿用上一学期。
+   * 2026-1 初一上按 Mac 日历里 2026-09-14 起的实际排课整理（每周 15 节体育课，覆盖 10 个班）。 */
+  var DEFAULT_TIMETABLE = [
+    { g: '1-2', d: 1, p: 4 }, { g: '3-4', d: 1, p: 5 }, { g: '9-10', d: 1, p: 3 },
+    { g: '5-6', d: 2, p: 5 }, { g: '7-8', d: 2, p: 6 },
+    { g: '9-10', d: 3, p: 2 }, { g: '1-2', d: 3, p: 5 }, { g: '3-4', d: 3, p: 6 }, { g: '5-6', d: 3, p: 7 },
+    { g: '7-8', d: 4, p: 3 }, { g: '9-10', d: 4, p: 4 }, { g: '3-4', d: 4, p: 5 },
+    { g: '5-6', d: 5, p: 2 }, { g: '1-2', d: 5, p: 4 }, { g: '7-8', d: 5, p: 5 }
+  ];
+
+  function normDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    return m ? (m[1] + '-' + m[2] + '-' + m[3]) : '';
+  }
+  function normalizeCustom(list) {
+    var out = [];
+    (Array.isArray(list) ? list : []).forEach(function (x) {
+      if (!x || typeof x !== 'object') return;
+      var a = normDate(x.start), b = normDate(x.end) || a;
+      if (!a) return;
+      if (b < a) { var t = a; a = b; b = t; }
+      var type = x.type === 'off' || x.type === 'makeup' || x.type === 'school' ? x.type : 'off';
+      var follow = Number(x.follow);
+      if (!(follow >= 1 && follow <= 5)) follow = 0;
+      out.push({ start: a, end: b, type: type, name: String(x.name || '').slice(0, 20), follow: follow });
+    });
+    return out;
+  }
+  /* 某天的校历状态：status = school / makeup / holiday / vacation / weekend；weekday 1=周一…7=周日 */
+  function dayInfo(date, custom) {
+    date = normDate(date);
+    var dow = dayOf(date); /* 0=周日 */
+    var info = { date: date, weekday: dow === 0 ? 7 : dow, status: 'weekend', name: '', note: '', official: false, follow: 0, custom: false, makeupInVacation: false };
+    if (!date) return info;
+    var cust = normalizeCustom(custom), i;
+    for (i = 0; i < cust.length; i++) {
+      var c = cust[i];
+      if (date >= c.start && date <= c.end) {
+        info.custom = true;
+        info.note = '自定义';
+        if (c.type === 'makeup') { info.status = 'makeup'; info.name = c.name || '调休补课'; info.follow = c.follow || 0; return info; }
+        if (c.type === 'school') { info.status = 'school'; info.name = c.name || '学校上课'; return info; }
+        info.status = 'holiday'; info.name = c.name || '放假'; return info;
+      }
+    }
+    for (i = 0; i < SCHOOL_CAL.vacations.length; i++) {
+      var v = SCHOOL_CAL.vacations[i];
+      if (date >= v.start && date <= v.end) {
+        info.status = 'vacation'; info.name = v.name; info.note = v.note || ''; info.official = !!v.official;
+        for (var j = 0; j < SCHOOL_CAL.makeups.length; j++) if (SCHOOL_CAL.makeups[j].date === date) info.makeupInVacation = true;
+        return info;
+      }
+    }
+    for (i = 0; i < SCHOOL_CAL.holidays.length; i++) {
+      var h = SCHOOL_CAL.holidays[i];
+      if (date >= h.start && date <= h.end) {
+        info.status = 'holiday'; info.name = h.name; info.official = !!h.official; return info;
+      }
+    }
+    for (i = 0; i < SCHOOL_CAL.makeups.length; i++) {
+      var m = SCHOOL_CAL.makeups[i];
+      if (m.date === date) {
+        info.status = 'makeup'; info.name = m.name; info.follow = m.follow || 0; info.note = m.note || ''; info.official = true; return info;
+      }
+    }
+    info.status = info.weekday <= 5 ? 'school' : 'weekend';
+    return info;
+  }
+  /* 调休日按哪一天的课表上课：正常上课日=当天星期；调休补课日=follow（默认当天星期，周末无）；假期/周末=0 */
+  function effectiveWeekday(info) {
+    if (!info) return 0;
+    if (info.status === 'school') return info.weekday <= 5 ? info.weekday : 0;
+    if (info.status === 'makeup') return info.follow || (info.weekday <= 5 ? info.weekday : 0);
+    return 0;
+  }
+  function normalizeTimetable(list) {
+    var out = [], seen = {};
+    (Array.isArray(list) ? list : []).forEach(function (x) {
+      if (!x || typeof x !== 'object') return;
+      var g = String(x.g || '').trim();
+      var d = Number(x.d), p = Number(x.p);
+      if (!g) return;
+      if (!(d >= 1 && d <= 7 && Math.floor(d) === d)) return;
+      if (!(p >= 1 && p <= 12 && Math.floor(p) === p)) return;
+      var k = g + '|' + d + '|' + p;
+      if (seen[k]) return; seen[k] = 1;
+      out.push({ g: g, d: d, p: p });
+    });
+    out.sort(function (a, b) { return a.d - b.d || a.p - b.p || (Number(a.g) || 0) - (Number(b.g) || 0) || String(a.g).localeCompare(String(b.g)); });
+    return out;
+  }
+  function normalizeTimetables(obj) {
+    var out = {};
+    if (obj && typeof obj === 'object') {
+      Object.keys(obj).forEach(function (k) {
+        if (termByKey(k) && Array.isArray(obj[k])) out[k] = normalizeTimetable(obj[k]);
+      });
+    }
+    if (!Object.prototype.hasOwnProperty.call(out, '2026-1')) out['2026-1'] = normalizeTimetable(DEFAULT_TIMETABLE);
+    return out;
+  }
+  /* 取某学期的课程表：没单独配的学期沿用此前最近一次配好的学期 */
+  function timetableFor(timetables, termKey) {
+    var tt = normalizeTimetables(timetables);
+    if (Object.prototype.hasOwnProperty.call(tt, termKey)) return { slots: tt[termKey].slice(), inheritedFrom: null, own: true };
+    var order = TERMS.map(function (t) { return t.key; });
+    var idx = order.indexOf(termKey);
+    for (var i = idx - 1; i >= 0; i--) {
+      if (Object.prototype.hasOwnProperty.call(tt, order[i])) return { slots: tt[order[i]].slice(), inheritedFrom: order[i], own: false };
+    }
+    return { slots: normalizeTimetable(DEFAULT_TIMETABLE), inheritedFrom: '2026-1', own: false };
+  }
+  /* 某天某个节次、按课表要上的合班 */
+  function timetableGroupsAt(timetables, termKey, date, period, custom) {
+    var info = dayInfo(date, custom);
+    var eff = effectiveWeekday(info);
+    if (!eff) return [];
+    var slots = timetableFor(timetables, termKey).slots;
+    var out = [];
+    slots.forEach(function (x) { if (x.d === eff && x.p === Number(period) && out.indexOf(x.g) < 0) out.push(x.g); });
+    return out;
+  }
+  /* 某天按课表的全部体育课（按节次排序） */
+  function timetableSlotsFor(timetables, termKey, date, custom) {
+    var info = dayInfo(date, custom);
+    var eff = effectiveWeekday(info);
+    if (!eff) return [];
+    var slots = timetableFor(timetables, termKey).slots;
+    return slots.filter(function (x) { return x.d === eff; }).sort(function (a, b) { return a.p - b.p || (Number(a.g) || 0) - (Number(b.g) || 0) || String(a.g).localeCompare(String(b.g)); });
+  }
+  function timetableSlotCount(timetables, termKey) { return timetableFor(timetables, termKey).slots.length; }
+
   /* ---------- 考勤场次 ---------- */
   function sessionKey(date, type, slot, group) { return date + '|' + type + '|' + slot + '|' + group; }
   function makeSession(date, type, slot, group) {
@@ -820,7 +1099,12 @@ window.BUILD = "2026-12-23 18:41";
     stateOf: stateOf, noteOf: noteOf, sessionCovers: sessionCovers,
     sessionTitle: sessionTitle, sessionGroupLabel: sessionGroupLabel, sessionStats: sessionStats,
     studentTerm: studentTerm, termOverview: termOverview, termSessionCounts: termSessionCounts,
-    scoreText: scoreText, rateText: rateText
+    scoreText: scoreText, rateText: rateText,
+    SCHOOL_CAL: SCHOOL_CAL, DEFAULT_TIMETABLE: DEFAULT_TIMETABLE,
+    normalizeCustom: normalizeCustom, dayInfo: dayInfo, effectiveWeekday: effectiveWeekday,
+    normalizeTimetable: normalizeTimetable, normalizeTimetables: normalizeTimetables,
+    timetableFor: timetableFor, timetableGroupsAt: timetableGroupsAt, timetableSlotsFor: timetableSlotsFor,
+    timetableSlotCount: timetableSlotCount
   };
 });
 </script>
@@ -835,12 +1119,16 @@ window.BUILD = "2026-12-23 18:41";
   var state = {
     roster: [], rosterMeta: { importedAt: null, exportedAt: null, source: '' },
     sessions: {}, exempt: {}, settings: Q.defaultSettings(),
+    timetables: Q.normalizeTimetables({}), calCustom: [],
     tab: 'roll', term: Q.currentTerm(),
     rollDate: todayStr(), rollMode: 'pe', rollPeriod: null,
     logType: 'all',
-    sumCls: 'all', sumFilter: 'all', sumQ: '', sumSort: 'risk'
+    sumCls: 'all', sumFilter: 'all', sumQ: '', sumSort: 'risk',
+    schedDate: todayStr(), schedMonth: todayStr().slice(0, 7),
+    ttEditGroup: null, ttEditTerm: null
   };
-  var sheetState = { key: null, q: '' };
+  var sheetState = { key: null, q: '', selMode: false, sel: {} };
+  function esc2(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
   /* ---------- 小工具 ---------- */
   function $(s, root) { return (root || document).querySelector(s); }
@@ -860,10 +1148,38 @@ window.BUILD = "2026-12-23 18:41";
     return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
   }
   function stamp() { var d = new Date(); return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes()); }
-  function toast(msg) {
+  function toast(msg, action) {
     var t = $('#toast'); if (!t) return;
-    t.textContent = msg; t.classList.add('on'); clearTimeout(t._h);
-    t._h = setTimeout(function () { t.classList.remove('on'); }, 1900);
+    clearTimeout(t._h);
+    if (action && action.fn) {
+      t.innerHTML = '<span>' + esc(msg) + '</span><button type="button" id="toastAct">' + esc(action.label || '撤销') + '</button>';
+      var b = t.querySelector('#toastAct');
+      b.onclick = function () {
+        t.classList.remove('on'); clearTimeout(t._h);
+        try { action.fn(); } catch (e) { }
+      };
+      t.classList.add('on', 'has-act');
+      t._h = setTimeout(function () { t.classList.remove('on', 'has-act'); }, 7000);
+    } else {
+      t.classList.remove('has-act');
+      t.textContent = msg; t.classList.add('on');
+      t._h = setTimeout(function () { t.classList.remove('on'); }, 1900);
+    }
+  }
+  function deepCopy(o) { return JSON.parse(JSON.stringify(o)); }
+  /* 可撤销的整态快照（撤销上一次删除 / 批量修改等） */
+  function snapshot() {
+    return { sessions: deepCopy(state.sessions), exempt: deepCopy(state.exempt), roster: deepCopy(state.roster), rosterMeta: deepCopy(state.rosterMeta) };
+  }
+  function restoreSnap(snap, after) {
+    if (!snap) return;
+    if (snap.sessions !== undefined) state.sessions = deepCopy(snap.sessions);
+    if (snap.exempt !== undefined) state.exempt = deepCopy(snap.exempt);
+    if (snap.roster !== undefined) state.roster = deepCopy(snap.roster);
+    if (snap.rosterMeta !== undefined) state.rosterMeta = deepCopy(snap.rosterMeta);
+    save(); render();
+    if (after) after();
+    toast('已撤销');
   }
   function curTerm() { return Q.termByKey(state.term) || TERMS[0]; }
   function fmtScore(v) { return v == null ? '—' : Number(v).toFixed(1); }
@@ -898,13 +1214,16 @@ window.BUILD = "2026-12-23 18:41";
       state.settings = Q.normalizeSettings(d.settings);
       /* 旧版默认节次 2–7：现在作息是每天 7 节（上午 1–4、下午 5–7），未改过节次的自动升到 1–7 */
       if (state.settings.periods.join(',') === '2,3,4,5,6,7') state.settings.periods = [1, 2, 3, 4, 5, 6, 7];
+      state.timetables = Q.normalizeTimetables(d.timetables);
+      state.calCustom = Q.normalizeCustom(d.calCustom);
     } catch (e) { /* 损坏的数据忽略，从空白开始 */ }
   }
   function save() {
     try {
       localStorage.setItem(KEY, JSON.stringify({
         v: 1, roster: state.roster, rosterMeta: state.rosterMeta,
-        sessions: state.sessions, exempt: state.exempt, settings: state.settings
+        sessions: state.sessions, exempt: state.exempt, settings: state.settings,
+        timetables: state.timetables, calCustom: state.calCustom
       }));
     } catch (e) { toast('保存失败：存储空间不足'); }
   }
@@ -969,6 +1288,7 @@ window.BUILD = "2026-12-23 18:41";
     if (state.tab === 'roll') renderRoll();
     else if (state.tab === 'log') renderLog();
     else if (state.tab === 'sum') renderSum();
+    else if (state.tab === 'sched') renderSched();
     else renderData();
   }
 
@@ -985,6 +1305,33 @@ window.BUILD = "2026-12-23 18:41";
       .sort(function (a, b) { return (a.s.type === 'pe' ? 0 : 1) - (b.s.type === 'pe' ? 0 : 1) || (Number(a.s.slot) || 0) - (Number(b.s.slot) || 0) || String(a.s.at || '').localeCompare(String(b.s.at || '')); });
   }
 
+  function ttTermOfDate(date) {
+    var tk = Q.termOfDate(date);
+    return Q.termByKey(tk) ? tk : state.term;
+  }
+  function schedSlots(date) { return Q.timetableSlotsFor(state.timetables, ttTermOfDate(date), date, state.calCustom); }
+  function schedGroups(date, period) { return Q.timetableGroupsAt(state.timetables, ttTermOfDate(date), date, period, state.calCustom); }
+  function groupShortLabel(key) {
+    var g = Q.groupByKey(state.roster, key);
+    if (g) return g.short;
+    var parts = String(key).split('-');
+    return parts.length > 1 ? parts.join('·') + '班' : key + '班';
+  }
+  function defaultPeriodFor(date) {
+    if (!state.roster.length) return state.settings.periods[0];
+    var slots = schedSlots(date);
+    if (slots.length) return slots[0].p;
+    return state.settings.periods[0];
+  }
+  function setRollDate(d) {
+    state.rollDate = d;
+    if (state.rollMode === 'pe') {
+      var p = defaultPeriodFor(d);
+      if (state.settings.periods.indexOf(p) >= 0) state.rollPeriod = p;
+    }
+    renderRoll();
+  }
+
   function renderRoll() {
     var view = $('#view'); view.innerHTML = '';
     if (!state.roster.length) { view.appendChild(emptyRosterCard()); return; }
@@ -995,11 +1342,11 @@ window.BUILD = "2026-12-23 18:41";
     /* 日期卡 */
     var dc = el('div', 'card datecard');
     var row = el('div', 'date-row');
-    var prev = el('button', 'arrow', '‹'); prev.setAttribute('aria-label', '前一天'); prev.onclick = function () { state.rollDate = addDays(date, -1); renderRoll(); };
-    var next = el('button', 'arrow', '›'); next.setAttribute('aria-label', '后一天'); next.onclick = function () { state.rollDate = addDays(date, 1); renderRoll(); };
+    var prev = el('button', 'arrow', '‹'); prev.setAttribute('aria-label', '前一天'); prev.onclick = function () { setRollDate(addDays(date, -1)); };
+    var next = el('button', 'arrow', '›'); next.setAttribute('aria-label', '后一天'); next.onclick = function () { setRollDate(addDays(date, 1)); };
     var main = el('label', 'date-main');
     var inp = el('input'); inp.type = 'date'; inp.value = date; inp.id = 'rollDate';
-    inp.onchange = function () { if (inp.value) { state.rollDate = inp.value; renderRoll(); } };
+    inp.onchange = function () { if (inp.value) setRollDate(inp.value); };
     main.appendChild(inp);
     main.appendChild(el('span', null, fmtCN(date) + ' ' + weekdayCN(date) + ' · ' + (T ? T.label + '（' + T.sub + '）· ' + T.note : '不在学期范围内')));
     row.appendChild(prev); row.appendChild(main); row.appendChild(next);
@@ -1008,7 +1355,7 @@ window.BUILD = "2026-12-23 18:41";
     [['今天', 0], ['昨天', -1]].forEach(function (x) {
       var d = x[1] === 0 ? todayStr() : addDays(todayStr(), x[1]);
       var b = el('button', d === date ? 'on' : '', x[0]);
-      b.onclick = function () { state.rollDate = d; renderRoll(); };
+      b.onclick = function () { setRollDate(d); };
       quick.appendChild(b);
     });
     dc.appendChild(quick);
@@ -1042,13 +1389,39 @@ window.BUILD = "2026-12-23 18:41";
           var t = Q.periodTime(p, date);
           var b = el('button', 'period-chip' + (state.rollPeriod === p ? ' on' : ''));
           b.dataset.period = String(p);
-          b.innerHTML = '<b>第' + p + '节</b><i>' + (t ? esc(t) : '—') + '</i>' + (anyRecorded(date, 'pe', p) ? '<em>已记</em>' : '');
-          b.title = Q.periodHalf(p) + '第' + p + '节' + (t ? ' · ' + t : '');
+          var sg = schedGroups(date, p);
+          var badge = '';
+          if (sg.length) {
+            var doneN = sg.filter(function (gk) { return !!state.sessions[Q.sessionKey(date, 'pe', p, gk)]; }).length;
+            if (doneN === 0) badge = '<em class="todo">未点</em>';
+            else if (doneN >= sg.length) badge = '<em>已点</em>';
+            else badge = '<em>' + doneN + '/' + sg.length + '</em>';
+          } else if (anyRecorded(date, 'pe', p)) badge = '<em>已记</em>';
+          b.innerHTML = '<b>第' + p + '节</b><i>' + (t ? esc(t) : '—') + '</i>' + badge;
+          b.title = Q.periodHalf(p) + '第' + p + '节' + (t ? ' · ' + t : '') + (sg.length ? ' · 课表：' + sg.map(groupShortLabel).join('、') : '');
           b.onclick = function () { state.rollPeriod = p; renderRoll(); };
           grid.appendChild(b);
         });
         view.appendChild(grid);
       });
+      /* 今日点名进度 */
+      var slotsToday = schedSlots(date);
+      var prog = el('div', 'prog-line'); prog.id = 'todayProg';
+      if (slotsToday.length) {
+        var doneCnt = 0, pend = [];
+        slotsToday.forEach(function (sl) {
+          if (state.sessions[Q.sessionKey(date, 'pe', sl.p, sl.g)]) doneCnt++;
+          else pend.push('第' + sl.p + '节 ' + groupShortLabel(sl.g));
+        });
+        prog.innerHTML = '<b>今日按课表 ' + slotsToday.length + ' 节体育课</b> · 已点 ' + doneCnt + ' 节' +
+          (pend.length ? '<span class="warn">未点：' + esc(pend.join('、')) + '</span>' : '<span class="ok">全部点完 ✓</span>');
+      } else {
+        var di = Q.dayInfo(date, state.calCustom);
+        var why = di.status === 'vacation' ? di.name : (di.status === 'holiday' ? di.name + '（法定节假日）' : (di.status === 'weekend' ? '周末' : (di.status === 'makeup' ? di.name + '（没有排体育课）' : '课表里没有体育课')));
+        prog.innerHTML = '<b>今日没有体育课</b><span>' + esc(why) + '</span>';
+      }
+      view.appendChild(prog);
+
       var curT = Q.periodTime(state.rollPeriod, date);
       view.appendChild(el('div', 'sec-title', '<b>选合班点名</b><small>' + Q.periodHalf(state.rollPeriod) + '第' + state.rollPeriod + '节' + (curT ? ' · ' + curT : '') + ' · 默认全到，只点异常</small>'));
 
@@ -1057,11 +1430,12 @@ window.BUILD = "2026-12-23 18:41";
         var sk = Q.sessionKey(date, 'pe', state.rollPeriod, g.key);
         var sess = state.sessions[sk];
         var st = sess ? Q.sessionStats(sess, members) : null;
-        var b = el('button', 'gcard' + (sess ? ' rec' : ''));
+        var b = el('button', 'gcard' + (sess ? ' rec' : '') + (schedGroups(date, state.rollPeriod).indexOf(g.key) >= 0 ? ' sched' : ''));
         b.dataset.group = g.key;
         var ic = g.classes.join('/');
+        var onSched = schedGroups(date, state.rollPeriod).indexOf(g.key) >= 0;
         b.innerHTML = '<span class="g-ic">' + esc(ic) + '</span>' +
-          '<span class="g-main"><b>' + esc(g.label) + '</b><span>' + members.length + ' 人 · 体育课合班 · 第' + state.rollPeriod + '节' + (Q.periodTime(state.rollPeriod, date) ? ' ' + esc(Q.periodTime(state.rollPeriod, date)) : '') + '</span></span>' +
+          '<span class="g-main"><b>' + esc(g.label) + (onSched ? '<em class="tt-tag">课表</em>' : '') + '</b><span>' + members.length + ' 人 · 体育课合班 · 第' + state.rollPeriod + '节' + (Q.periodTime(state.rollPeriod, date) ? ' ' + esc(Q.periodTime(state.rollPeriod, date)) : '') + '</span></span>' +
           '<span class="g-st">' + (sess
             ? '<span class="st done">✓ 已记录</span><span class="g-sub' + (st.abnormal ? ' warn' : '') + '">' + esc(fmtStatsBrief(st)) + '</span>'
             : '<span class="st none">未记录</span><span class="g-sub">点开点名 ›</span>') + '</span>';
@@ -1118,13 +1492,103 @@ window.BUILD = "2026-12-23 18:41";
       toast('已记为全部出勤，点姓名标异常');
     }
     sheetState.key = key; sheetState.q = '';
+    sheetState.selMode = false; sheetState.sel = {};
     renderRollSheet();
   }
   function closeSheet() { var l = $('#layer'); if (l) l.innerHTML = ''; }
   function closeMarkModal() {
     var m = $('#layer .mmask'); if (m && m.parentNode) m.parentNode.removeChild(m);
   }
-  function refreshSheet() { fillSheetCounts(); fillSheetBody(); }
+  function refreshSheet() { fillSheetCounts(); fillSheetBody(); refreshSheetTools(); }
+
+  /* 当天同一合班更早的一场（用于「沿用上节异常」） */
+  function slotOrder(s) {
+    if (s.type === 'recess') return s.slot === 'am' ? 0 : (s.slot === 'pm' ? 8 : 4);
+    return Number(s.slot) || 0;
+  }
+  function prevSessionFor(s) {
+    if (!s) return null;
+    var best = null, bestKey = '';
+    Object.keys(state.sessions).forEach(function (k) {
+      var x = state.sessions[k];
+      if (!x || k === Q.sessionKey(s.date, s.type, s.slot, s.group)) return;
+      if (x.type !== s.type || x.group !== s.group) return;
+      if (!x.marks || !Object.keys(x.marks).length) return;
+      /* 只看比当前这场更早的：先比日期，同一天再比节次 */
+      var before = x.date < s.date || (x.date === s.date && slotOrder(x) < slotOrder(s));
+      if (!before) return;
+      var key = x.date + '|' + ('000' + slotOrder(x)).slice(-3);
+      if (key > bestKey) { best = x; bestKey = key; }
+    });
+    return best;
+  }
+  function paintTile(t, st, s) {
+    var v = Q.stateOf(s, st.id);
+    var note = Q.noteOf(s, st.id);
+    var sel = !!sheetState.sel[st.id];
+    t.className = 'tile s-' + v + (sel ? ' sel' : '') + (sheetState.selMode ? ' selmode' : '');
+    t.innerHTML = '<span class="tflag">' + (sel ? '✓' : (v ? Q.STATE_SHORT[v] : '')) + '</span><b>' + esc(st.name) + '</b><i>' +
+      (v ? esc(Q.STATE_LABEL[v]) + (note ? ' · ' + esc(note) : '') : esc(st.no || '')) + '</i>';
+  }
+  function refreshSheetTools() {
+    var bar = $('#batchBar'), del = $('#sheetDel'), done = $('#sheetDone'), selBtn = $('#sheetSelBtn');
+    if (selBtn) selBtn.textContent = sheetState.selMode ? '取消多选' : '多选';
+    if (bar) {
+      bar.classList.toggle('on', sheetState.selMode);
+      var n = Object.keys(sheetState.sel).length;
+      var cnt = bar.querySelector('.bcnt');
+      if (cnt) cnt.innerHTML = '已选 <b>' + n + '</b> 人';
+    }
+    if (del) del.style.display = sheetState.selMode ? 'none' : '';
+    if (done) { done.style.display = sheetState.selMode ? 'none' : ''; }
+  }
+  function toggleSel(sid) {
+    if (sheetState.sel[sid]) delete sheetState.sel[sid]; else sheetState.sel[sid] = 1;
+    var s = state.sessions[sheetState.key];
+    var stu = null;
+    for (var i = 0; i < state.roster.length; i++) if (state.roster[i].id === sid) { stu = state.roster[i]; break; }
+    var t = $('#sheetBody .tile[data-sid="' + sid + '"]');
+    if (t && stu && s) paintTile(t, stu, s);
+    refreshSheetTools();
+  }
+  function applyBatch(v) {
+    var s = state.sessions[sheetState.key]; if (!s) return;
+    var ids = Object.keys(sheetState.sel);
+    if (!ids.length) { toast('先点选要标记的学生'); return; }
+    var snap = snapshot();
+    ids.forEach(function (sid) { if (v === '') delete s.marks[sid]; else s.marks[sid] = v; });
+    save();
+    sheetState.selMode = false; sheetState.sel = {};
+    refreshSheet();
+    var key = sheetState.key;
+    toast('已把 ' + ids.length + ' 人标为「' + Q.STATE_LABEL[v] + '」', { label: '撤销', fn: function () {
+      restoreSnap(snap, function () { if (state.sessions[key]) { sheetState.selMode = false; sheetState.sel = {}; renderRollSheet(); } else closeSheet(); });
+    } });
+  }
+  function carryOverPrev() {
+    var s = state.sessions[sheetState.key]; if (!s) return;
+    var prev = prevSessionFor(s);
+    if (!prev) { toast('这个合班还没有更早的记录可沿用'); return; }
+    var snap = snapshot();
+    var map = {};
+    state.roster.forEach(function (st) { map[st.id] = st; });
+    var n = 0;
+    Object.keys(prev.marks || {}).forEach(function (sid) {
+      var v = Q.validState(prev.marks[sid]);
+      if (!v) return;
+      if (!map[sid] || !Q.sessionCovers(s, map[sid].cls)) return;
+      if (s.marks[sid]) return;
+      s.marks[sid] = v;
+      if (prev.notes && prev.notes[sid]) s.notes[sid] = prev.notes[sid];
+      n++;
+    });
+    if (!n) { toast('上次的异常名单已经都在这里了'); return; }
+    save(); refreshSheet();
+    var key = sheetState.key;
+    toast('已沿用上次异常 ' + n + ' 人', { label: '撤销', fn: function () {
+      restoreSnap(snap, function () { if (state.sessions[key]) { sheetState.selMode = false; sheetState.sel = {}; renderRollSheet(); } else closeSheet(); });
+    } });
+  }
 
   function renderRollSheet() {
     var key = sheetState.key;
@@ -1140,7 +1604,10 @@ window.BUILD = "2026-12-23 18:41";
     allBtn.onclick = function () {
       if (!s.marks || !Object.keys(s.marks).length) { toast('本来就是全到'); return; }
       if (!confirm('把本次所有异常恢复为出勤？')) return;
-      s.marks = {}; s.notes = {}; save(); refreshSheet(); toast('已恢复全到');
+      var snap = snapshot();
+      var k2 = sheetState.key;
+      s.marks = {}; s.notes = {}; save(); refreshSheet();
+      toast('已恢复全到', { label: '撤销', fn: function () { restoreSnap(snap, function () { if (state.sessions[k2]) renderRollSheet(); }); } });
     };
     hd.appendChild(back); hd.appendChild(ttl); hd.appendChild(allBtn);
     root.appendChild(hd);
@@ -1148,17 +1615,37 @@ window.BUILD = "2026-12-23 18:41";
     var counts = el('div', 'counts'); counts.id = 'sheetCounts'; root.appendChild(counts);
 
     var sr = el('div', 'sheet-search');
-    var si = el('input'); si.type = 'search'; si.id = 'sheetQ'; si.placeholder = '搜姓名 / 学号（点姓名改状态）'; si.value = sheetState.q;
+    var si = el('input'); si.type = 'search'; si.id = 'sheetQ'; si.placeholder = sheetState.selMode ? '搜姓名 / 学号（点名字勾选）' : '搜姓名 / 学号（点姓名改状态）'; si.value = sheetState.q;
     si.oninput = function () { sheetState.q = si.value; fillSheetBody(); };
-    sr.appendChild(si); root.appendChild(sr);
+    var selBtn = el('button', 'sheet-tool', sheetState.selMode ? '取消多选' : '多选'); selBtn.id = 'sheetSelBtn';
+    selBtn.onclick = function () {
+      sheetState.selMode = !sheetState.selMode; sheetState.sel = {};
+      fillSheetBody(); refreshSheetTools();
+      si.placeholder = sheetState.selMode ? '搜姓名 / 学号（点名字勾选）' : '搜姓名 / 学号（点姓名改状态）';
+    };
+    sr.appendChild(si); sr.appendChild(selBtn); root.appendChild(sr);
 
     var bd = el('div', 'bd'); bd.id = 'sheetBody'; root.appendChild(bd);
+
+    /* 底部：多选批量操作条（多选时替代「删除本次/完成」） */
+    var bar = el('div', 'batch-bar'); bar.id = 'batchBar';
+    var cnt = el('span', 'bcnt', '已选 <b>0</b> 人');
+    bar.appendChild(cnt);
+    [['bing', '病假'], ['shi', '事假'], ['kuang', '旷课'], ['gong', '因公'], ['', '恢复出勤']].forEach(function (x) {
+      var b = el('button', x[0] || 'ok', x[1]);
+      b.dataset.v = x[0];
+      b.onclick = function () { applyBatch(x[0]); };
+      bar.appendChild(b);
+    });
+    root.appendChild(bar);
 
     var foot = el('div', 'sheet-foot');
     var del = el('button', 'danger', '删除本次'); del.id = 'sheetDel';
     del.onclick = function () {
       if (!confirm('删除本次考勤记录（' + Q.sessionTitle(s) + ' · ' + Q.sessionGroupLabel(s, state.roster) + ' · ' + fmtCN(s.date) + '）？')) return;
-      delete state.sessions[key]; save(); closeSheet(); render(); toast('已删除本次记录');
+      var snap = snapshot();
+      delete state.sessions[sheetState.key]; save(); closeSheet(); render();
+      toast('已删除本次考勤', { label: '撤销', fn: function () { restoreSnap(snap); } });
     };
     var done = el('button', 'primary', '完成'); done.id = 'sheetDone';
     done.onclick = function () { closeSheet(); render(); };
@@ -1178,6 +1665,13 @@ window.BUILD = "2026-12-23 18:41";
     box.appendChild(el('span', 'c bing', '病假 <b>' + st.bing + '</b>'));
     box.appendChild(el('span', 'c kuang', '旷课 <b>' + st.kuang + '</b>'));
     box.appendChild(el('span', 'c gong', '因公 <b>' + st.gong + '</b>'));
+    var prev = prevSessionFor(s);
+    if (prev && prev.marks && Object.keys(prev.marks).length) {
+      var cb = el('button', 'c act', '↩ 沿用上次异常'); cb.id = 'sheetCarry';
+      cb.title = '把这个合班上一次记录里的病假 / 事假 / 旷课 / 因公带过来（已标的不覆盖）';
+      cb.onclick = carryOverPrev;
+      box.appendChild(cb);
+    }
   }
 
   function fillSheetBody() {
@@ -1194,15 +1688,26 @@ window.BUILD = "2026-12-23 18:41";
       var ab = list.filter(function (st) { return Q.stateOf(s, st.id) !== ''; }).length;
       var h = el('div', 'csec-h');
       h.innerHTML = '<b>' + cls + '班</b><span>' + list.length + ' 人</span>' + (ab ? '<span class="badge">异常 ' + ab + ' 处</span>' : '<span class="badge" style="color:var(--green);background:var(--green-soft)">全到</span>');
+      if (sheetState.selMode) {
+        var allSel = list.every(function (st) { return !!sheetState.sel[st.id]; });
+        var cb = el('button', 'csel', allSel ? '取消本班' : '选本班');
+        cb.onclick = function () {
+          if (allSel) list.forEach(function (st) { delete sheetState.sel[st.id]; });
+          else list.forEach(function (st) { sheetState.sel[st.id] = 1; });
+          fillSheetBody(); refreshSheetTools();
+        };
+        h.appendChild(cb);
+      }
       sec.appendChild(h);
       var tiles = el('div', 'tiles');
       list.forEach(function (st) {
-        var v = Q.stateOf(s, st.id);
-        var note = Q.noteOf(s, st.id);
-        var t = el('button', 'tile s-' + v);
+        var t = el('button', 'tile');
         t.dataset.sid = st.id;
-        t.innerHTML = '<span class="tflag">' + (v ? Q.STATE_SHORT[v] : '') + '</span><b>' + esc(st.name) + '</b><i>' + (v ? esc(Q.STATE_LABEL[v]) + (note ? ' · ' + esc(note) : '') : esc(st.no || '')) + '</i>';
-        t.onclick = function () { openMarkModal(st.id); };
+        paintTile(t, st, s);
+        t.onclick = function () {
+          if (sheetState.selMode) toggleSel(st.id);
+          else openMarkModal(st.id);
+        };
         tiles.appendChild(t);
       });
       sec.appendChild(tiles);
@@ -1626,7 +2131,7 @@ window.BUILD = "2026-12-23 18:41";
   }
   function exportBackup() {
     state.settings.lastBackup = new Date().toISOString(); save();
-    var data = { app: 'qiandao', v: 1, exportedAt: new Date().toISOString(), roster: state.roster, rosterMeta: state.rosterMeta, sessions: state.sessions, exempt: state.exempt, settings: state.settings };
+    var data = { app: 'qiandao', v: 1, exportedAt: new Date().toISOString(), roster: state.roster, rosterMeta: state.rosterMeta, sessions: state.sessions, exempt: state.exempt, settings: state.settings, timetables: state.timetables, calCustom: state.calCustom };
     download('签到备份_' + stamp() + '.json', JSON.stringify(data, null, 1), 'application/json');
     renderData();
     toast('已导出签到备份');
@@ -1677,6 +2182,7 @@ window.BUILD = "2026-12-23 18:41";
     state.roster = res.students;
     state.rosterMeta = { importedAt: new Date().toISOString(), exportedAt: res.exportedAt || null, source: '体测成绩备份' };
     state.sumCls = 'all'; state.sumFilter = 'all'; state.sumQ = '';
+    if (state.rollMode === 'pe') state.rollPeriod = defaultPeriodFor(state.rollDate);
     save();
     var cs = Q.classStats(state.roster);
     toast('已导入名单：' + state.roster.length + ' 人 · ' + cs.length + ' 个班');
@@ -1696,14 +2202,21 @@ window.BUILD = "2026-12-23 18:41";
     try { raw = JSON.parse(text); } catch (e) { toast('文件不是有效的 JSON'); return; }
     if (raw && raw.app === 'qiandao') {
       if (!confirm('用备份覆盖当前的名单、考勤和设置？')) return;
+      var prevSnap = snapshot();
+      var prevTT = deepCopy(state.timetables), prevCal = deepCopy(state.calCustom);
       state.roster = Q.normalizeRoster(raw.roster || []);
       state.rosterMeta = { importedAt: (raw.rosterMeta && raw.rosterMeta.importedAt) || null, exportedAt: (raw.rosterMeta && raw.rosterMeta.exportedAt) || null, source: (raw.rosterMeta && raw.rosterMeta.source) || '' };
       state.sessions = (raw.sessions && typeof raw.sessions === 'object') ? raw.sessions : {};
       state.exempt = (raw.exempt && typeof raw.exempt === 'object') ? raw.exempt : {};
       state.settings = Q.normalizeSettings(raw.settings);
+      if (raw.timetables) state.timetables = Q.normalizeTimetables(raw.timetables);
+      if (raw.calCustom) state.calCustom = Q.normalizeCustom(raw.calCustom);
       state.sumCls = 'all'; state.sumFilter = 'all'; state.sumQ = '';
       save(); render();
-      toast('已恢复签到备份：' + state.roster.length + ' 人 · ' + Object.keys(state.sessions).length + ' 场考勤');
+      toast('已恢复签到备份：' + state.roster.length + ' 人 · ' + Object.keys(state.sessions).length + ' 场考勤', { label: '撤销', fn: function () {
+        state.timetables = prevTT; state.calCustom = prevCal;
+        restoreSnap(prevSnap);
+      } });
       return;
     }
     if (raw && Array.isArray(raw.students)) {
@@ -1765,7 +2278,9 @@ window.BUILD = "2026-12-23 18:41";
     var bb2 = el('button', 'btn', '导入签到备份（覆盖当前数据）'); bb2.id = 'impBackup'; bb2.onclick = function () { pickFile(handleBackupFile); };
     c3.appendChild(bb1); c3.appendChild(bb2);
     var dbak = daysSinceBackup();
-    c3.appendChild(el('div', 'note', '上次备份：' + (state.settings.lastBackup ? fmtDT(state.settings.lastBackup) : '还没有导出过') + (dbak != null ? '（' + dbak + ' 天前）' : '') + '。考勤只保存在这台手机，换手机或清理 Safari 数据前请先导出备份；这里也可以直接选体测成绩的 JSON 备份来导入名单。'));
+    var bakNote = '上次备份：' + (state.settings.lastBackup ? fmtDT(state.settings.lastBackup) : '还没有导出过') + (dbak != null ? '（' + dbak + ' 天前）' : '') + '。考勤、课表只保存在这台手机，换手机或清理 Safari 数据前请先导出备份；这里也可以直接选体测成绩的 JSON 备份来导入名单。';
+    var bakEl = el('div', 'note' + (dbak != null && dbak >= 14 ? ' warn-text' : ''), bakNote);
+    c3.appendChild(bakEl);
     view.appendChild(c3);
 
     /* 清空 */
@@ -1774,13 +2289,17 @@ window.BUILD = "2026-12-23 18:41";
     bc1.onclick = function () {
       var n = Object.keys(state.sessions).length;
       if (!n) { toast('还没有考勤记录'); return; }
-      if (!confirm('将删除全部 ' + n + ' 场考勤记录（含事假 / 病假 / 备注 / 免修标记），不可恢复。确定？')) return;
-      state.sessions = {}; state.exempt = {}; save(); render(); toast('已清空考勤记录');
+      if (!confirm('将删除全部 ' + n + ' 场考勤记录（含事假 / 病假 / 备注 / 免修标记）。确定？')) return;
+      var snapClear = snapshot();
+      state.sessions = {}; state.exempt = {}; save(); render();
+      toast('已清空 ' + n + ' 场考勤记录', { label: '撤销', fn: function () { restoreSnap(snapClear); } });
     };
     var bc2 = el('button', 'btn danger', '清空名单（连同考勤一起清空）'); bc2.id = 'clearRoster';
     bc2.onclick = function () {
-      if (!confirm('将清空名单、全部考勤和免修标记，不可恢复。确定？')) return;
-      state.roster = []; state.rosterMeta = { importedAt: null, exportedAt: null, source: '' }; state.sessions = {}; state.exempt = {}; save(); render(); toast('已清空名单和考勤');
+      if (!confirm('将清空名单、全部考勤和免修标记。确定？')) return;
+      var snapRoster = snapshot();
+      state.roster = []; state.rosterMeta = { importedAt: null, exportedAt: null, source: '' }; state.sessions = {}; state.exempt = {}; save(); render();
+      toast('已清空名单和考勤', { label: '撤销', fn: function () { restoreSnap(snapRoster); } });
     };
     c4.appendChild(bc1); c4.appendChild(bc2); view.appendChild(c4);
 
@@ -1794,6 +2313,323 @@ window.BUILD = "2026-12-23 18:41";
       '石家庄市执行省级统一方案；市级 / 学校如有更细的考勤口径，请以学校通知为准，并在上面「计分规则」里调整额度。'));
     c5.appendChild(el('div', 'footnote', '构建时间 ' + (window.BUILD || '') + ' · 版本 1.0'));
     view.appendChild(c5);
+  }
+
+  /* ================= 课表 / 校历 ================= */
+  function mondayOf(dateStr) {
+    var d = parseDate(dateStr);
+    var dow = d.getDay();
+    var diff = dow === 0 ? -6 : 1 - dow;
+    d.setDate(d.getDate() + diff);
+    return fmtYMD(d);
+  }
+  function weekdayShort(w) { return ['周一', '周二', '周三', '周四', '周五', '周六', '周日'][w - 1] || ''; }
+  function infoStatusText(info) {
+    if (info.status === 'vacation') return info.name + '（' + (info.official ? '官方' : '预计') + '）';
+    if (info.status === 'holiday') return (info.name || '放假') + (info.custom ? '（自定义）' : ' · 法定节假日');
+    if (info.status === 'makeup') return (info.name || '调休补课') + (info.follow ? ' · 按' + weekdayShort(info.follow) + '课表' : '');
+    if (info.status === 'weekend') return '周末';
+    return '正常上课';
+  }
+  function schedGroupList() {
+    if (state.roster.length) return Q.groups(state.roster);
+    var arr = [];
+    for (var a = 1; a <= 9; a += 2) arr.push({ key: a + '-' + (a + 1), classes: [a, a + 1], label: a + ' / ' + (a + 1) + '班', short: a + '·' + (a + 1) + '班' });
+    return arr;
+  }
+  function slotDetailHtml(d, slots) {
+    if (!slots.length) return '<div class="note">当天没有体育课</div>';
+    var html = '<div class="slot-list">';
+    slots.forEach(function (sl) {
+      var t = Q.periodTime(sl.p, d);
+      html += '<span class="slot-chip"><b>' + esc(groupShortLabel(sl.g)) + '</b><i>第' + sl.p + '节</i><em>' + esc(t || '') + '</em></span>';
+    });
+    return html + '</div>';
+  }
+  function schedDateTag(info, slots) {
+    if (info.status === 'vacation') return '<span class="d-tag vac">' + esc(info.name) + '</span>';
+    if (info.status === 'holiday') return '<span class="d-tag hol">' + esc(info.name || '假') + '</span>';
+    if (info.status === 'makeup') return '<span class="d-tag mk">' + (info.follow ? '调休·上' + weekdayShort(info.follow) : '调休') + '</span>';
+    if (info.status === 'weekend') return '<span class="d-tag wk">周末</span>';
+    if (slots.length) return '<span class="d-tag sch">' + slots.length + ' 节体育课</span>';
+    return '<span class="d-tag sch none">无体育课</span>';
+  }
+
+  function renderSched() {
+    var view = $('#view'); view.innerHTML = '';
+    var T = curTerm();
+    var ttInfo = Q.timetableFor(state.timetables, state.term);
+    var selected = state.schedDate;
+    var mon = mondayOf(selected);
+    var today = todayStr();
+
+    /* 本周课程 */
+    var wc = el('div', 'card sched-card'); wc.id = 'weekCard';
+    var hd = el('div', 'sched-hd');
+    hd.appendChild(el('h3', null, '本周课程 <small>' + fmtCN(mon) + '–' + fmtCN(addDays(mon, 6)) + '</small>'));
+    var nav = el('div', 'sched-nav');
+    var bPrev = el('button', null, '‹'); bPrev.setAttribute('aria-label', '上一周'); bPrev.onclick = function () { state.schedDate = addDays(selected, -7); renderSched(); };
+    var bToday = el('button', null, '今天'); bToday.onclick = function () { state.schedDate = todayStr(); state.schedMonth = state.schedDate.slice(0, 7); renderSched(); };
+    var bNext = el('button', null, '›'); bNext.setAttribute('aria-label', '下一周'); bNext.onclick = function () { state.schedDate = addDays(selected, 7); renderSched(); };
+    nav.appendChild(bPrev); nav.appendChild(bToday); nav.appendChild(bNext);
+    hd.appendChild(nav); wc.appendChild(hd);
+    for (var i = 0; i < 7; i++) {
+      var d = addDays(mon, i);
+      var info = Q.dayInfo(d, state.calCustom);
+      var slots = schedSlots(d);
+      var row = el('button', 'sday st-' + info.status + (d === today ? ' today' : '') + (d === selected ? ' cur' : ''));
+      row.dataset.date = d;
+      row.innerHTML = '<span class="sd-date"><b>' + fmtCN(d).replace('月', '/').replace('日', '') + '</b><i>' + weekdayCN(d) + (d === today ? ' · 今' : '') + '</i></span>' +
+        '<span class="sd-main">' + schedDateTag(info, slots) +
+        (info.status === 'school' || info.status === 'makeup' ? slotDetailHtml(d, slots) : '<span class="sd-off">' + esc(infoStatusText(info)) + '</span>') +
+        '</span><span class="larrow">›</span>';
+      row.onclick = (function (dd) { return function () { state.schedDate = dd; state.schedMonth = dd.slice(0, 7); renderSched(); }; })(d);
+      wc.appendChild(row);
+    }
+    view.appendChild(wc);
+
+    /* 选中日期详情 */
+    var sinfo = Q.dayInfo(selected, state.calCustom);
+    var sslots = schedSlots(selected);
+    var dc = el('div', 'card sched-detail'); dc.id = 'schedDetail';
+    var dh = el('div', 'sd-head');
+    dh.innerHTML = '<b>' + fmtCN(selected) + ' ' + weekdayCN(selected) + '</b>' + schedDateTag(sinfo, sslots);
+    dc.appendChild(dh);
+    if (sinfo.status === 'vacation') {
+      var vv = null;
+      Q.SCHOOL_CAL.vacations.forEach(function (v) { if (selected >= v.start && selected <= v.end) vv = v; });
+      dc.appendChild(el('div', 'sd-big', '<b>' + esc(sinfo.name) + '</b> · 没有课' + (vv ? '<br><small>' + fmtCN(vv.start) + ' – ' + fmtCN(vv.end) + ' · ' + (sinfo.official ? '官方公布' : '预计（待公布）') + '</small>' : '')));
+      if (sinfo.note && !sinfo.custom) dc.appendChild(el('div', 'note', esc(sinfo.note)));
+      if (sinfo.makeupInVacation) dc.appendChild(el('div', 'note', '这一天同时是国务院调休上班日，但学校在放假，不补课。'));
+    } else if (sinfo.status === 'holiday') {
+      dc.appendChild(el('div', 'sd-big', '<b>' + esc(sinfo.name || '放假') + '</b> · 放假，没有课'));
+      if (sinfo.note) dc.appendChild(el('div', 'note', esc(sinfo.note)));
+    } else if (sinfo.status === 'weekend') {
+      dc.appendChild(el('div', 'sd-big', '<b>周末</b> · 没有课'));
+    } else if (sinfo.status === 'makeup') {
+      dc.appendChild(el('div', 'sd-big', '<b>' + esc(sinfo.name || '调休补课') + '</b>' + (sinfo.follow ? ' · 按' + weekdayShort(sinfo.follow) + '的课表上课' : ' · 未指定按周几的课表（可在下方自定义）')));
+      dc.appendChild(el('div', '', slotDetailHtml(selected, sslots)));
+      if (sinfo.note) dc.appendChild(el('div', 'note', esc(sinfo.note)));
+    } else {
+      dc.appendChild(el('div', 'sd-big', '<b>正常上课</b> · 体育课 ' + sslots.length + ' 节'));
+      dc.appendChild(el('div', '', slotDetailHtml(selected, sslots)));
+    }
+    view.appendChild(dc);
+
+    /* 月历 */
+    var mc = el('div', 'card sched-card'); mc.id = 'monthCard';
+    var ym = state.schedMonth || today.slice(0, 7);
+    var y = Number(ym.slice(0, 4)), mo = Number(ym.slice(5, 7));
+    var mh = el('div', 'sched-hd');
+    mh.appendChild(el('h3', null, '校历 <small>' + y + ' 年 ' + mo + ' 月</small>'));
+    var mnav = el('div', 'sched-nav');
+    var mPrev = el('button', null, '‹'); mPrev.setAttribute('aria-label', '上个月'); mPrev.onclick = function () { var d2 = new Date(y, mo - 2, 1); state.schedMonth = fmtYMD(d2).slice(0, 7); renderSched(); };
+    var mNext = el('button', null, '›'); mNext.setAttribute('aria-label', '下个月'); mNext.onclick = function () { var d2 = new Date(y, mo, 1); state.schedMonth = fmtYMD(d2).slice(0, 7); renderSched(); };
+    mnav.appendChild(mPrev); mnav.appendChild(mNext);
+    mh.appendChild(mnav); mc.appendChild(mh);
+    var grid = el('div', 'cal-grid');
+    ['一', '二', '三', '四', '五', '六', '日'].forEach(function (w) { grid.appendChild(el('div', 'cal-wd', w)); });
+    var first = new Date(y, mo - 1, 1);
+    var firstDow = first.getDay() === 0 ? 7 : first.getDay();
+    var start = new Date(y, mo - 1, 1 - (firstDow - 1));
+    for (var k = 0; k < 42; k++) {
+      (function (cellDate) {
+        var ds = fmtYMD(cellDate);
+        var inMonth = cellDate.getMonth() === mo - 1;
+        var inf = Q.dayInfo(ds, state.calCustom);
+        var sl = schedSlots(ds);
+        var cls = 'cal-d st-' + inf.status + (inMonth ? '' : ' out') + (ds === today ? ' today' : '') + (ds === selected ? ' cur' : '') + (sl.length ? ' has' : '');
+        var b = el('button', cls);
+        b.dataset.date = ds;
+        var tag = '';
+        if (inf.status === 'vacation') tag = inf.name.slice(0, 1);
+        else if (inf.status === 'holiday') tag = '假';
+        else if (inf.status === 'makeup') tag = '调';
+        else if (inf.status === 'school' && sl.length) tag = sl.length + '节';
+        b.innerHTML = '<b>' + cellDate.getDate() + '</b>' + (tag ? '<small>' + tag + '</small>' : '');
+        b.onclick = function () { state.schedDate = ds; state.schedMonth = ds.slice(0, 7); renderSched(); window.scrollTo(0, 70); };
+        grid.appendChild(b);
+      })(new Date(start.getFullYear(), start.getMonth(), start.getDate() + k));
+    }
+    mc.appendChild(grid);
+    mc.appendChild(el('div', 'cal-legend', '<span><i class="lg hol"></i>法定节假日</span><span><i class="lg vac"></i>寒暑假</span><span><i class="lg mk"></i>调休补课</span><span><i class="lg sch"></i>有体育课</span>'));
+    view.appendChild(mc);
+
+    /* 我的课表 */
+    var tc = el('div', 'card sched-card'); tc.id = 'ttCard';
+    var th = el('div', 'sched-hd');
+    var srcText = ttInfo.own ? (state.term === '2026-1' && JSON.stringify(ttInfo.slots) === JSON.stringify(Q.normalizeTimetable(Q.DEFAULT_TIMETABLE)) ? '来自 Mac 日历' : '已自定义') : '沿用 ' + (Q.termByKey(ttInfo.inheritedFrom) ? Q.termByKey(ttInfo.inheritedFrom).label : ttInfo.inheritedFrom);
+    th.appendChild(el('h3', null, '我的课表 <small>' + T.label + ' · ' + srcText + ' · 共 ' + ttInfo.slots.length + ' 节</small>'));
+    var editBtn = el('button', 'sched-edit', '编辑课表'); editBtn.id = 'ttEdit';
+    editBtn.onclick = openTTEditor;
+    th.appendChild(editBtn); tc.appendChild(th);
+    if (ttInfo.slots.length) {
+      for (var wd = 1; wd <= 5; wd++) {
+        var daySlots = ttInfo.slots.filter(function (x) { return x.d === wd; });
+        var rowEl = el('div', 'tt-row');
+        rowEl.appendChild(el('span', 'tt-day', weekdayShort(wd)));
+        var chips = el('div', 'tt-chips');
+        if (!daySlots.length) chips.appendChild(el('span', 'tt-none', '无体育课'));
+        daySlots.forEach(function (sl) {
+          chips.appendChild(el('span', 'slot-chip', '<b>' + esc(groupShortLabel(sl.g)) + '</b><i>第' + sl.p + '节</i><em>' + esc(Q.periodTime(sl.p, addDays(mon, wd - 1)) || '') + '</em>'));
+        });
+        rowEl.appendChild(chips);
+        tc.appendChild(rowEl);
+      }
+    } else {
+      tc.appendChild(el('div', 'note', '这个学期还没有设置体育课，点右上角「编辑课表」添加。'));
+    }
+    tc.appendChild(el('div', 'note', '课表按「合班」排；没单独编辑的学期默认沿用上一学期。'));
+    view.appendChild(tc);
+
+    /* 校历与调休 */
+    var cc = el('div', 'card sched-card'); cc.id = 'calCard';
+    cc.appendChild(el('h3', null, '放假与调休 <small>石家庄义务教育 · 2026 级三年</small>'));
+    var vlist = el('div', 'cal-list');
+    Q.SCHOOL_CAL.vacations.forEach(function (v) {
+      vlist.appendChild(el('div', 'cal-item', '<span class="ci-n">' + v.name + '<em>' + (v.official ? '官方' : '预计') + '</em></span><span class="ci-d">' + v.start.slice(5).replace('-', '/') + ' – ' + v.end.slice(5).replace('-', '/') + '</span>'));
+    });
+    Q.SCHOOL_CAL.makeups.forEach(function (m) {
+      var inf = Q.dayInfo(m.date, []);
+      vlist.appendChild(el('div', 'cal-item mk', '<span class="ci-n">' + m.date.slice(5).replace('-', '/') + ' ' + weekdayCN(m.date) + ' ' + m.name + '<em>' + (inf.status === 'vacation' ? '寒假中，不上课' : (m.follow ? '上' + weekdayShort(m.follow) : '')) + '</em></span><span class="ci-d">' + esc(m.note || '') + '</span>'));
+    });
+    cc.appendChild(vlist);
+    cc.appendChild(el('div', 'note', '法定节假日 2026、2027 年按国务院办公厅通知；2028、2029 年放假安排尚未公布，公布后可在下面添加「放假」日期。调休补课日各校按周几上课可能不同，可删掉默认项后自己加。'));
+    if (state.calCustom.length) {
+      cc.appendChild(el('div', 'sec-title', '<b>自定义</b><small>优先于上面的默认校历</small>'));
+      state.calCustom.forEach(function (c, idx) {
+        var label = (c.type === 'off' ? '放假' : (c.type === 'makeup' ? '调休补课' + (c.follow ? '（按' + weekdayShort(c.follow) + '）' : '') : '学校上课')) + ' · ' + c.start + (c.end !== c.start ? ' 至 ' + c.end : '') + (c.name ? ' · ' + c.name : '');
+        var item = el('div', 'cal-custom-item');
+        item.appendChild(el('span', null, esc(label)));
+        var db = el('button', null, '删除');
+        db.onclick = function () { state.calCustom.splice(idx, 1); save(); renderSched(); toast('已删除自定义日期'); };
+        item.appendChild(db); cc.appendChild(item);
+      });
+    }
+    var form = el('div', 'cal-form');
+    form.innerHTML = '<h3 style="margin-top:14px">添加自定义 <small>临时放假 / 调休补课 / 学校上课</small></h3>';
+    var fRow1 = el('div', 'cf-row');
+    var fType = document.createElement('select'); fType.id = 'cfType';
+    [['off', '放假（无课）'], ['makeup', '调休补课（按周几课表）'], ['school', '学校上课（周末/假期补课）']].forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; fType.appendChild(op); });
+    var fName = document.createElement('input'); fName.type = 'text'; fName.id = 'cfName'; fName.placeholder = '名称（如：雪假 / 运动会停课）';
+    fRow1.appendChild(fType); fRow1.appendChild(fName); form.appendChild(fRow1);
+    var fRow2 = el('div', 'cf-row');
+    var fStart = document.createElement('input'); fStart.type = 'date'; fStart.id = 'cfStart'; fStart.value = selected;
+    var fEnd = document.createElement('input'); fEnd.type = 'date'; fEnd.id = 'cfEnd'; fEnd.value = selected;
+    var fFollow = document.createElement('select'); fFollow.id = 'cfFollow';
+    [['0', '按当天/不补'], ['1', '按周一课表'], ['2', '按周二课表'], ['3', '按周三课表'], ['4', '按周四课表'], ['5', '按周五课表']].forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; fFollow.appendChild(op); });
+    var fAdd = el('button', 'primary', '添加'); fAdd.id = 'cfAdd';
+    fAdd.onclick = function () {
+      var st = fStart.value, en = fEnd.value || st;
+      if (!st) { toast('先选开始日期'); return; }
+      if (en < st) { var tmp = st; st = en; en = tmp; }
+      state.calCustom.push({ start: st, end: en, type: fType.value, name: fName.value.trim(), follow: Number(fFollow.value) || 0 });
+      state.calCustom = Q.normalizeCustom(state.calCustom);
+      save(); renderSched(); toast('已添加自定义校历');
+    };
+    fRow2.appendChild(fStart); fRow2.appendChild(fEnd); fRow2.appendChild(fFollow); fRow2.appendChild(fAdd);
+    form.appendChild(fRow2);
+    cc.appendChild(form);
+    view.appendChild(cc);
+  }
+
+  /* ---------- 课表编辑器 ---------- */
+  function ensureTTOwn(tk) {
+    if (!Object.prototype.hasOwnProperty.call(state.timetables, tk)) {
+      state.timetables[tk] = Q.timetableFor(state.timetables, tk).slots.slice();
+    }
+  }
+  function openTTEditor() {
+    var tk = state.term;
+    ensureTTOwn(tk);
+    state.ttEditTerm = tk;
+    if (!state.ttEditGroup) state.ttEditGroup = schedGroupList()[0].key;
+    renderTTEditor();
+  }
+  function renderTTEditor() {
+    var tk = state.ttEditTerm || state.term;
+    var T = Q.termByKey(tk) || curTerm();
+    var groups = schedGroupList();
+    if (!groups.some(function (g) { return g.key === state.ttEditGroup; })) state.ttEditGroup = groups[0].key;
+    var gk = state.ttEditGroup;
+    var slots = state.timetables[tk] || [];
+    var layer = $('#layer'); layer.innerHTML = '';
+    var root = el('div', 'sheet'); root.id = 'ttSheet';
+    var hd = el('div', 'hd');
+    var back = el('button', 'back hd-l', '‹ 返回'); back.onclick = function () { closeSheet(); renderSched(); };
+    var ttl = el('div', 'ttl', '编辑课表 · ' + T.label);
+    var okb = el('button', 'hd-r', '完成'); okb.onclick = function () { closeSheet(); renderSched(); toast('课表已保存'); };
+    hd.appendChild(back); hd.appendChild(ttl); hd.appendChild(okb); root.appendChild(hd);
+    var bd = el('div', 'bd');
+    bd.appendChild(el('div', 'note', '先选合班，再点下面的格子：亮着 = 那天那节有体育课。修改自动保存到「' + T.label + '」；没动过的学期会沿用上一学期。'));
+    var gchips = el('div', 'chips');
+    groups.forEach(function (g) {
+      var b = el('button', 'chip' + (g.key === gk ? ' on' : ''), esc(g.short || g.label));
+      b.dataset.g = g.key;
+      b.onclick = function () { state.ttEditGroup = g.key; renderTTEditor(); };
+      gchips.appendChild(b);
+    });
+    bd.appendChild(gchips);
+    var countEl = el('div', 'note tt-count');
+    function updateCount() {
+      var n = (state.timetables[tk] || []).length;
+      countEl.innerHTML = '本学期共 <b>' + n + '</b> 节体育课 · ' + esc(groupShortLabel(gk)) + ' 已排 <b>' + (state.timetables[tk] || []).filter(function (x) { return x.g === gk; }).length + '</b> 节';
+    }
+    bd.appendChild(countEl);
+    var grid = el('div', 'tt-grid');
+    grid.appendChild(el('div', 'tt-h', ''));
+    for (var d = 1; d <= 5; d++) grid.appendChild(el('div', 'tt-h', weekdayShort(d)));
+    for (var p = 1; p <= 7; p++) {
+      grid.appendChild(el('div', 'tt-p', '第' + p + '节'));
+      for (var d2 = 1; d2 <= 5; d2++) {
+        (function (day, per) {
+          var on = (state.timetables[tk] || []).some(function (x) { return x.g === gk && x.d === day && x.p === per; });
+          var cell = el('button', 'tt-cell' + (on ? ' on' : ''), on ? '✓' : '');
+          cell.dataset.day = String(day); cell.dataset.period = String(per);
+          cell.onclick = function () {
+            ensureTTOwn(tk);
+            var arr = state.timetables[tk];
+            var idx = -1;
+            for (var q = 0; q < arr.length; q++) if (arr[q].g === gk && arr[q].d === day && arr[q].p === per) { idx = q; break; }
+            if (idx >= 0) arr.splice(idx, 1);
+            else arr.push({ g: gk, d: day, p: per });
+            state.timetables[tk] = Q.normalizeTimetable(arr);
+            save();
+            var nowOn = idx < 0;
+            cell.classList.toggle('on', nowOn);
+            cell.textContent = nowOn ? '✓' : '';
+            updateCount();
+          };
+          grid.appendChild(cell);
+        })(d2, p);
+      }
+    }
+    bd.appendChild(grid);
+    updateCount();
+    var acts = el('div', 'tt-acts');
+    if (tk === '2026-1') {
+      var rb = el('button', 'btn', '恢复 2026-1 日历默认课表'); rb.id = 'ttReset';
+      rb.onclick = function () {
+        if (!confirm('把 2026-1 课表恢复为 Mac 日历里的实际排课？')) return;
+        state.timetables['2026-1'] = Q.normalizeTimetable(Q.DEFAULT_TIMETABLE); save(); renderTTEditor(); toast('已恢复默认课表');
+      };
+      acts.appendChild(rb);
+    }
+    var cb = el('button', 'btn danger', '清空本学期课表'); cb.id = 'ttClear';
+    cb.onclick = function () {
+      if (!confirm('清空「' + T.label + '」全部课表（该学期将没有体育课安排，可重新点格子或删除后沿用上一学期）？')) return;
+      ensureTTOwn(tk); state.timetables[tk] = []; save(); renderTTEditor(); toast('已清空本学期课表');
+    };
+    acts.appendChild(cb);
+    bd.appendChild(acts);
+    var inh = el('button', 'btn', '改回沿用上一学期（不单独设置）'); inh.id = 'ttInherit';
+    inh.onclick = function () {
+      if (tk === '2026-1') { toast('2026-1 是最早的学期，不能沿用'); return; }
+      delete state.timetables[tk]; save(); closeSheet(); renderSched(); toast('已改为沿用上一学期课表');
+    };
+    if (tk !== '2026-1') bd.appendChild(inh);
+    root.appendChild(bd);
+    layer.appendChild(root);
   }
 
   /* ---------- 离线缓存状态 ---------- */
@@ -1829,7 +2665,11 @@ window.BUILD = "2026-12-23 18:41";
   /* ---------- 启动 ---------- */
   function boot() {
     load();
+    var periodOk = state.rollPeriod != null && state.settings.periods.indexOf(state.rollPeriod) >= 0;
+    if (state.tab === 'roll' && state.rollMode === 'pe' && !periodOk) state.rollPeriod = defaultPeriodFor(state.rollDate);
     if (state.settings.periods.indexOf(state.rollPeriod) < 0) state.rollPeriod = state.settings.periods[0];
+    if (location.hash === '#data') state.tab = 'data';
+    if (location.hash === '#sched') state.tab = 'sched';
     $all('#nav button').forEach(function (b) {
       b.onclick = function () {
         var t = b.dataset.tab;
