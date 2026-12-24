@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f4f1e9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1412" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png?202612231841">
+<link rel="apple-touch-icon" href="icon-180.png?202612240805">
 <title>体测成绩 · 男生</title>
 <style>
 :root{
@@ -232,6 +232,39 @@ nav button.on{color:var(--green)}
 .sw-tx em{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:2px}
 .sw-cancel{width:100%;padding:12px;border-radius:13px;border:1px solid var(--line-strong);background:var(--card);
   color:var(--ink-soft);font-size:15px}
+
+/* ---------- 批量粘贴 / 表格录入 ---------- */
+.tool-row{display:flex;gap:8px;padding:0 0 10px}
+.tool-btn{flex:1;padding:9px 6px;border-radius:11px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:12.5px;font-weight:600}
+.tool-note{font-size:12px;color:var(--muted);line-height:1.65;margin:6px 2px}
+.tool-sel-row{display:flex;gap:8px;margin:10px 0}
+.tool-sel-row select{flex:1;min-width:0;padding:9px 10px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px}
+.paste-text{width:100%;min-height:128px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13.5px;line-height:1.6;resize:vertical;outline:none}
+.paste-text:focus{border-color:var(--green-2);box-shadow:0 0 0 3px var(--green-soft)}
+.paste-prev{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.paste-sum{padding:9px 11px;font-size:12.5px;color:var(--ink-soft);background:var(--paper-deep);line-height:1.6}
+.paste-sum b{color:var(--ink)}
+.paste-sum .bad{color:var(--red)}
+.pp-row{display:flex;gap:8px;align-items:center;padding:7px 10px;border-top:1px solid var(--line-soft);font-size:12.5px}
+.pp-row i{font-style:normal;font-weight:700}
+.pp-row.ok i{color:var(--green)}
+.pp-row.err i{color:var(--red)}
+.pp-row span{flex:1;min-width:0}
+.pp-row em{font-style:normal;color:var(--muted);font-size:11px}
+.paste-acts{display:flex;gap:8px;margin-top:12px}
+.paste-acts .btn{flex:1}
+.tbl-wrap{margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.tbl-head,.tbl-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid var(--line-soft);font-size:13px}
+.tbl-head{border-top:0;background:var(--paper-deep);font-size:11px;color:var(--muted);font-weight:600}
+.tbl-no{width:24px;color:var(--muted-2);font-size:11px;text-align:right;flex:0 0 24px}
+.tbl-nm{width:68px;flex:0 0 68px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tbl-row input{flex:1;min-width:0;padding:7px 8px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:13.5px;text-align:center;outline:none}
+.tbl-row input:focus{border-color:var(--green-2);box-shadow:0 0 0 2px var(--green-soft)}
+.tbl-row input.bad{border-color:var(--red)}
+.tbl-sc{width:66px;flex:0 0 66px;text-align:right;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tool-chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.tool-chips .chip{padding:5px 10px;font-size:12px}
+
 /* ---------- 夜间模式（跟随系统 外观） ---------- */
 @media (prefers-color-scheme: dark){
   :root{
@@ -322,7 +355,7 @@ nav button.on{color:var(--green)}
 <div class="toast" id="toast"></div>
 
 <script>window.STUDENTS = [];</script>
-<script>window.BUILD = "2026-12-23 18:41";</script>
+<script>window.BUILD = "2026-12-24 08:05";</script>
 <script src="scoring.js"></script>
 <script>
 (function(){
@@ -553,6 +586,11 @@ function renderFilters(){
 function renderList(){
   var box=$('#list'); box.innerHTML='';
   var T = curT();
+  var toolRow = el('div','tool-row');
+  var bp = el('button','tool-btn','📋 批量粘贴录入'); bp.id='btnPaste'; bp.onclick=openPasteSheet;
+  var tb = el('button','tool-btn','▦ 按项目表格录入'); tb.id='btnTable'; tb.onclick=openTableSheet;
+  toolRow.appendChild(bp); toolRow.appendChild(tb);
+  box.appendChild(toolRow);
   var standalone = (window.navigator.standalone === true) ||
     (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
   if(!standalone && !state.tipOff){
@@ -1477,6 +1515,252 @@ function zkClassCard(){
   return o.cv;
 }
 
+/* ---------- 批量粘贴 / 按项目表格录入 ---------- */
+var toolState = { item: 'fit:run50', cls: 'all', text: '', preview: null, tblItem: 'fit:run50', tblCls: null };
+function toolItems(){
+  var arr = [];
+  FIELDS.forEach(function(f){
+    arr.push({ id: 'fit:' + f.k, group: '国家体测（计入国标总分）', name: f.label, unit: f.unit, src: 'fit', k: f.k, type: f.text ? 'run' : 'num', ph: f.ph });
+  });
+  S.ZK_KEYS.forEach(function(k){
+    var ev = S.ZK_EVENTS[k];
+    arr.push({ id: 'zk:' + k, group: '体育中考（单独计分，不计入国标总分）', name: ev.name, unit: ev.unit, src: 'zk', k: ev.field, evKey: ev.key, type: ev.round === 'run' ? 'run' : 'num', ph: ev.ph });
+  });
+  return arr;
+}
+function findToolItem(id){ var a = toolItems(); for(var i=0;i<a.length;i++) if(a[i].id===id) return a[i]; return a[0]; }
+function itemParseVal(it, raw){
+  raw = String(raw == null ? '' : raw).trim();
+  if(raw === '') return { ok: true, val: null };
+  if(it.type === 'run'){
+    if(S.parseRun1000(raw) == null) return { ok: false };
+    return { ok: true, val: raw };
+  }
+  var n = Number(raw);
+  if(raw === '' || !isFinite(n)) return { ok: false };
+  return { ok: true, val: n };
+}
+function itemScoreText(stu, rec, it){
+  if(it.src === 'fit'){
+    var T = curT();
+    var r = S.scoreStudent(rec || {}, { mode:'strict', grade: T.grade });
+    var key = (it.k === 'height' || it.k === 'weight') ? 'bmi' : it.k;
+    var p = r.parts[key];
+    if(!p) return '—';
+    if(p.missing) return key === 'bmi' ? '—' : '缺测';
+    return p.score + ' 分';
+  }
+  var z = S.zkEventScore(rec || {}, it.evKey);
+  if(z.missing) return '未录';
+  return z.score + ' 分' + (z.honor ? '·荣誉' : '');
+}
+function closeToolSheet(){
+  var elSheet = document.getElementById('toolSheet');
+  if(elSheet && elSheet.parentNode) elSheet.parentNode.removeChild(elSheet);
+  document.body.classList.remove('lock');
+  refresh();
+}
+function buildToolSheet(title){
+  var old = document.getElementById('toolSheet'); if(old && old.parentNode) old.parentNode.removeChild(old);
+  var root = document.createElement('section'); root.className = 'sheet on'; root.id = 'toolSheet';
+  var hd = document.createElement('div'); hd.className = 'hd';
+  var back = document.createElement('button'); back.className = 'back'; back.textContent = '‹ 返回'; back.onclick = closeToolSheet;
+  var ttl = document.createElement('div'); ttl.className = 'ttl'; ttl.textContent = title;
+  var dummy = document.createElement('button'); dummy.className = 'back'; dummy.style.visibility = 'hidden'; dummy.textContent = '占位';
+  hd.appendChild(back); hd.appendChild(ttl); hd.appendChild(dummy); root.appendChild(hd);
+  var bd = document.createElement('div'); bd.className = 'bd'; root.appendChild(bd);
+  document.body.appendChild(root); document.body.classList.add('lock');
+  return { root: root, bd: bd };
+}
+function itemSelectHtml(id, sel){
+  var groups = {};
+  toolItems().forEach(function(it){ (groups[it.group] = groups[it.group] || []).push(it); });
+  var h = '<select id="' + id + '">';
+  Object.keys(groups).forEach(function(g){
+    h += '<optgroup label="' + g + '">';
+    groups[g].forEach(function(it){
+      h += '<option value="' + it.id + '"' + (it.id === sel ? ' selected' : '') + '>' + esc(it.name) + '（' + esc(it.unit) + '）</option>';
+    });
+    h += '</optgroup>';
+  });
+  return h + '</select>';
+}
+function classSelectHtml(id, sel){
+  var h = '<select id="' + id + '"><option value="all"' + (sel === 'all' ? ' selected' : '') + '>全部班级</option>';
+  classList().forEach(function(c){
+    h += '<option value="' + c + '"' + (String(sel) === String(c) ? ' selected' : '') + '>' + c + '班</option>';
+  });
+  return h + '</select>';
+}
+function openPasteSheet(){
+  var T = curT();
+  var ui = buildToolSheet('批量粘贴录入 · ' + T.label);
+  var bd = ui.bd;
+  bd.innerHTML =
+    '<div class="tool-note">把成绩整理成一列（每行一条）：<b>学号 成绩</b> 或 <b>姓名 成绩</b>，也支持从 Excel 复制两列粘贴。<br>例如：<code>01 7.9</code>、<code>邢朋策 2.15</code>、<code>4.56</code>（1000 米写 <b>4.56</b> 或 <b>4\'30"</b>）。只写入当前学期 <b>' + T.label + '</b>，会覆盖该项目原有成绩。</div>' +
+    '<div class="tool-sel-row">' + itemSelectHtml('pasteItem', toolState.item) + classSelectHtml('pasteCls', toolState.cls) + '</div>' +
+    '<textarea class="paste-text" id="pasteText" placeholder="每行一条，例如：\n01 7.9\n02 8.1\n邢朋策 2.15"></textarea>' +
+    '<div class="paste-acts"><button class="btn" id="pasteParse">解析预览</button><button class="btn" id="pasteApply" disabled>写入成绩</button></div>' +
+    '<div id="pastePreview"></div>';
+  var ta = bd.querySelector('#pasteText'); ta.value = toolState.text || '';
+  ta.oninput = function(){ toolState.text = ta.value; };
+  bd.querySelector('#pasteItem').onchange = function(e){ toolState.item = e.target.value; toolState.preview = null; bd.querySelector('#pastePreview').innerHTML = ''; };
+  bd.querySelector('#pasteCls').onchange = function(e){ toolState.cls = e.target.value; toolState.preview = null; bd.querySelector('#pastePreview').innerHTML = ''; };
+  var applyBtn = bd.querySelector('#pasteApply');
+  applyBtn.onclick = function(){
+    var pv = toolState.preview; if(!pv) return;
+    var T2 = curT(), n = 0;
+    pv.rows.forEach(function(r){
+      if(!r.ok) return;
+      var rec = recOf(r.stu, T2.key, true);
+      rec[pv.item.k] = r.val;
+      n++;
+    });
+    if(n){ save(); markBackup(); toast('已写入 ' + n + ' 人 · ' + pv.item.name + ' · ' + T2.label); closeToolSheet(); }
+  };
+  bd.querySelector('#pasteParse').onclick = function(){
+    var it = findToolItem(bd.querySelector('#pasteItem').value);
+    var cls = bd.querySelector('#pasteCls').value;
+    var text = ta.value;
+    toolState.text = text; toolState.item = it.id; toolState.cls = cls;
+    var pv = parsePasteText(text, it, cls);
+    toolState.preview = pv;
+    var box = bd.querySelector('#pastePreview');
+    var html = '<div class="paste-prev"><div class="paste-sum">识别 <b>' + pv.rows.length + '</b> 行 · 匹配 <b>' + pv.okCount + '</b> 人' + (pv.errCount ? ' · <span class="bad">' + pv.errCount + ' 行有问题</span>' : '') + ' · 项目：<b>' + esc(it.name) + '</b>（' + esc(it.unit) + '）</div>';
+    pv.rows.slice(0, 200).forEach(function(r){
+      if(r.ok) html += '<div class="pp-row ok"><i>✓</i><span>' + r.stu.cls + '班 ' + esc(r.stu.name) + '（' + esc(r.stu.no) + '号）</span><em>' + (it.type === 'run' ? esc(String(r.val)) : r.val) + ' ' + esc(it.unit) + ' → ' + esc(itemScoreText(r.stu, Object.assign({}, recOf(r.stu, curT().key, false) || {}, { [it.k]: r.val }), it)) + '</em></div>';
+      else html += '<div class="pp-row err"><i>✗</i><span>第 ' + r.lineNo + ' 行：' + esc(r.raw) + '</span><em>' + esc(r.err) + '</em></div>';
+    });
+    if(pv.rows.length > 200) html += '<div class="pp-row"><span>… 只显示前 200 行</span></div>';
+    html += '</div>';
+    box.innerHTML = html;
+    applyBtn.disabled = pv.okCount === 0;
+    applyBtn.style.opacity = pv.okCount ? '1' : '.45';
+    if(!pv.rows.length) toast('没有识别到内容，每行写「学号 成绩」或「姓名 成绩」');
+  };
+  setTimeout(function(){ ta.focus(); }, 50);
+}
+function parsePasteText(text, it, clsScope){
+  var pool = state.students.filter(function(s){ return clsScope === 'all' || String(s.cls) === String(clsScope); });
+  var byId = {}, byName = {};
+  pool.forEach(function(s){
+    byId[s.id] = s;
+    (byName[s.name] = byName[s.name] || []).push(s);
+  });
+  function findStu(key, clsHint){
+    key = String(key || '').trim();
+    if(clsHint){
+      var cand = pool.filter(function(s){ return s.cls === clsHint; });
+      var hit = cand.filter(function(s){ return s.id === key || s.name === key || String(Number(s.no)) === String(Number(key)) && /^\d+$/.test(key); });
+      return hit.length === 1 ? hit[0] : (hit.length > 1 ? { err: '匹配到多人' } : null);
+    }
+    if(byId[key]) return byId[key];
+    if(/^\d+$/.test(key)){
+      var noHit = pool.filter(function(s){ return String(Number(s.no)) === String(Number(key)); });
+      if(noHit.length === 1) return noHit[0];
+      if(noHit.length > 1) return { err: '学号在多班重复，请选择具体班级或写完整编号 01-01' };
+    }
+    var nm = byName[key];
+    if(nm && nm.length === 1) return nm[0];
+    if(nm && nm.length > 1) return { err: '重名，请改写学号' };
+    return null;
+  }
+  var rows = [], okCount = 0, errCount = 0;
+  String(text || '').replace(/\u3000/g, ' ').split(/\r?\n/).forEach(function(line, idx){
+    var raw = line.trim();
+    if(!raw) return;
+    var parts = raw.split(/[\t,，;；]+|\s+/).filter(function(x){ return x !== ''; });
+    if(parts.length < 2){
+      rows.push({ ok:false, lineNo: idx + 1, raw: raw, err: '缺少成绩' }); errCount++; return;
+    }
+    var clsHint = null, key = parts[0], valRaw = parts[parts.length - 1];
+    if(parts.length >= 3 && /^\d{1,2}班?$/.test(parts[0]) && isNaN(Number(parts[1]))){
+      clsHint = Number(String(parts[0]).replace('班', ''));
+      key = parts[1]; valRaw = parts[parts.length - 1];
+    }
+    var stu = findStu(key, clsHint);
+    if(!stu){ rows.push({ ok:false, lineNo: idx + 1, raw: raw, err: '找不到学生「' + key + '」' }); errCount++; return; }
+    if(stu.err){ rows.push({ ok:false, lineNo: idx + 1, raw: raw, err: stu.err }); errCount++; return; }
+    var pv = itemParseVal(it, valRaw);
+    if(!pv.ok){ rows.push({ ok:false, lineNo: idx + 1, raw: raw, err: '成绩格式不对「' + valRaw + '」' }); errCount++; return; }
+    rows.push({ ok:true, stu: stu, val: pv.val, raw: raw });
+    okCount++;
+  });
+  return { rows: rows, okCount: okCount, errCount: errCount, item: it, cls: clsScope };
+}
+function openTableSheet(){
+  if(state.tab !== 'list') switchTab('list');
+  var T = curT();
+  if(!toolState.tblCls || classList().map(String).indexOf(String(toolState.tblCls)) < 0){
+    toolState.tblCls = state.cls !== 'all' ? state.cls : classList()[0];
+  }
+  renderTableSheet();
+}
+function renderTableSheet(){
+  var T = curT();
+  var ui = buildToolSheet('表格录入 · ' + T.label);
+  var bd = ui.bd;
+  var it = findToolItem(toolState.tblItem);
+  var cls = toolState.tblCls;
+  bd.innerHTML =
+    '<div class="tool-note">选一个项目和班级，把全班列成一张表连续输入：<b>输完按回车自动跳下一人</b>，每输入一格自动保存。只改当前学期 <b>' + T.label + '</b>。</div>' +
+    '<div class="tool-sel-row">' + itemSelectHtml('tblItem', toolState.tblItem) + '</div>' +
+    '<div class="tool-chips" id="tblClsChips"></div>' +
+    '<div class="tool-note" id="tblHint"></div>' +
+    '<div class="tbl-wrap" id="tblWrap"></div>';
+  var chips = bd.querySelector('#tblClsChips');
+  classList().forEach(function(c){
+    var b = el('button','chip' + (String(c) === String(cls) ? ' on' : ''), c + '班');
+    b.onclick = function(){ toolState.tblCls = c; renderTableSheet(); };
+    chips.appendChild(b);
+  });
+  var hint = bd.querySelector('#tblHint');
+  var list = state.students.filter(function(s){ return String(s.cls) === String(cls); }).sort(function(a,b){ return Number(a.no) - Number(b.no) || String(a.no).localeCompare(String(b.no)); });
+  function fillTable(){
+    var it2 = findToolItem(toolState.tblItem);
+    hint.innerHTML = '项目：<b>' + esc(it2.name) + '</b>（' + esc(it2.unit) + '） · ' + cls + '班 ' + list.length + ' 人 · 已录 ' + list.filter(function(s){ var r = recOf(s, state.term, false) || {}; return r[it2.k] != null && r[it2.k] !== ''; }).length + ' 人';
+    var wrap = bd.querySelector('#tblWrap'); wrap.innerHTML = '';
+    var head = el('div','tbl-head','<span class="tbl-no">#</span><span class="tbl-nm">姓名</span><span style="flex:1;text-align:center">' + esc(it2.name) + '（' + esc(it2.unit) + '）</span><span class="tbl-sc">得分</span>');
+    wrap.appendChild(head);
+    list.forEach(function(stu, idx){
+      var rec0 = recOf(stu, state.term, false) || {};
+      var v = rec0[it2.k];
+      var row = el('div','tbl-row');
+      row.appendChild(el('span','tbl-no', String(idx + 1)));
+      row.appendChild(el('span','tbl-nm', esc(stu.name)));
+      var inp = document.createElement('input');
+      inp.type = 'text'; inp.inputMode = it2.type === 'run' ? 'text' : 'decimal';
+      inp.placeholder = it2.ph || '';
+      inp.value = (v == null ? '' : v);
+      inp.dataset.no = stu.no;
+      var sc = el('span','tbl-sc', itemScoreText(stu, rec0, it2));
+      inp.oninput = function(){
+        var pv = itemParseVal(it2, inp.value);
+        if(!pv.ok){ inp.classList.add('bad'); sc.textContent = '格式不对'; return; }
+        inp.classList.remove('bad');
+        var rec = recOf(stu, state.term, true);
+        rec[it2.k] = pv.val;
+        save();
+        sc.textContent = itemScoreText(stu, rec, it2);
+        var done = list.filter(function(s){ var r = recOf(s, state.term, false) || {}; return r[it2.k] != null && r[it2.k] !== ''; }).length;
+        hint.innerHTML = '项目：<b>' + esc(it2.name) + '</b>（' + esc(it2.unit) + '） · ' + cls + '班 ' + list.length + ' 人 · 已录 ' + done + ' 人';
+      };
+      inp.onkeydown = function(e){
+        if(e.key === 'Enter'){
+          e.preventDefault();
+          var ins = wrap.querySelectorAll('.tbl-row input');
+          for(var i = 0; i < ins.length; i++) if(ins[i] === inp){ var nx = ins[i + 1]; if(nx){ nx.focus(); nx.select && nx.select(); } else inp.blur(); break; }
+        }
+      };
+      row.appendChild(inp); row.appendChild(sc);
+      wrap.appendChild(row);
+    });
+    wrap.appendChild(el('div','tbl-row','<span style="font-size:11.5px;color:var(--muted);line-height:1.6">输完按键盘「换行/下一项」会自动跳到下一位同学；清空输入框 = 删除该项成绩。</span>'));
+  }
+  bd.querySelector('#tblItem').onchange = function(e){ toolState.tblItem = e.target.value; fillTable(); };
+  fillTable();
+}
+
 /* ---------- 交互 ---------- */
 function setTerm(k){
   state.term = k;
@@ -1553,6 +1837,8 @@ function checkCache(){
 
 /* ---------- 启动 ---------- */
 (function boot(){
+  if(location.hash==='#data'){ setTimeout(function(){ switchTab('data'); }, 0); }
+
   var d=load();
   state.students=d.students;
   state.settings=d.settings;
